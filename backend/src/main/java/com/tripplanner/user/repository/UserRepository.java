@@ -1,4 +1,11 @@
 package com.tripplanner.user.repository;
 
-// TODO: public interface UserRepository extends JpaRepository<Entity, Long>
-public interface UserRepository { }
+import com.tripplanner.user.entity.User;
+import org.springframework.data.jpa.repository.JpaRepository;
+
+import java.util.Optional;
+
+public interface UserRepository extends JpaRepository<User, Long> {
+    Optional<User> findByEmail(String email);
+    boolean existsByEmail(String email);
+}
