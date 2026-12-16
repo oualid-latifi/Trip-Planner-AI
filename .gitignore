@@ -1,0 +1,17 @@
+# Java / Maven
+backend/target/
+*.class
+# Secrets
+.env
+*.env
+!.env.example
+firebase-service-account.json
+# Node / Expo
+mobile/node_modules/
+mobile/.expo/
+mobile/dist/
+# IDE / OS
+.idea/
+.vscode/
+*.iml
+.DS_Store
