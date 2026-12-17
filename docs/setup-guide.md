@@ -9,6 +9,8 @@ docker compose up -d        # PostgreSQL 16 sur localhost:5432 (tripplanner / tr
 ```
 Les tables (V1 à V5) sont créées automatiquement par Flyway au démarrage du backend.
 
+Tout en conteneurs (base + API) : `JWT_SECRET=<secret-32-car> GEMINI_API_KEY=<clé> docker compose --profile full up -d --build`.
+
 ## 2. Backend
 ```bash
 cd backend
@@ -32,6 +34,8 @@ EXPO_PUBLIC_API_URL=http://10.0.2.2:8080 npx expo start     # 10.0.2.2 = l'hôte
 ```
 Sur téléphone physique, utiliser l'adresse IP locale de la machine. Google Maps (carte) demande une clé Maps dans `app.json` pour un build natif.
 Les notifications push (FCM) et le mode hors ligne (SQLite) nécessitent un build de développement (pas Expo Go).
+
+Variables de build (jamais versionnées) : `GOOGLE_MAPS_API_KEY` (carte) et `GOOGLE_SERVICES_FILE` (chemin de `google-services.json`, notifications push FCM) — lues par `mobile/app.config.js`.
 
 ## 4. APK Android
 ```bash

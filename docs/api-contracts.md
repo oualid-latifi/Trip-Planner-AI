@@ -24,6 +24,7 @@ Codes : 400 validation · 401 non authentifié · 403 droits insuffisants · 404
 | Méthode | Endpoint | Description |
 |---|---|---|
 | POST | `/api/ai/itineraries/generate` | Génère une **proposition** (tripId?, destination, days, budget, currency, travelers, tripType, preferences, notes) |
+| POST | `/api/ai/destinations/suggest` | Destinations adaptées à un budget (budget, currency, days, preferences) |
 | POST | `/api/ai/chat` | Message libre (conversationId?, tripId?, message) |
 | POST | `/api/ai/itineraries/{tripId}/revise` | Demande de modification (instruction) |
 | POST | `/api/ai/messages/{id}/confirm` | Enregistre la proposition (`replace` : remplacer le programme) |
@@ -40,6 +41,7 @@ Limite : 10 appels IA / minute / utilisateur (`app.ai.rate-limit-per-minute`).
 | POST | `/api/trips/{id}/activities` | Ajouter une activité (éditeur) |
 | GET / PUT / DELETE | `/api/activities/{id}` | Consulter / modifier / supprimer |
 | PUT | `/api/trips/{id}/activities/reorder` | Réorganiser (glisser-déposer) |
+| POST | `/api/activities/{id}/photo` | Photo de l'activité (multipart `file`, JPEG/PNG/WebP ≤ 5 Mo) ; servie sous `/uploads/…` |
 | POST | `/api/activities/{id}/accept` · `/reject` | Accepter / refuser une suggestion IA |
 | GET | `/api/trips/{id}/map` | Marqueurs et distances entre activités |
 | GET | `/api/trips/{id}/itinerary/pdf` | Export PDF |
