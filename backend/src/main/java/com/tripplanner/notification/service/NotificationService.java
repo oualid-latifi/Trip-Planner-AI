@@ -9,6 +9,7 @@ import com.tripplanner.user.entity.DeviceToken;
 import com.tripplanner.user.repository.DeviceTokenRepository;
 import org.springframework.data.domain.PageRequest;
 import org.springframework.stereotype.Service;
+import org.springframework.transaction.annotation.Propagation;
 import org.springframework.transaction.annotation.Transactional;
 
 import java.time.Instant;
@@ -37,8 +38,11 @@ public class NotificationService {
         this.fcm = fcm;
     }
 
-    /** Enregistre une notification pour chaque destinataire et déclenche l'envoi push. */
-    @Transactional
+    /**
+     * Enregistre une notification pour chaque destinataire et déclenche l'envoi push.
+     * REQUIRES_NEW : appelée aussi après validation (AFTER_COMMIT) où une transaction existante ne serait plus écrite.
+     */
+    @Transactional(propagation = Propagation.REQUIRES_NEW)
     public void notifyUsers(Collection<Long> userIds, Long tripId, NotificationType type, String title, String message) {
         LinkedHashSet<Long> recipients = new LinkedHashSet<>(userIds);
         for (Long userId : recipients) {
