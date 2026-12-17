@@ -74,6 +74,7 @@ export default function TripDetailScreen() {
         <NavButton label="🗓 Itinéraire" onPress={() => router.push(`/trips/${id}/itinerary`)}/>
         <NavButton label="🗺 Carte" onPress={() => router.push(`/trips/${id}/map`)}/>
         <NavButton label="💰 Budget" onPress={() => router.push(`/trips/${id}/budget`)}/>
+        <NavButton label="✨ Assistant IA" onPress={() => router.push({ pathname: '/chat/new', params: { tripId: id } })}/>
         <NavButton label="👥 Participants" onPress={() => router.push(`/trips/${id}/members`)}/>
         <NavButton label="💸 Remboursements" onPress={() => router.push(`/trips/${id}/settlements`)}/>
       </View>

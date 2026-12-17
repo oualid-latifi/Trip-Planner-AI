@@ -3,6 +3,8 @@ import { ActivityIndicator, Pressable, RefreshControl, ScrollView, StyleSheet, T
 import { Stack, useLocalSearchParams } from 'expo-router';
 import { budgetApi, errorMessage } from '../../services/api/itineraryBudgetApi';
 import { colors, formatMoney } from '../../utils/format';
+import { useTripEvents } from '../../hooks/useTripEvents';
+import LiveEventBanner from '../../components/LiveEventBanner';
 /**
  * Remboursements : Solde = Total payé − Part personnelle.
  * Positif : doit recevoir ; négatif : doit payer ; nul : ne doit rien.
@@ -30,6 +32,7 @@ export default function SettlementsScreen() {
     useEffect(() => {
         load();
     }, [load]);
+    const liveEvent = useTripEvents(tripId, () => { load(); });
     if (loading) {
         return (<View style={styles.center}>
         <ActivityIndicator size="large" color={colors.primary}/>
@@ -39,6 +42,7 @@ export default function SettlementsScreen() {
     const settled = data != null && data.transfers.length === 0;
     return (<ScrollView style={styles.container} contentContainerStyle={styles.content} refreshControl={<RefreshControl refreshing={refreshing} onRefresh={() => { setRefreshing(true); load(); }}/>}>
       <Stack.Screen options={{ headerShown: true, title: 'Remboursements' }}/>
+      <LiveEventBanner event={liveEvent}/>
 
       {error && (<Pressable style={styles.errorBanner} onPress={load}>
           <Text style={styles.errorText}>{error} — Toucher pour réessayer</Text>

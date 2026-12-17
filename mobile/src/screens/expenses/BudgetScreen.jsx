@@ -4,6 +4,8 @@ import { PieChart } from 'react-native-chart-kit';
 import { Stack, useLocalSearchParams, useRouter } from 'expo-router';
 import { budgetApi, errorMessage, expenseApi } from '../../services/api/itineraryBudgetApi';
 import { alertColors, colors, expenseCategories, formatDate, formatMoney, todayIso } from '../../utils/format';
+import { useTripEvents } from '../../hooks/useTripEvents';
+import LiveEventBanner from '../../components/LiveEventBanner';
 const CURRENCIES = ['MAD', 'EUR', 'USD', 'GBP'];
 const DATE_REGEX = /^\d{4}-\d{2}-\d{2}$/;
 export default function BudgetScreen() {
@@ -81,6 +83,7 @@ export default function BudgetScreen() {
             },
         },
     ]);
+    const liveEvent = useTripEvents(tripId, () => { load(); });
     if (loading) {
         return (<View style={styles.center}>
         <ActivityIndicator size="large" color={colors.primary}/>
@@ -90,6 +93,7 @@ export default function BudgetScreen() {
     const levelColor = budget ? alertColors[budget.alertLevel] : colors.success;
     const progress = Math.min(budget?.percentUsed ?? 0, 100);
     return (<View style={styles.container}>
+      <LiveEventBanner event={liveEvent}/>
       <Stack.Screen options={{
             headerShown: true,
             title: 'Budget et dépenses',

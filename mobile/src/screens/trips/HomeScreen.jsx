@@ -2,6 +2,7 @@ import { View, Text, TouchableOpacity, StyleSheet, ScrollView, StatusBar, Dimens
 import { useRouter } from 'expo-router';
 import { Ionicons } from '@expo/vector-icons';
 import { useAuth } from '../../context/AuthContext';
+import NotificationBell from '../../components/NotificationBell';
 const { width } = Dimensions.get('window');
 const CARD_W = width * 0.55;
 const CATEGORIES = [
@@ -29,6 +30,7 @@ export default function HomeScreen() {
             <Text style={s.sub}>Bonjour, {user?.firstName ?? 'voyageur'}</Text>
             <Text style={s.title}>Où partez-vous ?</Text>
           </View>
+          <NotificationBell />
           <TouchableOpacity style={s.avatar} onPress={() => router.push('/(tabs)/profile')} activeOpacity={0.85}>
             <Text style={s.avatarTxt}>
               {(user?.firstName?.[0] ?? '?').toUpperCase()}

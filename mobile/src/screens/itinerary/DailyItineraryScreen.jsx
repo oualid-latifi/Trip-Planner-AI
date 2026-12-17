@@ -3,6 +3,8 @@ import { ActivityIndicator, Alert, KeyboardAvoidingView, Modal, Platform, Pressa
 import { Stack, useLocalSearchParams, useRouter } from 'expo-router';
 import { activityApi, errorMessage, itineraryApi } from '../../services/api/itineraryBudgetApi';
 import { activityCategories, colors, formatDate, formatDuration, formatMoney, formatTime, } from '../../utils/format';
+import { useTripEvents } from '../../hooks/useTripEvents';
+import LiveEventBanner from '../../components/LiveEventBanner';
 export default function DailyItineraryScreen() {
     const { id } = useLocalSearchParams();
     const tripId = Number(id);
@@ -81,12 +83,14 @@ export default function DailyItineraryScreen() {
         setFormVisible(false);
         await load();
     };
+    const liveEvent = useTripEvents(tripId, () => { load(); });
     if (loading) {
         return (<View style={styles.center}>
         <ActivityIndicator size="large" color={colors.primary}/>
       </View>);
     }
     return (<View style={styles.container}>
+      <LiveEventBanner event={liveEvent}/>
       <Stack.Screen options={{
             headerShown: true,
             title: itinerary?.title ?? 'Programme',
