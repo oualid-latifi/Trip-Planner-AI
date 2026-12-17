@@ -1,21 +1,14 @@
 import axios from 'axios';
+import * as SecureStore from 'expo-secure-store';
 
-export const API_URL: string = process.env.EXPO_PUBLIC_API_URL ?? 'http://10.0.2.2:8080/api';
+export const API_URL = process.env.EXPO_PUBLIC_API_URL ?? 'http://10.0.2.2:8080';
 
-let authToken: string | null = null;
+const client = axios.create({ baseURL: API_URL });
 
-/** Appelé par le module Authentification après connexion / déconnexion. */
-export function setAuthToken(token: string | null): void {
-  authToken = token;
-}
-
-const api = axios.create({ baseURL: API_URL, timeout: 15000 });
-
-api.interceptors.request.use((config) => {
-  if (authToken) {
-    config.headers.Authorization = `Bearer ${authToken}`;
-  }
+client.interceptors.request.use(async (config) => {
+  const token = await SecureStore.getItemAsync('auth_token');
+  if (token) config.headers.Authorization = `Bearer ${token}`;
   return config;
 });
 
-export default api;
+export default client;

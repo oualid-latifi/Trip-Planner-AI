@@ -20,30 +20,30 @@ export function errorMessage(error) {
 }
 // ------------------------------------------------------------------ Itinéraire
 export const itineraryApi = {
-    get: (tripId) => unwrap(api.get(`/trips/${tripId}/itinerary`)),
-    createDay: (tripId, body) => unwrap(api.post(`/trips/${tripId}/itinerary/days`, body)),
-    updateDay: (dayId, body) => unwrap(api.put(`/itinerary/days/${dayId}`, body)),
-    deleteDay: (dayId) => api.delete(`/itinerary/days/${dayId}`),
-    map: (tripId) => unwrap(api.get(`/trips/${tripId}/map`)),
+    get: (tripId) => unwrap(api.get(`/api/trips/${tripId}/itinerary`)),
+    createDay: (tripId, body) => unwrap(api.post(`/api/trips/${tripId}/itinerary/days`, body)),
+    updateDay: (dayId, body) => unwrap(api.put(`/api/itinerary/days/${dayId}`, body)),
+    deleteDay: (dayId) => api.delete(`/api/itinerary/days/${dayId}`),
+    map: (tripId) => unwrap(api.get(`/api/trips/${tripId}/map`)),
 };
 export const activityApi = {
-    create: (tripId, body) => unwrap(api.post(`/trips/${tripId}/activities`, body)),
-    update: (activityId, body) => unwrap(api.put(`/activities/${activityId}`, body)),
-    remove: (activityId) => api.delete(`/activities/${activityId}`),
-    reorder: (tripId, items) => unwrap(api.put(`/trips/${tripId}/activities/reorder`, { items })),
-    accept: (activityId) => unwrap(api.post(`/activities/${activityId}/accept`)),
-    reject: (activityId) => api.post(`/activities/${activityId}/reject`),
+    create: (tripId, body) => unwrap(api.post(`/api/trips/${tripId}/activities`, body)),
+    update: (activityId, body) => unwrap(api.put(`/api/activities/${activityId}`, body)),
+    remove: (activityId) => api.delete(`/api/activities/${activityId}`),
+    reorder: (tripId, items) => unwrap(api.put(`/api/trips/${tripId}/activities/reorder`, { items })),
+    accept: (activityId) => unwrap(api.post(`/api/activities/${activityId}/accept`)),
+    reject: (activityId) => api.post(`/api/activities/${activityId}/reject`),
 };
 // ------------------------------------------------------------------ Dépenses / budget
 export const expenseApi = {
-    list: (tripId, category) => unwrap(api.get(`/trips/${tripId}/expenses`, { params: category ? { category } : undefined })),
-    participants: (tripId) => unwrap(api.get(`/trips/${tripId}/expenses/participants`)),
-    create: (tripId, body) => unwrap(api.post(`/trips/${tripId}/expenses`, body)),
-    update: (expenseId, body) => unwrap(api.put(`/expenses/${expenseId}`, body)),
-    remove: (expenseId) => api.delete(`/expenses/${expenseId}`),
+    list: (tripId, category) => unwrap(api.get(`/api/trips/${tripId}/expenses`, { params: category ? { category } : undefined })),
+    participants: (tripId) => unwrap(api.get(`/api/trips/${tripId}/expenses/participants`)),
+    create: (tripId, body) => unwrap(api.post(`/api/trips/${tripId}/expenses`, body)),
+    update: (expenseId, body) => unwrap(api.put(`/api/expenses/${expenseId}`, body)),
+    remove: (expenseId) => api.delete(`/api/expenses/${expenseId}`),
 };
 export const budgetApi = {
-    get: (tripId) => unwrap(api.get(`/trips/${tripId}/budget`)),
-    overview: () => unwrap(api.get('/budget/overview')),
-    settlements: (tripId) => unwrap(api.get(`/trips/${tripId}/settlements`)),
+    get: (tripId) => unwrap(api.get(`/api/trips/${tripId}/budget`)),
+    overview: () => unwrap(api.get('/api/budget/overview')),
+    settlements: (tripId) => unwrap(api.get(`/api/trips/${tripId}/settlements`)),
 };

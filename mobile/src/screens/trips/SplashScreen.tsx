@@ -1,7 +1,25 @@
-import { Redirect } from 'expo-router';
+import { useEffect } from 'react';
+import { View, ActivityIndicator, StyleSheet } from 'react-native';
+import { useRouter } from 'expo-router';
+import { useAuth } from '../../context/AuthContext';
 
-// Point d'entree: pour l'instant on envoie vers le login.
-// TODO (Membre 1): si l'utilisateur est connecte -> '/(tabs)', sinon -> '/(auth)/login'
 export default function SplashScreen() {
-  return <Redirect href="/(auth)/login" />;
+  const { token, loading } = useAuth();
+  const router = useRouter();
+
+  useEffect(() => {
+    if (!loading) {
+      router.replace(token ? '/(tabs)' : '/(auth)/login');
+    }
+  }, [loading, token]);
+
+  return (
+    <View style={styles.container}>
+      <ActivityIndicator size="large" color="#1E3A5F" />
+    </View>
+  );
 }
+
+const styles = StyleSheet.create({
+  container: { flex: 1, justifyContent: 'center', alignItems: 'center', backgroundColor: '#fff' },
+});
