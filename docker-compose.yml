@@ -8,5 +8,29 @@ services:
       POSTGRES_PASSWORD: tripplanner
     ports: ["5432:5432"]
     volumes: [pgdata:/var/lib/postgresql/data]
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U tripplanner"]
+      interval: 5s
+      retries: 10
+
+  # Backend complet : `docker compose --profile full up -d --build`
+  # (sans le profil, seule la base démarre, pour développer avec `mvn spring-boot:run`)
+  backend:
+    profiles: ["full"]
+    build: ./backend
+    container_name: tripplanner-api
+    depends_on:
+      db: { condition: service_healthy }
+    environment:
+      DB_URL: jdbc:postgresql://db:5432/tripplanner
+      DB_USER: tripplanner
+      DB_PASSWORD: tripplanner
+      JWT_SECRET: ${JWT_SECRET:-dev-only-secret-change-me-in-production-32b}   # définir JWT_SECRET en production
+      GEMINI_API_KEY: ${GEMINI_API_KEY:-}
+      UPLOAD_DIR: /data/uploads
+    ports: ["8080:8080"]
+    volumes: [uploads:/data/uploads]
+
 volumes:
   pgdata:
+  uploads:

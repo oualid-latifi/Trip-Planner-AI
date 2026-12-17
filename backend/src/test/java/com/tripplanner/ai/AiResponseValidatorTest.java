@@ -68,4 +68,21 @@ class AiResponseValidatorTest {
         assertNull(acts.get(0).estimatedCost());
         assertEquals(1440, acts.get(0).durationMinutes());
     }
+
+    @Test
+    void parseLesSuggestionsDeDestinations() {
+        var list = validator.parseDestinations("""
+                {"destinations":[{"name":"Essaouira","country":"Maroc","estimatedBudget":2500,"reason":"Plage et médina"},
+                                 {"name":"","country":"x"},{"name":"Lisbonne","estimatedBudget":"2 900"}]}""");
+        assertEquals(2, list.size());
+        assertEquals("Essaouira", list.get(0).name());
+        assertNull(list.get(1).estimatedBudget());           // montant illisible : ignoré, pas inventé
+    }
+
+    @Test
+    void refuseDesSuggestionsVidesOuInvalides() {
+        assertThrows(AiServiceException.class, () -> validator.parseDestinations("{\"destinations\":[]}"));
+        assertThrows(AiServiceException.class, () -> validator.parseDestinations("{\"destinations\":[{\"name\":\" \"}]}"));
+        assertThrows(AiServiceException.class, () -> validator.parseDestinations("n'importe quoi"));
+    }
 }

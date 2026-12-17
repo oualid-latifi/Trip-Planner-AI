@@ -1,6 +1,8 @@
 import { useCallback, useEffect, useMemo, useState } from 'react';
-import { ActivityIndicator, Alert, KeyboardAvoidingView, Modal, Platform, Pressable, RefreshControl, ScrollView, StyleSheet, Text, TextInput, View, } from 'react-native';
+import { Image, ActivityIndicator, Alert, KeyboardAvoidingView, Modal, Platform, Pressable, RefreshControl, ScrollView, StyleSheet, Text, TextInput, View, } from 'react-native';
 import { Stack, useLocalSearchParams, useRouter } from 'expo-router';
+import * as ImagePicker from 'expo-image-picker';
+import { API_URL } from '../../services/api/client';
 import { activityApi, errorMessage, itineraryApi } from '../../services/api/itineraryBudgetApi';
 import { activityCategories, colors, formatDate, formatDuration, formatMoney, formatTime, } from '../../utils/format';
 import { useTripEvents } from '../../hooks/useTripEvents';
@@ -167,6 +169,8 @@ export default function DailyItineraryScreen() {
             }}/>)}
     </View>);
 }
+/** URL absolue d'une photo : les photos du serveur sont relatives (/uploads/...). */
+const photoUri = (url) => (url ? (url.startsWith('http') ? url : `${API_URL}${url}`) : null);
 function ActivityCard({ activity: a, isFirst, isLast, onPress, onDelete, onMoveUp, onMoveDown, onAccept, onReject }) {
     const category = activityCategories[a.category] ?? activityCategories.OTHER;
     const suggested = a.status === 'SUGGESTED';
@@ -186,6 +190,7 @@ function ActivityCard({ activity: a, isFirst, isLast, onPress, onDelete, onMoveU
             </View>)}
         </View>
         <Text style={styles.activityName}>{a.name}</Text>
+        {a.photoUrl ? <Image source={{ uri: photoUri(a.photoUrl) }} style={styles.photo} resizeMode="cover"/> : null}
         {(a.locationName || a.address) && <Text style={styles.muted}>📍 {a.locationName ?? a.address}</Text>}
         {a.description ? <Text style={styles.description} numberOfLines={3}>{a.description}</Text> : null}
         <View style={styles.row}>
@@ -229,6 +234,8 @@ function ActivityFormModal({ visible, activity, day, onClose, onSubmit }) {
     const [cost, setCost] = useState('');
     const [category, setCategory] = useState('CULTURE');
     const [notes, setNotes] = useState('');
+    const [photoUrl, setPhotoUrl] = useState(null);
+    const [uploading, setUploading] = useState(false);
     const [saving, setSaving] = useState(false);
     useEffect(() => {
         if (!visible)
@@ -243,7 +250,30 @@ function ActivityFormModal({ visible, activity, day, onClose, onSubmit }) {
         setCost(activity?.estimatedCost != null ? String(activity.estimatedCost) : '');
         setCategory(activity?.category ?? 'CULTURE');
         setNotes(activity?.notes ?? '');
+        setPhotoUrl(activity?.photoUrl ?? null);
     }, [visible, activity]);
+    const pickPhoto = async () => {
+        if (!activity?.id)
+            return Alert.alert('Photo', "Enregistrez d'abord l'activité, puis modifiez-la pour ajouter une photo.");
+        const permission = await ImagePicker.requestMediaLibraryPermissionsAsync();
+        if (!permission.granted)
+            return Alert.alert('Autorisation requise', "Autorisez l'accès aux photos pour continuer.");
+        const result = await ImagePicker.launchImageLibraryAsync({ mediaTypes: ['images'], quality: 0.7, allowsEditing: true });
+        if (result.canceled)
+            return;
+        const asset = result.assets[0];
+        setUploading(true);
+        try {
+            const updated = await activityApi.uploadPhoto(activity.id, asset.uri, asset.mimeType ?? 'image/jpeg');
+            setPhotoUrl(updated.photoUrl);
+        }
+        catch (e) {
+            Alert.alert('Photo non envoyée', errorMessage(e));
+        }
+        finally {
+            setUploading(false);
+        }
+    };
     const toNumber = (value) => (value.trim() === '' ? null : Number(value.replace(',', '.')));
     const submit = async () => {
         if (!name.trim())
@@ -279,7 +309,7 @@ function ActivityFormModal({ visible, activity, day, onClose, onSubmit }) {
                 estimatedCost: costValue,
                 category,
                 notes: notes.trim() || null,
-                photoUrl: activity?.photoUrl ?? null,
+                photoUrl,
             });
         }
         catch (e) {
@@ -299,6 +329,12 @@ function ActivityFormModal({ visible, activity, day, onClose, onSubmit }) {
           </Pressable>
         </View>
         <ScrollView contentContainerStyle={styles.form} keyboardShouldPersistTaps="handled">
+          {activity ? (<View style={{ marginBottom: 12 }}>
+              {photoUrl ? <Image source={{ uri: photoUri(photoUrl) }} style={styles.photoLarge} resizeMode="cover"/> : null}
+              <Pressable onPress={pickPhoto} disabled={uploading} style={styles.photoButton}>
+                <Text style={styles.photoButtonText}>{uploading ? 'Envoi…' : photoUrl ? '📷 Changer la photo' : '📷 Ajouter une photo'}</Text>
+              </Pressable>
+            </View>) : null}
           <Field label="Nom *" value={name} onChangeText={setName} placeholder="Visite de la Médina"/>
           <Field label="Description" value={description} onChangeText={setDescription} multiline/>
           <Field label="Lieu" value={locationName} onChangeText={setLocationName} placeholder="Place Jemaa el-Fna"/>
@@ -364,6 +400,10 @@ function Field({ label, style, multiline, ...props }) {
     </View>);
 }
 const styles = StyleSheet.create({
+    photo: { width: '100%', height: 120, borderRadius: 8, marginTop: 6 },
+    photoLarge: { width: '100%', height: 180, borderRadius: 10, marginBottom: 8 },
+    photoButton: { padding: 12, borderRadius: 10, backgroundColor: '#E5E7EB', alignItems: 'center' },
+    photoButtonText: { fontWeight: '600', color: '#374151' },
     container: { flex: 1, backgroundColor: colors.background },
     center: { flex: 1, alignItems: 'center', justifyContent: 'center' },
     content: { padding: 16, paddingBottom: 96 },

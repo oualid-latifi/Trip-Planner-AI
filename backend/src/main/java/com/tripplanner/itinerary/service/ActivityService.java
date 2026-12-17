@@ -135,6 +135,19 @@ public class ActivityService {
                 .stream().map(ActivityResponse::from).toList();
     }
 
+    /** Associe une photo à l'activité (remplace l'ancienne). Réservé aux éditeurs. */
+    @Transactional
+    public ActivityResponse setPhoto(Long activityId, String photoUrl, PhotoStorageService storage) {
+        Activity activity = findActivity(activityId);
+        TripAccessService.Access access = tripAccess.requireEditor(activity.getTripId());
+        String previous = activity.getPhotoUrl();
+        activity.setPhotoUrl(photoUrl);
+        activity.setUpdatedBy(access.userId());
+        ActivityResponse response = ActivityResponse.from(activityRepository.saveAndFlush(activity));
+        if (previous != null && !previous.equals(photoUrl)) storage.delete(previous);
+        return response;
+    }
+
     /** Accepte une suggestion de l'IA : l'activité rejoint le programme. */
     @Transactional
     public ActivityResponse acceptSuggestion(Long activityId) {

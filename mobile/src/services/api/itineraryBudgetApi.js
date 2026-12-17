@@ -48,6 +48,14 @@ export const activityApi = {
     create: (tripId, body) => writeOrQueue(() => unwrap(api.post(`/api/trips/${tripId}/activities`, body)), { entity: 'ACTIVITY', op: 'CREATE', tripId, payload: body }, { ...body, id: null }),
     update: (activityId, body) => writeOrQueue(() => unwrap(api.put(`/api/activities/${activityId}`, body)), { entity: 'ACTIVITY', op: 'UPDATE', entityId: activityId, payload: body }, { ...body, id: activityId }),
     remove: (activityId) => writeOrQueue(() => api.delete(`/api/activities/${activityId}`), { entity: 'ACTIVITY', op: 'DELETE', entityId: activityId }),
+    /** Téléverse une photo (JPEG/PNG/WebP, 5 Mo max) pour une activité existante. */
+    uploadPhoto: (activityId, uri, mimeType = 'image/jpeg') => {
+        const form = new FormData();
+        form.append('file', { uri, name: `photo.${mimeType.split('/')[1] ?? 'jpg'}`, type: mimeType });
+        return unwrap(api.post(`/api/activities/${activityId}/photo`, form, {
+            headers: { 'Content-Type': 'multipart/form-data' }, timeout: 60000,
+        }));
+    },
     reorder: (tripId, items) => unwrap(api.put(`/api/trips/${tripId}/activities/reorder`, { items })),
     accept: (activityId) => unwrap(api.post(`/api/activities/${activityId}/accept`)),
     reject: (activityId) => api.post(`/api/activities/${activityId}/reject`),

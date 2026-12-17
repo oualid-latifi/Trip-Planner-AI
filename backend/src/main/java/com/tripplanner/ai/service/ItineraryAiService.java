@@ -86,6 +86,18 @@ public class ItineraryAiService {
                 prompts.revisionMessage(req.instruction()), null, true);
     }
 
+    /** Idées de destinations selon le budget : pas de conversation ni d'écriture en base. */
+    public List<DestinationSuggestion> suggestDestinations(SuggestRequest req) {
+        tripAccess.currentUserId();                    // authentification requise
+        List<Turn> turns = List.of(new Turn("user", prompts.destinationsMessage(req)));
+        try {
+            return validator.parseDestinations(gemini.generateJson(prompts.destinationsSystemPrompt(), turns));
+        } catch (AiServiceException first) {
+            if (!first.getMessage().contains("IA")) throw first;       // erreur réseau/quota : pas de nouvelle tentative
+            return validator.parseDestinations(gemini.generateJson(prompts.destinationsSystemPrompt(), turns));
+        }
+    }
+
     /** Enregistre la proposition après confirmation explicite de l'utilisateur. */
     public ItineraryResponse confirm(Long messageId, ConfirmRequest req) {
         AiMessage message = messages.findById(messageId)

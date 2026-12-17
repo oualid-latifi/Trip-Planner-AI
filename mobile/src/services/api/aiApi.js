@@ -10,6 +10,7 @@ export function aiErrorMessage(error) {
 
 export const aiApi = {
   generate: (body) => unwrap(client.post('/api/ai/itineraries/generate', body, { timeout: 60000 })),
+  suggestDestinations: (body) => unwrap(client.post('/api/ai/destinations/suggest', body, { timeout: 60000 })),
   chat: (body) => unwrap(client.post('/api/ai/chat', body, { timeout: 60000 })),
   revise: (tripId, body) => unwrap(client.post(`/api/ai/itineraries/${tripId}/revise`, body, { timeout: 60000 })),
   confirm: (messageId, replace) => unwrap(client.post(`/api/ai/messages/${messageId}/confirm`, { replace })),

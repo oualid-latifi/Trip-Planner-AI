@@ -36,6 +36,18 @@ public final class AiDtos {
     /** replace = true remplace le programme existant, sinon ajout aux journées. */
     public record ConfirmRequest(Boolean replace) { }
 
+    /** Suggestions de destinations selon le budget (§4.11). */
+    public record SuggestRequest(
+            @NotNull @Positive BigDecimal budget,
+            @Size(min = 3, max = 3) String currency,
+            @Min(1) @Max(30) Integer days,
+            @Min(1) @Max(50) Integer travelers,
+            @Size(max = 10) List<@Size(max = 50) String> preferences,
+            @Size(max = 100) String departureCity,
+            @Size(max = 50) String period) { }
+
+    public record DestinationSuggestion(String name, String country, BigDecimal estimatedBudget, String reason) { }
+
     // ------------------------------------------------------------ Proposition IA
 
     public record AiProposal(String title, String destination, BigDecimal estimatedBudget,
