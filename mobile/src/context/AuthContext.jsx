@@ -1,6 +1,8 @@
 import React, { createContext, useContext, useEffect, useState } from 'react';
 import * as SecureStore from 'expo-secure-store';
 import { authApi } from '../services/api/authApi';
+import { unregisterPush } from '../services/notifications/pushNotifications';
+import { wipeLocalData } from '../services/sync/syncService';
 const AuthContext = createContext(null);
 export function AuthProvider({ children }) {
     const [state, setState] = useState({ token: null, user: null, loading: true });
@@ -35,6 +37,8 @@ export function AuthProvider({ children }) {
         setState({ token, user, loading: false });
     };
     const logout = async () => {
+        await unregisterPush();
+        await wipeLocalData().catch(() => { });
         await SecureStore.deleteItemAsync('auth_token');
         setState({ token: null, user: null, loading: false });
     };
