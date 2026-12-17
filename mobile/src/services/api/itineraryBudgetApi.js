@@ -30,6 +30,14 @@ export const activityApi = {
     create: (tripId, body) => unwrap(api.post(`/api/trips/${tripId}/activities`, body)),
     update: (activityId, body) => unwrap(api.put(`/api/activities/${activityId}`, body)),
     remove: (activityId) => api.delete(`/api/activities/${activityId}`),
+    /** Téléverse une photo (JPEG/PNG/WebP, 5 Mo max) pour une activité existante. */
+    uploadPhoto: (activityId, uri, mimeType = 'image/jpeg') => {
+        const form = new FormData();
+        form.append('file', { uri, name: `photo.${mimeType.split('/')[1] ?? 'jpg'}`, type: mimeType });
+        return unwrap(api.post(`/api/activities/${activityId}/photo`, form, {
+            headers: { 'Content-Type': 'multipart/form-data' }, timeout: 60000,
+        }));
+    },
     reorder: (tripId, items) => unwrap(api.put(`/api/trips/${tripId}/activities/reorder`, { items })),
     accept: (activityId) => unwrap(api.post(`/api/activities/${activityId}/accept`)),
     reject: (activityId) => api.post(`/api/activities/${activityId}/reject`),
