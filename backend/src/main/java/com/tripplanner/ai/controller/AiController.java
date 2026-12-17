@@ -25,6 +25,12 @@ public class AiController {
         return ApiResponse.ok(service.generate(req));
     }
 
+    /** Suggestions de destinations adaptées à un budget. */
+    @PostMapping("/destinations/suggest")
+    public ApiResponse<List<DestinationSuggestion>> suggest(@Valid @RequestBody SuggestRequest req) {
+        return ApiResponse.ok(service.suggestDestinations(req));
+    }
+
     @PostMapping("/chat")
     public ApiResponse<ChatResponse> chat(@Valid @RequestBody ChatRequest req) {
         return ApiResponse.ok(service.chat(req));

@@ -1,6 +1,6 @@
 import { useEffect, useState } from 'react';
 import { ActivityIndicator, Alert, KeyboardAvoidingView, Platform, ScrollView, StyleSheet, Text, TextInput, TouchableOpacity, View } from 'react-native';
-import { Stack, useRouter } from 'expo-router';
+import { Stack, useLocalSearchParams, useRouter } from 'expo-router';
 import { aiApi, aiErrorMessage } from '../../services/api/aiApi';
 import { tripsApi } from '../../services/api/tripsApi';
 
@@ -13,12 +13,13 @@ const CURRENCIES = ['MAD', 'EUR', 'USD', 'GBP'];
 /** Formulaire de génération automatique d'un voyage (§4.3-A). */
 export default function GenerateScreen() {
   const router = useRouter();
+  const params = useLocalSearchParams();
   const [trips, setTrips] = useState([]);
   const [tripId, setTripId] = useState(null);
-  const [destination, setDestination] = useState('');
-  const [days, setDays] = useState('3');
-  const [budget, setBudget] = useState('');
-  const [currency, setCurrency] = useState('MAD');
+  const [destination, setDestination] = useState(params.destination ? String(params.destination) : '');
+  const [days, setDays] = useState(params.days ? String(params.days) : '3');
+  const [budget, setBudget] = useState(params.budget ? String(params.budget) : '');
+  const [currency, setCurrency] = useState(params.currency ? String(params.currency) : 'MAD');
   const [travelers, setTravelers] = useState('1');
   const [tripType, setTripType] = useState('Amis');
   const [preferences, setPreferences] = useState([]);
