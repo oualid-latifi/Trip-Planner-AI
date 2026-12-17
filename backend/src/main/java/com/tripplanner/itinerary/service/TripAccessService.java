@@ -25,7 +25,7 @@ import java.util.stream.Collectors;
  * en parallèle. Colonnes attendues :
  * <ul>
  *   <li>users(id, email, first_name, last_name)</li>
- *   <li>trips(id, owner_id, title, destination, start_date, end_date, budget, currency)</li>
+ *   <li>trips(id, owner_id, title, destination, departure_date, return_date, budget, currency)</li>
  *   <li>trip_members(trip_id, user_id, role) — role ∈ OWNER, EDITOR, VIEWER</li>
  * </ul>
  * Le principal Spring Security doit avoir l'email comme {@code getName()}.
@@ -84,7 +84,7 @@ public class TripAccessService {
 
     public TripInfo getTrip(Long tripId) {
         return jdbc.query("""
-                        select id, title, destination, budget, currency, start_date, end_date
+                        select id, title, destination, budget, currency, departure_date, return_date
                         from trips where id = ?""",
                         (rs, i) -> new TripInfo(
                                 rs.getLong("id"),
@@ -92,8 +92,8 @@ public class TripAccessService {
                                 rs.getString("destination"),
                                 rs.getBigDecimal("budget") != null ? rs.getBigDecimal("budget") : BigDecimal.ZERO,
                                 parseCurrency(rs.getString("currency")),
-                                rs.getObject("start_date", LocalDate.class),
-                                rs.getObject("end_date", LocalDate.class)),
+                                rs.getObject("departure_date", LocalDate.class),
+                                rs.getObject("return_date", LocalDate.class)),
                         tripId)
                 .stream().findFirst()
                 .orElseThrow(() -> new ResourceNotFoundException("Voyage introuvable : " + tripId));

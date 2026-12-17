@@ -3,8 +3,8 @@
 -- Partie 3 – Membre 3 (feature/itinerary-budget)
 --
 -- Dépend de V1 : tables users(id, email, first_name, last_name)
---                et trips(id, owner_id, title, destination, start_date,
---                         end_date, budget, currency)
+--                et trips(id, owner_id, title, destination, departure_date,
+--                         return_date, budget, currency)
 -- =====================================================================
 
 -- ---------------------------------------------------------------------
