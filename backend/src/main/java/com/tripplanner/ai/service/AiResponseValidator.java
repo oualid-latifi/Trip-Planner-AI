@@ -55,6 +55,21 @@ public class AiResponseValidator {
         return new AiResult(reply, proposal, root.path("replaceExisting").asBoolean(false));
     }
 
+    /** Valide la réponse de suggestion de destinations (1 à 8 destinations exploitables). */
+    public List<com.tripplanner.ai.dto.AiDtos.DestinationSuggestion> parseDestinations(String raw) {
+        JsonNode list = readJson(raw).path("destinations");
+        if (!list.isArray() || list.isEmpty()) throw new AiServiceException("L'IA n'a proposé aucune destination");
+        List<com.tripplanner.ai.dto.AiDtos.DestinationSuggestion> result = new ArrayList<>();
+        for (JsonNode d : list) {
+            String name = cut(text(d.path("name")), 120);
+            if (name == null || name.isBlank() || result.size() >= 8) continue;
+            result.add(new com.tripplanner.ai.dto.AiDtos.DestinationSuggestion(name, cut(text(d.path("country")), 80),
+                    money(d.path("estimatedBudget")), cut(text(d.path("reason")), 300)));
+        }
+        if (result.isEmpty()) throw new AiServiceException("Réponse de l'IA incomplète (aucune destination valide)");
+        return result;
+    }
+
     private AiProposal parseProposal(JsonNode node, Integer expectedDays) {
         JsonNode daysNode = node.path("days");
         if (!daysNode.isArray() || daysNode.isEmpty()) {

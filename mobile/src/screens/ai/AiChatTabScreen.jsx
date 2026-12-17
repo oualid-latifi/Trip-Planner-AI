@@ -51,6 +51,10 @@ export default function AiChatTabScreen() {
           <Ionicons name="sparkles" size={20} color="#fff" />
           <Text style={styles.actionText}>Générer un voyage</Text>
         </TouchableOpacity>
+        <TouchableOpacity style={[styles.action, { backgroundColor: '#0F766E' }]} onPress={() => router.push('/ai/suggest')}>
+          <Ionicons name="compass" size={20} color="#fff" />
+          <Text style={styles.actionText}>Idées selon budget</Text>
+        </TouchableOpacity>
         <TouchableOpacity style={[styles.action, { backgroundColor: PRIMARY }]} onPress={() => router.push('/chat/new')}>
           <Ionicons name="chatbubbles" size={20} color="#fff" />
           <Text style={styles.actionText}>Nouvelle discussion</Text>
@@ -90,8 +94,8 @@ const styles = StyleSheet.create({
   header: { backgroundColor: PRIMARY, paddingTop: 56, paddingBottom: 20, paddingHorizontal: 20 },
   title: { color: '#fff', fontSize: 24, fontWeight: '700' },
   sub: { color: '#CBD5E1', marginTop: 4 },
-  actions: { flexDirection: 'row', gap: 12, padding: 16 },
-  action: { flex: 1, borderRadius: 12, padding: 14, alignItems: 'center', gap: 6 },
+  actions: { flexDirection: 'row', flexWrap: 'wrap', gap: 10, padding: 16 },
+  action: { flexBasis: '30%', flexGrow: 1, borderRadius: 12, padding: 14, alignItems: 'center', gap: 6 },
   actionText: { color: '#fff', fontWeight: '600' },
   section: { marginHorizontal: 16, marginBottom: 8, fontWeight: '700', color: '#374151' },
   row: { flexDirection: 'row', alignItems: 'center', gap: 12, backgroundColor: '#fff', marginHorizontal: 16, marginBottom: 8, padding: 14, borderRadius: 12 },
