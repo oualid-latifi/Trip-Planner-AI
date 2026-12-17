@@ -20,7 +20,7 @@ Application mobile de planification de voyages avec assistant IA, développée �
 - **Photos** : le type de fichier est déterminé par sa signature binaire, pas par son nom ni son Content-Type.
 
 ## 4. Tests et validation
-- 22 tests unitaires backend (remboursements, validation IA, JWT, limite de requêtes, invitations, synchronisation, WebSocket, photos).
+- 24 tests unitaires backend (remboursements, validation IA, JWT, limite de requêtes, invitations, synchronisation, WebSocket, photos).
 - Collection Postman : 52+ requêtes, 58+ assertions, exécutée contre l'API réelle avec PostgreSQL (scénario à trois utilisateurs : droits, invitations, activités, dépenses, budget, remboursements, notifications, synchronisation).
 - Sécurité vérifiée : accès sans token / token invalide (401), voyage privé (403), modification de la dépense d'un autre (403), rôle lecteur sans droit d'écriture (403), WebSocket refusé sans JWT valide.
 - Le bundle Android complet se construit avec Metro (tous les écrans et dépendances se résolvent).
