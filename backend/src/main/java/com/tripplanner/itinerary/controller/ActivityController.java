@@ -25,10 +25,13 @@ public class ActivityController {
     private final ActivityService activityService;
     private final ItineraryService itineraryService;
     private final PdfExportService pdfExportService;
+    private final com.tripplanner.itinerary.service.PhotoStorageService photoStorage;
 
     public ActivityController(ActivityService activityService,
                               ItineraryService itineraryService,
-                              PdfExportService pdfExportService) {
+                              PdfExportService pdfExportService,
+                              com.tripplanner.itinerary.service.PhotoStorageService photoStorage) {
+        this.photoStorage = photoStorage;
         this.activityService = activityService;
         this.itineraryService = itineraryService;
         this.pdfExportService = pdfExportService;
@@ -86,6 +89,20 @@ public class ActivityController {
     public ApiResponse<List<ActivityResponse>> reorder(@PathVariable Long tripId,
                                                        @Valid @RequestBody ReorderRequest request) {
         return ApiResponse.ok(activityService.reorder(tripId, request));
+    }
+
+    @PostMapping(value = "/activities/{id}/photo", consumes = org.springframework.http.MediaType.MULTIPART_FORM_DATA_VALUE)
+    public ApiResponse<ActivityResponse> uploadPhoto(@PathVariable Long id,
+                                                     @RequestParam("file") org.springframework.web.multipart.MultipartFile file)
+            throws java.io.IOException {
+        activityService.get(id);                      // 404 / 403 avant d'écrire sur le disque
+        String url = photoStorage.store(file.getBytes());
+        try {
+            return ApiResponse.ok(activityService.setPhoto(id, url, photoStorage));
+        } catch (RuntimeException e) {
+            photoStorage.delete(url);                 // pas de fichier orphelin si l'accès est refusé
+            throw e;
+        }
     }
 
     @PostMapping("/activities/{id}/accept")

@@ -37,6 +37,8 @@ public class SecurityConfig {
                 .requestMatchers(HttpMethod.POST, "/api/auth/register", "/api/auth/login").permitAll()
                 // handshake WebSocket : le JWT est vérifié par WebSocketAuthInterceptor (paramètre ?token=)
                 .requestMatchers("/ws/**").permitAll()
+                // photos d'activités : noms aléatoires (UUID), servies sans en-tête Authorization pour <Image>
+                .requestMatchers(HttpMethod.GET, "/uploads/**").permitAll()
                 .anyRequest().authenticated()
             )
             .addFilterBefore(jwtFilter, UsernamePasswordAuthenticationFilter.class);
