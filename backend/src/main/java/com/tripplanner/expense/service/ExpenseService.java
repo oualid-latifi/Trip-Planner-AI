@@ -14,6 +14,8 @@ import com.tripplanner.itinerary.service.TripAccessService;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
+import com.tripplanner.common.enums.NotificationType;
+import com.tripplanner.websocket.TripEventPublisher;
 import java.math.BigDecimal;
 import java.math.RoundingMode;
 import java.time.LocalDate;
@@ -29,10 +31,13 @@ public class ExpenseService {
     private final ExpenseRepository expenseRepository;
     private final TripAccessService tripAccess;
     private final CurrencyService currencyService;
+    private final TripEventPublisher events;
 
     public ExpenseService(ExpenseRepository expenseRepository,
                           TripAccessService tripAccess,
-                          CurrencyService currencyService) {
+                          CurrencyService currencyService,
+                          TripEventPublisher events) {
+        this.events = events;
         this.expenseRepository = expenseRepository;
         this.tripAccess = tripAccess;
         this.currencyService = currencyService;
@@ -63,7 +68,25 @@ public class ExpenseService {
         Expense expense = new Expense(tripId);
         expense.setCreatedBy(access.userId());
         apply(expense, request, access.userId(), null);
-        return toResponse(expenseRepository.save(expense));
+        ExpenseResponse response = toResponse(expenseRepository.save(expense));
+        events.publish("EXPENSE_ADDED", tripId, "a ajouté la dépense « " + response.title() + " » ("
+                + response.amount().toPlainString() + " " + response.currency() + ")",
+                "EXPENSE", response.id(), NotificationType.EXPENSE_ADDED);
+        publishIfBudgetExceeded(tripId, response);
+        return response;
+    }
+
+    /** Alerte les participants lorsque cette dépense fait franchir le budget prévisionnel. */
+    private void publishIfBudgetExceeded(Long tripId, ExpenseResponse added) {
+        BigDecimal budget = tripAccess.getTrip(tripId).budget();
+        if (budget == null || budget.signum() <= 0) return;
+        BigDecimal after = expenseRepository.sumByTripId(tripId);
+        BigDecimal before = after.subtract(added.amountInTripCurrency());
+        if (before.compareTo(budget) <= 0 && after.compareTo(budget) > 0) {
+            events.publish("BUDGET_EXCEEDED", tripId, "a fait dépasser le budget du voyage de "
+                    + after.subtract(budget).setScale(2, java.math.RoundingMode.HALF_UP).toPlainString(),
+                    "TRIP", tripId, NotificationType.BUDGET_EXCEEDED);
+        }
     }
 
     /** Seuls l'auteur, le payeur ou le propriétaire du voyage peuvent modifier une dépense. */
@@ -73,7 +96,10 @@ public class ExpenseService {
         TripAccessService.Access access = tripAccess.requireMember(expense.getTripId());
         requireCanModify(expense, access);
         apply(expense, request, access.userId(), expenseId);
-        return toResponse(expenseRepository.saveAndFlush(expense));
+        ExpenseResponse response = toResponse(expenseRepository.saveAndFlush(expense));
+        events.publish("EXPENSE_UPDATED", response.tripId(), "a modifié la dépense « " + response.title() + " »",
+                "EXPENSE", response.id(), NotificationType.EXPENSE_ADDED);
+        return response;
     }
 
     @Transactional
@@ -81,7 +107,10 @@ public class ExpenseService {
         Expense expense = findExpense(expenseId);
         TripAccessService.Access access = tripAccess.requireMember(expense.getTripId());
         requireCanModify(expense, access);
+        String title = expense.getTitle();
         expenseRepository.delete(expense);
+        events.publish("EXPENSE_DELETED", access.userId() == null ? null : expense.getTripId(),
+                "a supprimé la dépense « " + title + " »", "EXPENSE", expenseId, NotificationType.EXPENSE_ADDED);
     }
 
     @Transactional(readOnly = true)

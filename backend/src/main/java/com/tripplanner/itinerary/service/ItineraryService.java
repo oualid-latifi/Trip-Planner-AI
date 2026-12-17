@@ -10,6 +10,8 @@ import com.tripplanner.itinerary.repository.ItineraryDayRepository;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
+import com.tripplanner.common.enums.NotificationType;
+import com.tripplanner.websocket.TripEventPublisher;
 import java.math.BigDecimal;
 import java.util.ArrayList;
 import java.util.LinkedHashMap;
@@ -29,11 +31,14 @@ public class ItineraryService {
     private final ActivityRepository activityRepository;
     private final ActivityService activityService;
     private final TripAccessService tripAccess;
+    private final TripEventPublisher events;
 
     public ItineraryService(ItineraryDayRepository dayRepository,
                             ActivityRepository activityRepository,
                             ActivityService activityService,
-                            TripAccessService tripAccess) {
+                            TripAccessService tripAccess,
+                            TripEventPublisher events) {
+        this.events = events;
         this.dayRepository = dayRepository;
         this.activityRepository = activityRepository;
         this.activityService = activityService;
@@ -123,6 +128,8 @@ public class ItineraryService {
             }
         }
         dayRepository.flush();
+        events.publish("ITINERARY_IMPORTED", tripId, "a mis à jour l'itinéraire", "ITINERARY", tripId,
+                NotificationType.ITINERARY_UPDATED);
         return getItinerary(tripId);
     }
 

@@ -11,6 +11,8 @@ import com.tripplanner.itinerary.repository.ItineraryDayRepository;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
+import com.tripplanner.common.enums.NotificationType;
+import com.tripplanner.websocket.TripEventPublisher;
 import java.time.LocalDate;
 import java.util.List;
 import java.util.Map;
@@ -28,10 +30,13 @@ public class ActivityService {
     private final ActivityRepository activityRepository;
     private final ItineraryDayRepository dayRepository;
     private final TripAccessService tripAccess;
+    private final TripEventPublisher events;
 
     public ActivityService(ActivityRepository activityRepository,
                            ItineraryDayRepository dayRepository,
-                           TripAccessService tripAccess) {
+                           TripAccessService tripAccess,
+                           TripEventPublisher events) {
+        this.events = events;
         this.activityRepository = activityRepository;
         this.dayRepository = dayRepository;
         this.tripAccess = tripAccess;
@@ -56,7 +61,10 @@ public class ActivityService {
                 : (day.getId() != null ? activityRepository.findMaxPosition(day.getId()) + 1 : 0);
         Activity activity = newActivity(day, request, access.userId());
         activity.setPosition(position);
-        return ActivityResponse.from(activityRepository.save(activity));
+        ActivityResponse response = ActivityResponse.from(activityRepository.save(activity));
+        events.publish("ACTIVITY_CREATED", tripId, "a ajouté l'activité « " + response.name() + " »",
+                "ACTIVITY", response.id(), NotificationType.ITINERARY_UPDATED);
+        return response;
     }
 
     @Transactional
@@ -78,15 +86,22 @@ public class ActivityService {
         apply(activity, request);
         if (request.position() != null) activity.setPosition(request.position());
         activity.setUpdatedBy(access.userId());
-        return ActivityResponse.from(activityRepository.saveAndFlush(activity));
+        ActivityResponse response = ActivityResponse.from(activityRepository.saveAndFlush(activity));
+        events.publish("ACTIVITY_UPDATED", response.tripId(), "a modifié l'activité « " + response.name() + " »",
+                "ACTIVITY", response.id(), NotificationType.ITINERARY_UPDATED);
+        return response;
     }
 
     @Transactional
     public void delete(Long activityId) {
         Activity activity = findActivity(activityId);
         tripAccess.requireEditor(activity.getTripId());
+        String name = activity.getName();
+        Long tripId = activity.getTripId();
         activity.getDay().removeActivity(activity);
         activityRepository.delete(activity);
+        events.publish("ACTIVITY_DELETED", tripId, "a supprimé l'activité « " + name + " »",
+                "ACTIVITY", activityId, NotificationType.ITINERARY_UPDATED);
     }
 
     /** Réorganise les activités (glisser-déposer, y compris d'une journée à l'autre). */
@@ -127,6 +142,8 @@ public class ActivityService {
         TripAccessService.Access access = tripAccess.requireEditor(activity.getTripId());
         activity.setStatus(Activity.Status.CONFIRMED);
         activity.setUpdatedBy(access.userId());
+        events.publish("ACTIVITY_ACCEPTED", activity.getTripId(), "a accepté la suggestion « " + activity.getName() + " »",
+                "ACTIVITY", activity.getId(), NotificationType.ITINERARY_UPDATED);
         return ActivityResponse.from(activity);
     }
 
