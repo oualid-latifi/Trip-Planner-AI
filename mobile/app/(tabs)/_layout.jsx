@@ -30,8 +30,8 @@ export default function TabsLayout() {
             },
         }}>
       <Tabs.Screen name="index" options={{ title: 'Accueil', tabBarIcon: tabIcon('home', 'home-outline') }}/>
-      <Tabs.Screen name="trips" options={{ title: 'Explorer', tabBarIcon: tabIcon('compass', 'compass-outline') }}/>
-      <Tabs.Screen name="ai" options={{ title: 'Voyages', tabBarIcon: tabIcon('bookmark', 'bookmark-outline') }}/>
+      <Tabs.Screen name="trips" options={{ title: 'Voyages', tabBarIcon: tabIcon('airplane', 'airplane-outline') }}/>
+      <Tabs.Screen name="ai" options={{ title: 'Assistant IA', tabBarIcon: tabIcon('sparkles', 'sparkles-outline') }}/>
       <Tabs.Screen name="expenses" options={{ title: 'Dépenses', tabBarIcon: tabIcon('wallet', 'wallet-outline') }}/>
       <Tabs.Screen name="profile" options={{ title: 'Profil', tabBarIcon: tabIcon('person', 'person-outline') }}/>
     </Tabs>);
