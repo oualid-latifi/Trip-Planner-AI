@@ -3,6 +3,7 @@ import { View, Text, TextInput, TouchableOpacity, StyleSheet, Alert, KeyboardAvo
 import { useRouter } from 'expo-router';
 import { Ionicons } from '@expo/vector-icons';
 import { useAuth } from '../../context/AuthContext';
+import { apiError } from '../../services/api/apiError';
 export default function RegisterScreen() {
     const { register } = useAuth();
     const router = useRouter();
@@ -17,6 +18,10 @@ export default function RegisterScreen() {
             Alert.alert('Champs requis', 'Veuillez remplir tous les champs.');
             return;
         }
+        if (!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(email.trim())) {
+            Alert.alert('Email invalide', 'Saisissez une adresse email valide (ex. nom@exemple.com).');
+            return;
+        }
         if (password.length < 8) {
             Alert.alert('Mot de passe trop court', 'Minimum 8 caractères.');
             return;
@@ -27,7 +32,7 @@ export default function RegisterScreen() {
             router.replace('/(tabs)');
         }
         catch (e) {
-            Alert.alert("Erreur d'inscription", e?.response?.data?.message ?? 'Une erreur est survenue.');
+            Alert.alert("Erreur d'inscription", apiError(e));
         }
         finally {
             setLoading(false);

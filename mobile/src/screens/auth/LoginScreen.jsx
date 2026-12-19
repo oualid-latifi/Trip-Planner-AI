@@ -3,6 +3,7 @@ import { View, Text, TextInput, TouchableOpacity, StyleSheet, Alert, KeyboardAvo
 import { useRouter } from 'expo-router';
 import { Ionicons } from '@expo/vector-icons';
 import { useAuth } from '../../context/AuthContext';
+import { apiError } from '../../services/api/apiError';
 export default function LoginScreen() {
     const { login } = useAuth();
     const router = useRouter();
@@ -21,7 +22,7 @@ export default function LoginScreen() {
             router.replace('/(tabs)');
         }
         catch (e) {
-            Alert.alert('Connexion échouée', e?.response?.data?.message ?? 'Email ou mot de passe incorrect.');
+            Alert.alert('Connexion échouée', apiError(e, 'Email ou mot de passe incorrect.'));
         }
         finally {
             setLoading(false);

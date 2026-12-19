@@ -1,7 +1,7 @@
 import { StyleSheet, Text, TouchableOpacity, View } from 'react-native';
 import { useRouter } from 'expo-router';
 import { useOfflineState } from '../hooks/useOfflineState';
-import { syncNow } from '../services/sync/syncService';
+import { checkConnection, syncNow } from '../services/sync/syncService';
 
 /** Bandeau global : hors ligne, modifications en attente, conflits à résoudre. */
 export default function OfflineBanner() {
@@ -20,6 +20,7 @@ export default function OfflineBanner() {
   return (
     <View style={[styles.bar, { backgroundColor: color }]}>
       <Text style={styles.text} numberOfLines={1}>{text}</Text>
+      {!online && (<TouchableOpacity onPress={checkConnection}><Text style={styles.action}>Réessayer</Text></TouchableOpacity>)}
       {online && !syncing && (needsAttention ? (
         <TouchableOpacity onPress={() => router.push('/sync')}><Text style={styles.action}>Résoudre</Text></TouchableOpacity>
       ) : pending > 0 ? (

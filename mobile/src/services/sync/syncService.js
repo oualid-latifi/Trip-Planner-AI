@@ -94,6 +94,12 @@ export async function wipeLocalData() {
 
 let monitor = null;
 
+/** Vérifie tout de suite si le serveur répond (bouton « Réessayer » du bandeau hors ligne). */
+export async function checkConnection() {
+  try { await client.get('/api/notifications/unread-count', { skipCache: true, timeout: 5000 }); } catch { /* toujours hors ligne */ }
+  return getOfflineState().online;
+}
+
 /** Surveille la connexion : dès que le serveur répond à nouveau, synchronise. */
 export function startConnectivityMonitor() {
   if (monitor) return () => {};

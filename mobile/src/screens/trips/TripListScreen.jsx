@@ -1,14 +1,22 @@
-import { useState, useCallback } from 'react';
-import { View, Text, FlatList, TouchableOpacity, StyleSheet, ActivityIndicator, Alert, RefreshControl, StatusBar, } from 'react-native';
+import { useMemo, useState, useCallback } from 'react';
+import { View, Text, FlatList, TouchableOpacity, StyleSheet, ActivityIndicator, Alert, RefreshControl, StatusBar, TextInput, ScrollView, } from 'react-native';
 import { useFocusEffect, useRouter } from 'expo-router';
 import { Ionicons } from '@expo/vector-icons';
 import { tripsApi } from '../../services/api/tripsApi';
-const STATUS_CONFIG = {
-    PLANNED: { label: 'Planifié', color: '#1D4ED8', bg: '#DBEAFE' },
-    ONGOING: { label: 'En cours', color: '#065F46', bg: '#D1FAE5' },
-    COMPLETED: { label: 'Terminé', color: '#374151', bg: '#F3F4F6' },
-    ARCHIVED: { label: 'Archivé', color: '#92400E', bg: '#FEF3C7' },
-};
+import { apiError } from '../../services/api/apiError';
+
+const FILTERS = [['ALL', 'Tous'], ['UPCOMING', 'À venir'], ['ONGOING', 'En cours'], ['PAST', 'Terminés'], ['ARCHIVED', 'Archivés']];
+const parse = (iso) => { const [y, m, d] = iso.split('-').map(Number); return new Date(y, m - 1, d); };
+const fmt = (iso) => parse(iso).toLocaleDateString('fr-FR', { day: 'numeric', month: 'short' });
+/** Phase réelle du voyage, calculée à partir des dates (le statut serveur n'évolue pas tout seul). */
+function phase(t) {
+    if (t.status === 'ARCHIVED') return { key: 'ARCHIVED', label: 'Archivé', color: '#92400E', bg: '#FEF3C7' };
+    const now = new Date(); now.setHours(0, 0, 0, 0);
+    const start = parse(t.departureDate), end = parse(t.returnDate);
+    if (now < start) { const n = Math.round((start - now) / 86400000); return { key: 'UPCOMING', label: n === 1 ? 'Demain' : `Dans ${n} j`, color: '#1D4ED8', bg: '#DBEAFE' }; }
+    if (now <= end) return { key: 'ONGOING', label: 'En cours', color: '#065F46', bg: '#D1FAE5' };
+    return { key: 'PAST', label: 'Terminé', color: '#374151', bg: '#F3F4F6' };
+}
 export default function TripListScreen() {
     const router = useRouter();
     const [trips, setTrips] = useState([]);
@@ -19,8 +27,8 @@ export default function TripListScreen() {
             const res = await tripsApi.list();
             setTrips(res.data.data);
         }
-        catch {
-            Alert.alert('Erreur', 'Impossible de charger les voyages.');
+        catch (e) {
+            Alert.alert('Chargement impossible', apiError(e));
         }
         finally {
             setLoading(false);
@@ -29,6 +37,15 @@ export default function TripListScreen() {
     }, []);
     // À chaque retour sur l'écran (après création/modification/suppression), la liste se met à jour.
     useFocusEffect(useCallback(() => { load(); }, [load]));
+    const [query, setQuery] = useState('');
+    const [filter, setFilter] = useState('ALL');
+    const visible = useMemo(() => {
+        const q = query.trim().toLowerCase();
+        return trips
+            .filter((t) => (filter === 'ALL' ? t.status !== 'ARCHIVED' : phase(t).key === filter))
+            .filter((t) => !q || `${t.title} ${t.destination}`.toLowerCase().includes(q))
+            .sort((a, b) => (a.departureDate < b.departureDate ? -1 : 1));
+    }, [trips, query, filter]);
     if (loading) {
         return (<View style={styles.centered}>
         <ActivityIndicator size="large" color="#1E3A5F"/>
@@ -48,15 +65,28 @@ export default function TripListScreen() {
         </TouchableOpacity>
       </View>
 
-      <FlatList data={trips} keyExtractor={t => String(t.id)} contentContainerStyle={trips.length === 0 ? styles.emptyContainer : styles.list} refreshControl={<RefreshControl refreshing={refreshing} onRefresh={() => { setRefreshing(true); load(); }} colors={['#1E3A5F']}/>} ListEmptyComponent={<View style={styles.emptyWrap}>
+      <View style={styles.searchWrap}>
+        <Ionicons name="search" size={16} color="#9CA3AF"/>
+        <TextInput style={styles.searchInput} value={query} onChangeText={setQuery} placeholder="Rechercher un voyage ou une destination" returnKeyType="search"/>
+        {query ? <TouchableOpacity onPress={() => setQuery('')}><Ionicons name="close-circle" size={18} color="#9CA3AF"/></TouchableOpacity> : null}
+      </View>
+      <View style={{ height: 44 }}>
+        <ScrollView horizontal showsHorizontalScrollIndicator={false} contentContainerStyle={styles.filters}>
+          {FILTERS.map(([key, label]) => (<TouchableOpacity key={key} onPress={() => setFilter(key)} style={[styles.filter, filter === key && styles.filterActive]}>
+              <Text style={[styles.filterText, filter === key && { color: '#fff' }]}>{label}</Text>
+            </TouchableOpacity>))}
+        </ScrollView>
+      </View>
+
+      <FlatList data={visible} keyExtractor={t => String(t.id)} contentContainerStyle={visible.length === 0 ? styles.emptyContainer : styles.list} refreshControl={<RefreshControl refreshing={refreshing} onRefresh={() => { setRefreshing(true); load(); }} colors={['#1E3A5F']}/>} ListEmptyComponent={<View style={styles.emptyWrap}>
             <Ionicons name="airplane-outline" size={64} color="#D1D5DB"/>
-            <Text style={styles.emptyTitle}>Aucun voyage</Text>
-            <Text style={styles.emptyDesc}>Créez votre premier voyage en appuyant sur +</Text>
+            <Text style={styles.emptyTitle}>{trips.length === 0 ? 'Aucun voyage' : 'Aucun résultat'}</Text>
+            <Text style={styles.emptyDesc}>{trips.length === 0 ? 'Créez votre premier voyage en appuyant sur +' : 'Essayez un autre filtre ou une autre recherche.'}</Text>
             <TouchableOpacity style={styles.emptyBtn} onPress={() => router.push('/trips/new')}>
               <Text style={styles.emptyBtnText}>Créer un voyage</Text>
             </TouchableOpacity>
           </View>} renderItem={({ item }) => {
-            const s = STATUS_CONFIG[item.status] ?? STATUS_CONFIG.PLANNED;
+            const s = phase(item);
             return (<TouchableOpacity style={styles.card} onPress={() => router.push(`/trips/${item.id}`)} activeOpacity={0.85}>
               <View style={styles.cardTop}>
                 <View style={styles.cardIconWrap}>
@@ -77,7 +107,7 @@ export default function TripListScreen() {
               <View style={styles.cardBottom}>
                 <View style={styles.cardMeta}>
                   <Ionicons name="calendar-outline" size={13} color="#9CA3AF"/>
-                  <Text style={styles.cardMetaText}>{item.departureDate} → {item.returnDate}</Text>
+                  <Text style={styles.cardMetaText}>{fmt(item.departureDate)} → {fmt(item.returnDate)} · {item.participantCount} 👤</Text>
                 </View>
                 {item.budget != null && (<View style={styles.cardMeta}>
                     <Ionicons name="wallet-outline" size={13} color="#9CA3AF"/>
@@ -95,6 +125,12 @@ const styles = StyleSheet.create({
     headerTitle: { color: '#fff', fontSize: 22, fontWeight: '800' },
     headerSub: { color: '#93C5FD', fontSize: 13, marginTop: 2 },
     addBtn: { width: 44, height: 44, borderRadius: 22, backgroundColor: '#3B82F6', justifyContent: 'center', alignItems: 'center' },
+    searchWrap: { flexDirection: 'row', alignItems: 'center', gap: 8, backgroundColor: '#fff', margin: 12, marginBottom: 6, borderRadius: 12, paddingHorizontal: 12, borderWidth: 1, borderColor: '#E5E7EB' },
+    searchInput: { flex: 1, paddingVertical: 10 },
+    filters: { paddingHorizontal: 12, gap: 8, alignItems: 'center' },
+    filter: { paddingHorizontal: 14, paddingVertical: 7, borderRadius: 18, backgroundColor: '#E5E7EB' },
+    filterActive: { backgroundColor: '#1E3A5F' },
+    filterText: { color: '#374151', fontWeight: '600', fontSize: 13 },
     list: { padding: 16, paddingBottom: 32 },
     emptyContainer: { flex: 1 },
     emptyWrap: { flex: 1, justifyContent: 'center', alignItems: 'center', paddingTop: 100 },
