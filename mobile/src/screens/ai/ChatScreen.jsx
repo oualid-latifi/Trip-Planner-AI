@@ -1,5 +1,5 @@
 import { useCallback, useEffect, useRef, useState } from 'react';
-import { ActivityIndicator, Alert, FlatList, KeyboardAvoidingView, Platform, StyleSheet, Switch, Text, TextInput, TouchableOpacity, View } from 'react-native';
+import { ActivityIndicator, Alert, Animated, FlatList, KeyboardAvoidingView, Platform, StyleSheet, Switch, Text, TextInput, TouchableOpacity, View } from 'react-native';
 import { Stack, useLocalSearchParams, useRouter } from 'expo-router';
 import { Ionicons } from '@expo/vector-icons';
 import { aiApi, aiErrorMessage } from '../../services/api/aiApi';
@@ -60,6 +60,15 @@ export default function ChatScreen() {
     }
   }, [text, sending, conversationId, tripId]);
 
+  // Réessayer : retire le message d'erreur et renvoie la dernière question de l'utilisateur.
+  const retry = (errMsg) => {
+    const idx = messages.findIndex((m) => m.id === errMsg.id);
+    const last = [...messages.slice(0, idx)].reverse().find((m) => m.role === 'USER');
+    if (!last) return;
+    setMessages((l) => l.filter((m) => m.id !== errMsg.id && m.id !== last.id));
+    send(last.content);
+  };
+
   const updateStatus = (id, proposalStatus) =>
     setMessages((l) => l.map((m) => (m.id === id ? { ...m, proposalStatus } : m)));
 
@@ -114,12 +123,19 @@ export default function ChatScreen() {
               ))}
             </View>
           }
-          renderItem={({ item }) => <Bubble message={item} onConfirm={confirm} onDismiss={dismiss} canSave={!!tripId} />}
+          renderItem={({ item }) => <Bubble message={item} onConfirm={confirm} onDismiss={dismiss} canSave={!!tripId} onRetry={retry} />}
           onContentSizeChange={scrollDown}
         />
       )}
 
-      {sending && <Text style={styles.typing}>L'assistant réfléchit…</Text>}
+      {sending && <TypingDots />}
+      {messages.length > 0 && !sending && (
+        <FlatList horizontal data={SUGGESTIONS} keyExtractor={(x) => x} showsHorizontalScrollIndicator={false}
+          style={styles.quickBar} contentContainerStyle={{ paddingHorizontal: 10, gap: 8 }}
+          renderItem={({ item }) => (
+            <TouchableOpacity style={styles.quick} onPress={() => send(item)}><Text style={styles.quickText}>{item}</Text></TouchableOpacity>
+          )} />
+      )}
       <View style={styles.inputBar}>
         <TextInput style={styles.input} value={text} onChangeText={setText} placeholder="Écrivez votre demande…"
           multiline maxLength={2000} onSubmitEditing={() => send()} />
@@ -132,20 +148,46 @@ export default function ChatScreen() {
   );
 }
 
-function Bubble({ message, onConfirm, onDismiss, canSave }) {
+function TypingDots() {
+  const dots = useRef([0, 1, 2].map(() => new Animated.Value(0.3))).current;
+  useEffect(() => {
+    const loops = dots.map((v, i) => Animated.loop(Animated.sequence([
+      Animated.delay(i * 160),
+      Animated.timing(v, { toValue: 1, duration: 360, useNativeDriver: true }),
+      Animated.timing(v, { toValue: 0.3, duration: 360, useNativeDriver: true }),
+    ])));
+    loops.forEach((l) => l.start());
+    return () => loops.forEach((l) => l.stop());
+  }, [dots]);
+  return (
+    <View style={styles.typingRow}>
+      <View style={styles.typingBubble}>
+        {dots.map((v, i) => <Animated.View key={i} style={[styles.dot, { opacity: v }]} />)}
+      </View>
+      <Text style={styles.typing}>L'assistant prépare une réponse…</Text>
+    </View>
+  );
+}
+
+function Bubble({ message, onConfirm, onDismiss, canSave, onRetry }) {
   const mine = message.role === 'USER';
   const [replace, setReplace] = useState(false);
   const proposal = message.proposal;
   return (
     <View style={[styles.bubbleWrap, mine ? { alignItems: 'flex-end' } : { alignItems: 'flex-start' }]}>
       <View style={[styles.bubble, mine ? styles.mine : styles.theirs, message.error && styles.error]}>
-        <Text style={[styles.bubbleText, mine && { color: '#fff' }]}>{message.content}</Text>
+        <Text selectable style={[styles.bubbleText, mine && { color: '#fff' }]}>{message.content}</Text>
       </View>
+      {message.error && onRetry ? (
+        <TouchableOpacity onPress={() => onRetry(message)} style={styles.retry}>
+          <Ionicons name="refresh" size={14} color={ACCENT} /><Text style={{ color: ACCENT, fontWeight: '600' }}> Réessayer</Text>
+        </TouchableOpacity>
+      ) : null}
       {proposal && (
         <View style={styles.proposal}>
           <Text style={styles.proposalTitle}>{proposal.title ?? 'Programme proposé'}</Text>
           {proposal.estimatedBudget != null && (
-            <Text style={styles.proposalMeta}>Budget estimé (indicatif) : {proposal.estimatedBudget}</Text>
+            <Text style={styles.proposalMeta}>Budget estimé (indicatif) : {proposal.estimatedBudget} {proposal.currency ?? ''}</Text>
           )}
           {proposal.days.map((d) => (
             <View key={d.dayNumber} style={{ marginTop: 8 }}>
@@ -213,7 +255,14 @@ const styles = StyleSheet.create({
   replaceRow: { flexDirection: 'row', alignItems: 'center', marginTop: 12 },
   proposalActions: { flexDirection: 'row', gap: 10, marginTop: 12 },
   btn: { flex: 1, borderRadius: 10, padding: 12, alignItems: 'center' },
+  retry: { flexDirection: 'row', alignItems: 'center', marginTop: 4, marginLeft: 4 },
   status: { marginTop: 12, fontWeight: '600' },
+  typingRow: { flexDirection: 'row', alignItems: 'center', paddingHorizontal: 12, paddingBottom: 6, gap: 8 },
+  typingBubble: { flexDirection: 'row', gap: 4, backgroundColor: '#fff', borderRadius: 14, paddingHorizontal: 12, paddingVertical: 10, borderWidth: 1, borderColor: '#E5E7EB' },
+  dot: { width: 7, height: 7, borderRadius: 4, backgroundColor: PRIMARY },
+  quickBar: { maxHeight: 44, flexGrow: 0, paddingVertical: 4 },
+  quick: { backgroundColor: '#fff', borderRadius: 16, paddingHorizontal: 12, paddingVertical: 7, borderWidth: 1, borderColor: '#D1D5DB' },
+  quickText: { color: PRIMARY, fontSize: 13 },
   typing: { paddingHorizontal: 16, paddingBottom: 4, color: '#6B7280', fontStyle: 'italic' },
   inputBar: { flexDirection: 'row', alignItems: 'flex-end', padding: 10, gap: 8, backgroundColor: '#fff', borderTopWidth: 1, borderColor: '#E5E7EB' },
   input: { flex: 1, maxHeight: 110, backgroundColor: '#F3F4F6', borderRadius: 20, paddingHorizontal: 14, paddingVertical: 10 },

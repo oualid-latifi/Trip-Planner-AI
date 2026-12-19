@@ -5,17 +5,19 @@ import { useAuth } from '../../context/AuthContext';
 import NotificationBell from '../../components/NotificationBell';
 const { width } = Dimensions.get('window');
 const CARD_W = width * 0.55;
+// Raccourcis vers les vraies fonctionnalités de l'application.
 const CATEGORIES = [
-    { icon: 'airplane-outline', label: 'Vols', color: '#10B981', bg: '#D1FAE5', route: '/(tabs)/ai' },
-    { icon: 'business-outline', label: 'Hôtels', color: '#3B82F6', bg: '#DBEAFE', route: '/(tabs)/ai' },
-    { icon: 'sunny-outline', label: 'Séjours', color: '#F59E0B', bg: '#FEF3C7', route: '/trips/new' },
-    { icon: 'location-outline', label: 'Activités', color: '#EC4899', bg: '#FCE7F3', route: '/(tabs)/trips' },
+    { icon: 'add-circle-outline', label: 'Nouveau', color: '#E8623A', bg: '#FEE2E2', route: '/trips/new' },
+    { icon: 'sparkles-outline', label: 'IA', color: '#7C3AED', bg: '#EDE9FE', route: '/ai/generate' },
+    { icon: 'compass-outline', label: 'Idées', color: '#0F766E', bg: '#CCFBF1', route: '/ai/suggest' },
+    { icon: 'briefcase-outline', label: 'Mes voyages', color: '#2563EB', bg: '#DBEAFE', route: '/(tabs)/trips' },
 ];
+// Inspirations : un appui prépare l'itinéraire de cette destination avec l'assistant (aucun prix inventé).
 const DESTINATIONS = [
-    { name: 'Marrakech', price: 'Dès 450 MAD', color: '#B45309', accent: '#E8623A' },
-    { name: 'Chefchaouen', price: 'Dès 320 MAD', color: '#1E3A5F', accent: '#3B82F6' },
-    { name: 'Essaouira', price: 'Dès 280 MAD', color: '#065F46', accent: '#10B981' },
-    { name: 'Fès', price: 'Dès 390 MAD', color: '#5B21B6', accent: '#8B5CF6' },
+    { name: 'Marrakech', tag: 'Médina, souks, jardins', color: '#B45309', accent: '#E8623A' },
+    { name: 'Chefchaouen', tag: 'La ville bleue', color: '#1E3A5F', accent: '#3B82F6' },
+    { name: 'Essaouira', tag: 'Plage et remparts', color: '#065F46', accent: '#10B981' },
+    { name: 'Fès', tag: 'Histoire et artisanat', color: '#5B21B6', accent: '#8B5CF6' },
 ];
 export default function HomeScreen() {
     const { user } = useAuth();
@@ -41,7 +43,7 @@ export default function HomeScreen() {
         {/* ── Barre de recherche ── */}
         <TouchableOpacity style={s.searchBar} onPress={() => router.push('/trips/new')} activeOpacity={0.8}>
           <Ionicons name="search-outline" size={18} color="#E8623A" style={{ marginRight: 10 }}/>
-          <Text style={s.searchPlaceholder}>Destination, dates, voyageurs</Text>
+          <Text style={s.searchPlaceholder}>Où partez-vous ? Destination, dates, voyageurs</Text>
         </TouchableOpacity>
 
         {/* ── Catégories ── */}
@@ -56,21 +58,21 @@ export default function HomeScreen() {
 
         {/* ── Destinations populaires ── */}
         <View style={s.sectionRow}>
-          <Text style={s.sectionTitle}>Destinations populaires</Text>
+          <Text style={s.sectionTitle}>Inspirations</Text>
           <TouchableOpacity onPress={() => router.push('/(tabs)/trips')}>
-            <Text style={s.seeAll}>Voir tout</Text>
+            <Text style={s.seeAll}>Mes voyages</Text>
           </TouchableOpacity>
         </View>
 
         <ScrollView horizontal showsHorizontalScrollIndicator={false} contentContainerStyle={s.destRow}>
-          {DESTINATIONS.map((d) => (<TouchableOpacity key={d.name} style={[s.destCard, { width: CARD_W, backgroundColor: d.color }]} onPress={() => router.push('/trips/new')} activeOpacity={0.88}>
+          {DESTINATIONS.map((d) => (<TouchableOpacity key={d.name} style={[s.destCard, { width: CARD_W, backgroundColor: d.color }]} onPress={() => router.push({ pathname: '/ai/generate', params: { destination: d.name } })} activeOpacity={0.88}>
               {/* Cercle décoratif */}
               <View style={[s.destCircle, { backgroundColor: d.accent }]}/>
 
               {/* Texte en bas */}
               <View style={s.destTextWrap}>
                 <Text style={s.destName}>{d.name}</Text>
-                <Text style={s.destPrice}>{d.price}</Text>
+                <Text style={s.destPrice}>{d.tag}</Text>
               </View>
             </TouchableOpacity>))}
         </ScrollView>

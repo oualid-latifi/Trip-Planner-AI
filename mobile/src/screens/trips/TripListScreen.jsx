@@ -1,6 +1,6 @@
-import { useEffect, useState, useCallback } from 'react';
+import { useState, useCallback } from 'react';
 import { View, Text, FlatList, TouchableOpacity, StyleSheet, ActivityIndicator, Alert, RefreshControl, StatusBar, } from 'react-native';
-import { useRouter } from 'expo-router';
+import { useFocusEffect, useRouter } from 'expo-router';
 import { Ionicons } from '@expo/vector-icons';
 import { tripsApi } from '../../services/api/tripsApi';
 const STATUS_CONFIG = {
@@ -27,7 +27,8 @@ export default function TripListScreen() {
             setRefreshing(false);
         }
     }, []);
-    useEffect(() => { load(); }, [load]);
+    // À chaque retour sur l'écran (après création/modification/suppression), la liste se met à jour.
+    useFocusEffect(useCallback(() => { load(); }, [load]));
     if (loading) {
         return (<View style={styles.centered}>
         <ActivityIndicator size="large" color="#1E3A5F"/>

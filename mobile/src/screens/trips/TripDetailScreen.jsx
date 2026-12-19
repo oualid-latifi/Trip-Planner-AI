@@ -1,6 +1,6 @@
 import { useEffect, useState } from 'react';
 import { View, Text, TouchableOpacity, StyleSheet, ScrollView, Alert, ActivityIndicator, } from 'react-native';
-import { useRouter, useLocalSearchParams } from 'expo-router';
+import { Stack, useRouter, useLocalSearchParams } from 'expo-router';
 import { tripsApi } from '../../services/api/tripsApi';
 export default function TripDetailScreen() {
     const { id } = useLocalSearchParams();
@@ -52,74 +52,87 @@ export default function TripDetailScreen() {
     };
     if (loading || !trip)
         return <ActivityIndicator style={styles.center} size="large" color="#1E3A5F"/>;
-    return (<ScrollView style={styles.container} contentContainerStyle={{ paddingBottom: 32 }}>
-      <Text style={styles.title}>{trip.title}</Text>
-      <Text style={styles.destination}>📍 {trip.destination}</Text>
-
-      <View style={styles.section}>
-        <Row label="Départ" value={trip.departureDate}/>
-        <Row label="Retour" value={trip.returnDate}/>
-        <Row label="Participants" value={String(trip.participantCount)}/>
-        {trip.budget != null && <Row label="Budget" value={`${trip.budget} ${trip.currency}`}/>}
-        <Row label="Statut" value={trip.status}/>
+    const info = describeTrip(trip);
+    return (<ScrollView style={styles.container} contentContainerStyle={{ paddingBottom: 40 }}>
+      <Stack.Screen options={{ headerShown: true, title: trip.title }}/>
+      <View style={styles.hero}>
+        <Text style={styles.heroDest}>📍 {trip.destination}</Text>
+        <Text style={styles.heroTitle}>{trip.title}</Text>
+        <View style={[styles.badge, { backgroundColor: info.color }]}><Text style={styles.badgeText}>{info.label}</Text></View>
+        <Text style={styles.heroDates}>{formatDate(trip.departureDate)}  →  {formatDate(trip.returnDate)}</Text>
+        <Text style={styles.heroMeta}>{info.days} jour{info.days > 1 ? 's' : ''} · {trip.participantCount} voyageur{trip.participantCount > 1 ? 's' : ''}{trip.budget != null ? ` · ${trip.budget} ${trip.currency}` : ''}</Text>
       </View>
 
       {trip.description ? (<View style={styles.section}>
-          <Text style={styles.sectionTitle}>Description</Text>
+          <Text style={styles.sectionTitle}>Notes</Text>
           <Text style={styles.desc}>{trip.description}</Text>
         </View>) : null}
 
-      {/* Navigation vers les modules des autres membres */}
+      <Text style={styles.groupTitle}>Organiser</Text>
       <View style={styles.nav}>
-        <NavButton label="🗓 Itinéraire" onPress={() => router.push(`/trips/${id}/itinerary`)}/>
-        <NavButton label="🗺 Carte" onPress={() => router.push(`/trips/${id}/map`)}/>
-        <NavButton label="💰 Budget" onPress={() => router.push(`/trips/${id}/budget`)}/>
-        <NavButton label="✨ Assistant IA" onPress={() => router.push({ pathname: '/chat/new', params: { tripId: id } })}/>
-        <NavButton label="👥 Participants" onPress={() => router.push(`/trips/${id}/members`)}/>
-        <NavButton label="💸 Remboursements" onPress={() => router.push(`/trips/${id}/settlements`)}/>
+        <NavButton icon="🗓" label="Itinéraire" onPress={() => router.push(`/trips/${id}/itinerary`)}/>
+        <NavButton icon="🗺" label="Carte" onPress={() => router.push(`/trips/${id}/map`)}/>
+        <NavButton icon="✨" label="Assistant IA" onPress={() => router.push({ pathname: '/chat/new', params: { tripId: id } })}/>
+        <NavButton icon="👥" label="Participants" onPress={() => router.push(`/trips/${id}/members`)}/>
+      </View>
+      <Text style={styles.groupTitle}>Argent</Text>
+      <View style={styles.nav}>
+        <NavButton icon="💰" label="Budget" onPress={() => router.push(`/trips/${id}/budget`)}/>
+        <NavButton icon="💸" label="Remboursements" onPress={() => router.push(`/trips/${id}/settlements`)}/>
       </View>
 
-      {/* Actions */}
       <TouchableOpacity style={styles.editBtn} onPress={() => router.push({ pathname: '/trips/new', params: { editId: id } })}>
-        <Text style={styles.editBtnText}>✏️ Modifier</Text>
+        <Text style={styles.editBtnText}>✏️ Modifier le voyage</Text>
       </TouchableOpacity>
-
-      {trip.status !== 'ARCHIVED' && (<TouchableOpacity style={styles.archiveBtn} onPress={handleArchive}>
-          <Text style={styles.editBtnText}>📦 Archiver</Text>
-        </TouchableOpacity>)}
-
-      <TouchableOpacity style={styles.deleteBtn} onPress={handleDelete}>
-        <Text style={styles.editBtnText}>🗑 Supprimer</Text>
-      </TouchableOpacity>
+      <View style={styles.secondaryRow}>
+        {trip.status !== 'ARCHIVED' && (<TouchableOpacity style={styles.archiveBtn} onPress={handleArchive}>
+            <Text style={styles.secondaryText}>📦 Archiver</Text>
+          </TouchableOpacity>)}
+        <TouchableOpacity style={styles.deleteBtn} onPress={handleDelete}>
+          <Text style={[styles.secondaryText, { color: '#B91C1C' }]}>🗑 Supprimer</Text>
+        </TouchableOpacity>
+      </View>
     </ScrollView>);
 }
-function Row({ label, value }) {
-    return (<View style={styles.row}>
-      <Text style={styles.rowLabel}>{label}</Text>
-      <Text style={styles.rowValue}>{value}</Text>
-    </View>);
+const parse = (iso) => { const [y, m, d] = iso.split('-').map(Number); return new Date(y, m - 1, d); };
+const formatDate = (iso) => parse(iso).toLocaleDateString('fr-FR', { day: 'numeric', month: 'short', year: 'numeric' });
+function describeTrip(trip) {
+    const start = parse(trip.departureDate), end = parse(trip.returnDate);
+    const now = new Date(); now.setHours(0, 0, 0, 0);
+    const days = Math.round((end - start) / 86400000) + 1;
+    if (trip.status === 'ARCHIVED') return { days, label: 'Archivé', color: '#6B7280' };
+    if (now < start) { const n = Math.round((start - now) / 86400000); return { days, label: n === 1 ? 'Départ demain' : `Départ dans ${n} jours`, color: '#2563EB' }; }
+    if (now <= end) return { days, label: 'En cours', color: '#059669' };
+    return { days, label: 'Terminé', color: '#6B7280' };
 }
-function NavButton({ label, onPress }) {
+function NavButton({ icon, label, onPress }) {
     return (<TouchableOpacity style={styles.navBtn} onPress={onPress}>
+      <Text style={styles.navIcon}>{icon}</Text>
       <Text style={styles.navBtnText}>{label}</Text>
     </TouchableOpacity>);
 }
 const styles = StyleSheet.create({
-    container: { flex: 1, backgroundColor: '#f5f5f5', padding: 20 },
+    container: { flex: 1, backgroundColor: '#F5F6F8' },
     center: { flex: 1, justifyContent: 'center' },
-    title: { fontSize: 22, fontWeight: 'bold', color: '#1E3A5F', marginBottom: 4 },
-    destination: { fontSize: 16, color: '#555', marginBottom: 20 },
-    section: { backgroundColor: '#fff', borderRadius: 12, padding: 16, marginBottom: 16, elevation: 1 },
-    sectionTitle: { fontSize: 15, fontWeight: '600', color: '#1E3A5F', marginBottom: 8 },
+    hero: { backgroundColor: '#1E3A5F', padding: 22, paddingTop: 18, borderBottomLeftRadius: 24, borderBottomRightRadius: 24, marginBottom: 16 },
+    heroDest: { color: '#BFD3EA', fontSize: 14, fontWeight: '600' },
+    heroTitle: { color: '#fff', fontSize: 25, fontWeight: '800', marginTop: 4, marginBottom: 10 },
+    badge: { alignSelf: 'flex-start', borderRadius: 12, paddingHorizontal: 10, paddingVertical: 4, marginBottom: 12 },
+    badgeText: { color: '#fff', fontWeight: '700', fontSize: 12 },
+    heroDates: { color: '#fff', fontSize: 15, fontWeight: '600' },
+    heroMeta: { color: '#BFD3EA', marginTop: 4 },
+    section: { backgroundColor: '#fff', borderRadius: 14, padding: 16, marginHorizontal: 16, marginBottom: 12 },
+    sectionTitle: { fontSize: 14, fontWeight: '700', color: '#1E3A5F', marginBottom: 6 },
     desc: { fontSize: 14, color: '#444', lineHeight: 20 },
-    row: { flexDirection: 'row', justifyContent: 'space-between', paddingVertical: 6, borderBottomWidth: 1, borderColor: '#f0f0f0' },
-    rowLabel: { fontSize: 14, color: '#888' },
-    rowValue: { fontSize: 14, color: '#333', fontWeight: '500' },
-    nav: { flexDirection: 'row', flexWrap: 'wrap', gap: 8, marginBottom: 20 },
-    navBtn: { backgroundColor: '#E8F0FE', borderRadius: 8, padding: 10, minWidth: '45%', alignItems: 'center' },
-    navBtnText: { color: '#1E3A5F', fontWeight: '600', fontSize: 13 },
-    editBtn: { backgroundColor: '#1E3A5F', borderRadius: 8, padding: 14, alignItems: 'center', marginBottom: 10 },
-    archiveBtn: { backgroundColor: '#FF9800', borderRadius: 8, padding: 14, alignItems: 'center', marginBottom: 10 },
-    deleteBtn: { backgroundColor: '#c0392b', borderRadius: 8, padding: 14, alignItems: 'center' },
-    editBtnText: { color: '#fff', fontSize: 15, fontWeight: '600' },
+    groupTitle: { marginHorizontal: 20, marginTop: 8, marginBottom: 8, color: '#6B7280', fontWeight: '700', fontSize: 12, textTransform: 'uppercase' },
+    nav: { flexDirection: 'row', flexWrap: 'wrap', gap: 10, paddingHorizontal: 16, marginBottom: 8 },
+    navBtn: { backgroundColor: '#fff', borderRadius: 14, paddingVertical: 16, width: '47.8%', alignItems: 'center', borderWidth: 1, borderColor: '#E5E7EB' },
+    navIcon: { fontSize: 24, marginBottom: 6 },
+    navBtnText: { color: '#1E3A5F', fontWeight: '700', fontSize: 13 },
+    editBtn: { backgroundColor: '#E8623A', borderRadius: 14, padding: 15, alignItems: 'center', marginHorizontal: 16, marginTop: 14 },
+    editBtnText: { color: '#fff', fontSize: 15, fontWeight: '700' },
+    secondaryRow: { flexDirection: 'row', gap: 10, marginHorizontal: 16, marginTop: 10 },
+    archiveBtn: { flex: 1, backgroundColor: '#fff', borderRadius: 12, padding: 13, alignItems: 'center', borderWidth: 1, borderColor: '#E5E7EB' },
+    deleteBtn: { flex: 1, backgroundColor: '#fff', borderRadius: 12, padding: 13, alignItems: 'center', borderWidth: 1, borderColor: '#FCA5A5' },
+    secondaryText: { color: '#374151', fontWeight: '600' },
 });

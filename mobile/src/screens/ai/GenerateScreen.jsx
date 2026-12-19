@@ -27,7 +27,12 @@ export default function GenerateScreen() {
   const [loading, setLoading] = useState(false);
 
   useEffect(() => {
-    tripsApi.list().then((res) => setTrips(res.data.data)).catch(() => {});
+    tripsApi.list().then((res) => {
+      const list = res.data.data;
+      setTrips(list);
+      const wanted = params.tripId ? list.find((t) => t.id === Number(params.tripId)) : null;
+      if (wanted) pickTrip(wanted);                 // venant de « Créer le voyage » : tout est prérempli
+    }).catch(() => {});
   }, []);
 
   const pickTrip = (trip) => {
