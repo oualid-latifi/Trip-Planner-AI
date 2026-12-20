@@ -62,3 +62,6 @@ npx eas build -p android --profile preview
 3. Pare-feu Windows : autoriser Java / le port 8080 sur le réseau privé.
 4. Test : depuis le navigateur du téléphone, ouvrir `http://<IP-du-PC>:8080/api/auth/login` ; une réponse (même « 405 ») signifie que le serveur est joignable.
 5. Relancer Expo avec `npx expo start -c` après tout changement de `.env`.
+
+## Production : secret JWT
+Le secret par défaut (`app.jwt.secret`) n'existe que dans le profil `dev` et est **public** dans le dépôt. En production, lancer avec `SPRING_PROFILES_ACTIVE=prod` et définir `JWT_SECRET` (≥ 32 caractères aléatoires) : sans cette variable, l'application refuse de démarrer.

@@ -61,6 +61,7 @@ export default function GenerateScreen() {
         budget: budget ? Number(budget.replace(',', '.')) : null, currency,
         travelers: parseInt(travelers, 10) || 1, tripType, preferences, notes: notes.trim() || null,
       });
+      if (!res?.conversationId) throw new Error('Réponse invalide du serveur');
       router.replace(`/chat/${res.conversationId}`);
     } catch (e) {
       Alert.alert('Génération impossible', aiErrorMessage(e));

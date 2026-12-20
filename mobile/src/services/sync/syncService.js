@@ -93,6 +93,8 @@ export async function wipeLocalData() {
 }
 
 let monitor = null;
+let monitorUsers = 0;
+let stopListening = null;
 
 /** Vérifie tout de suite si le serveur répond (bouton « Réessayer » du bandeau hors ligne). */
 export async function checkConnection() {
@@ -102,10 +104,15 @@ export async function checkConnection() {
 
 /** Surveille la connexion : dès que le serveur répond à nouveau, synchronise. */
 export function startConnectivityMonitor() {
-  if (monitor) return () => {};
+  monitorUsers += 1;                       // plusieurs écrans peuvent l'activer : un seul moniteur, arrêté par le dernier
+  const release = () => {
+    monitorUsers = Math.max(0, monitorUsers - 1);
+    if (monitorUsers === 0 && monitor) { clearInterval(monitor); monitor = null; stopListening?.(); stopListening = null; }
+  };
+  if (monitor) return release;
   refreshCounters();
   let wasOnline = true;
-  const unsubscribe = subscribeOfflineState((s) => {
+  stopListening = subscribeOfflineState((s) => {
     if (s.online && !wasOnline) syncNow();
     wasOnline = s.online;
   });
@@ -117,5 +124,5 @@ export function startConnectivityMonitor() {
       syncNow();
     }
   }, 10000);
-  return () => { clearInterval(monitor); monitor = null; unsubscribe(); };
+  return release;
 }

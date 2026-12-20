@@ -143,7 +143,10 @@ public class TripAccessService {
     }
 
     private TripRole roleOf(Long tripId, Long userId) {
-        Long ownerId = jdbc.queryForObject("select owner_id from trips where id = ?", Long.class, tripId);
+        if (tripId == null || userId == null) return null;
+        Long ownerId = jdbc.query("select owner_id from trips where id = ?", (rs, i) -> rs.getLong(1), tripId)
+                .stream().findFirst().orElse(null);
+        if (ownerId == null) return null;                       // voyage inexistant : aucun rôle
         if (userId.equals(ownerId)) return TripRole.OWNER;
         return jdbc.query("select role from trip_members where trip_id = ? and user_id = ?",
                         (rs, i) -> TripRole.valueOf(rs.getString(1)), tripId, userId)
