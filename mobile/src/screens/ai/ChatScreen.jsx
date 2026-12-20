@@ -36,6 +36,13 @@ export default function ChatScreen() {
         .then(setMessages)
         .catch((e) => Alert.alert('Erreur', aiErrorMessage(e)))
         .finally(() => setLoading(false));
+      // Retrouve le voyage lié à la conversation : sans lui, « Confirmer » reste désactivé.
+      aiApi.conversations()
+        .then((list) => {
+          const found = list.find((c) => c.id === Number(param));
+          if (found?.tripId) setTripId((t) => t ?? found.tripId);
+        })
+        .catch(() => {});
     }
   }, [param, isNew]);
 
@@ -208,7 +215,7 @@ function Bubble({ message, onConfirm, onDismiss, canSave, onRetry }) {
                   <Switch value={replace} onValueChange={setReplace} />
                 </View>
               ) : (
-                <Text style={styles.proposalMeta}>Choisissez un voyage pour enregistrer cette proposition.</Text>
+                <Text style={styles.proposalMeta}>Cette discussion n'est liée à aucun voyage : lancez « Générer un voyage » en choisissant un voyage pour pouvoir enregistrer.</Text>
               )}
               <View style={styles.proposalActions}>
                 <TouchableOpacity style={[styles.btn, { backgroundColor: '#E5E7EB' }]} onPress={() => onDismiss(message)}>
