@@ -42,9 +42,9 @@ La base locale a été créée avec une ancienne version des migrations. En dév
 ```bash
 cd mobile
 npm install
-cp .env.example .env   # EXPO_PUBLIC_API_URL=http://<IP-du-PC>:8080  (sans /api)
-npx expo start -c      # 10.0.2.2 = l'hôte vu depuis un émulateur Android
+npx expo start -c      # l'application trouve toute seule le serveur sur l'ordinateur qui la sert (port 8080)      # 10.0.2.2 = l'hôte vu depuis un émulateur Android
 ```
+Si besoin (réseau particulier), forcer l'adresse dans `mobile/.env` : `EXPO_PUBLIC_API_URL=http://<IP-du-PC>:8080` (sans `/api`), puis `npx expo start -c`.
 Sur téléphone physique : même réseau Wi-Fi que le PC, IP locale du PC (`ipconfig`), port 8080 autorisé dans le pare-feu Windows. Google Maps (carte) demande une clé Maps dans `app.json` pour un build natif.
 Les notifications push (FCM) et le mode hors ligne (SQLite) nécessitent un build de développement (pas Expo Go).
 
@@ -55,3 +55,10 @@ Variables de build (jamais versionnées) : `GOOGLE_MAPS_API_KEY` (carte) et `GOO
 cd mobile && npx eas build:configure   # une fois (compte Expo requis)
 npx eas build -p android --profile preview
 ```
+
+## Dépannage : « Serveur injoignable » à l'inscription
+1. Le **backend doit tourner sur votre PC** (`mvn spring-boot:run`, port 8080) avec PostgreSQL démarré (`docker compose up -d`). Le serveur n'est pas hébergé : chaque membre lance le sien.
+2. Téléphone et PC sur le **même Wi-Fi** (pas de VPN, pas de « isolation des appareils » sur la box).
+3. Pare-feu Windows : autoriser Java / le port 8080 sur le réseau privé.
+4. Test : depuis le navigateur du téléphone, ouvrir `http://<IP-du-PC>:8080/api/auth/login` ; une réponse (même « 405 ») signifie que le serveur est joignable.
+5. Relancer Expo avec `npx expo start -c` après tout changement de `.env`.
