@@ -1,6 +1,6 @@
 import axios from 'axios';
-import * as SecureStore from 'expo-secure-store';
 import Constants from 'expo-constants';
+import { getToken } from '../auth/tokenStorage';
 // Adresse du serveur, sans suffixe : les chemins de l'application commencent déjà par /api.
 //  1. EXPO_PUBLIC_API_URL (fichier mobile/.env) si elle est définie — un ancien « …:8080/api » reste accepté ;
 //  2. sinon, l'ordinateur qui sert l'application (Metro) : le serveur y tourne sur le port 8080.
@@ -11,7 +11,7 @@ const fallback = devHost ? `http://${devHost}:8080` : 'http://10.0.2.2:8080';
 export const API_URL = (process.env.EXPO_PUBLIC_API_URL || fallback).replace(/\/+$/, '').replace(/\/api$/, '');
 const client = axios.create({ baseURL: API_URL });
 client.interceptors.request.use(async (config) => {
-    const token = await SecureStore.getItemAsync('auth_token');
+    const token = await getToken();
     if (token)
         config.headers.Authorization = `Bearer ${token}`;
     return config;
