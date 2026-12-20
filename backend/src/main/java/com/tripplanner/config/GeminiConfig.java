@@ -16,7 +16,7 @@ public class GeminiConfig {
 
     @Bean
     @Qualifier("geminiRestClient")
-    RestClient geminiRestClient(@Value("${app.gemini.timeout-seconds:30}") long timeoutSeconds) {
+    RestClient geminiRestClient(@Value("${app.gemini.timeout-seconds:90}") long timeoutSeconds) {
         HttpClient http = HttpClient.newBuilder().connectTimeout(Duration.ofSeconds(10)).build();
         JdkClientHttpRequestFactory factory = new JdkClientHttpRequestFactory(http);
         factory.setReadTimeout(Duration.ofSeconds(timeoutSeconds));
@@ -24,5 +24,6 @@ public class GeminiConfig {
                 .baseUrl("https://generativelanguage.googleapis.com/v1beta")
                 .requestFactory(factory)
                 .build();
+
     }
 }

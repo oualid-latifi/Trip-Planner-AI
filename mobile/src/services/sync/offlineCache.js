@@ -1,11 +1,17 @@
 import client, { API_URL } from '../api/client';
+import { Platform } from 'react-native';
 import { getDb } from '../../database/schema';
+import { getCachedResponse, saveCachedResponse } from '../../database/webDatabase';
 import { getOfflineState, setOfflineState } from './offlineState';
 
 const cacheKey = (method, url) => `${method.toUpperCase()} ${url}`;
 
 export async function cachePut(key, body) {
   try {
+    if (Platform.OS === 'web') {
+      await saveCachedResponse(key, body);
+      return;
+    }
     const db = await getDb();
     await db.runAsync('INSERT OR REPLACE INTO cache (key, body, updated_at) VALUES (?, ?, ?)',
       key, typeof body === 'string' ? body : JSON.stringify(body), Date.now());
@@ -14,6 +20,10 @@ export async function cachePut(key, body) {
 
 async function cacheGet(key) {
   try {
+    if (Platform.OS === 'web') {
+      const row = await getCachedResponse(key);
+      return row ? JSON.parse(row.body) : null;
+    }
     const db = await getDb();
     const row = await db.getFirstAsync('SELECT body FROM cache WHERE key = ?', key);
     return row ? JSON.parse(row.body) : null;

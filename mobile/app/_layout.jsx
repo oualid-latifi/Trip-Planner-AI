@@ -24,14 +24,17 @@ function RootNavigator() {
         }
     }, [token, loading, segments]);
     useEffect(() => {
+        const stopMonitor = startConnectivityMonitor();
+        return stopMonitor;
+    }, []);
+    useEffect(() => {
         if (!token)
             return undefined;
-        // connecté : notifications push, détection de la connexion et synchronisation initiale
+        // connecté : notifications push et synchronisation initiale
         registerForPush();
         syncNow();
-        const stopMonitor = startConnectivityMonitor();
         const stopTap = addNotificationTapListener((path) => router.push(path));
-        return () => { stopMonitor(); stopTap(); };
+        return () => { stopTap(); };
     }, [token]);
     return (<>
       <OfflineBanner />

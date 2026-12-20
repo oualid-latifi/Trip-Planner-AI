@@ -96,7 +96,12 @@ let monitor = null;
 
 /** Vérifie tout de suite si le serveur répond (bouton « Réessayer » du bandeau hors ligne). */
 export async function checkConnection() {
-  try { await client.get('/api/notifications/unread-count', { skipCache: true, timeout: 5000 }); } catch { /* toujours hors ligne */ }
+  try {
+    await client.get('/api/health', { skipCache: true, timeout: 5000 });
+    setOfflineState({ online: true });
+  } catch {
+    setOfflineState({ online: false });
+  }
   return getOfflineState().online;
 }
 
@@ -104,7 +109,8 @@ export async function checkConnection() {
 export function startConnectivityMonitor() {
   if (monitor) return () => {};
   refreshCounters();
-  let wasOnline = true;
+  let wasOnline = getOfflineState().online;
+  void checkConnection();
   const unsubscribe = subscribeOfflineState((s) => {
     if (s.online && !wasOnline) syncNow();
     wasOnline = s.online;
@@ -112,7 +118,8 @@ export function startConnectivityMonitor() {
   monitor = setInterval(async () => {
     const s = getOfflineState();
     if (!s.online) {
-      try { await client.get('/api/notifications/unread-count', { skipCache: true, timeout: 4000 }); } catch { /* toujours hors ligne */ }
+      try { await client.get('/api/health', { skipCache: true, timeout: 4000 }); }
+      catch { /* toujours hors ligne */ }
     } else if (s.pending > 0 && !s.syncing) {
       syncNow();
     }

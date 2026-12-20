@@ -1,11 +1,16 @@
-import * as SQLite from 'expo-sqlite';
+import { Platform } from 'react-native';
+import { clearWebData } from './webDatabase';
 
-let dbPromise = null;
+const dbPromiseKey = Symbol.for('trip-planner-ai.database.dbPromise');
 
 /** Base locale (Expo SQLite) : cache de lecture + file des modifications hors ligne. */
 export function getDb() {
-  if (!dbPromise) {
-    dbPromise = (async () => {
+  if (Platform.OS === 'web') {
+    return Promise.reject(new Error('The SQL database is only available on native platforms.'));
+  }
+  if (!globalThis[dbPromiseKey]) {
+    const opening = (async () => {
+      const SQLite = await import('expo-sqlite');
       const db = await SQLite.openDatabaseAsync('tripplanner.db');
       await db.execAsync(`
         PRAGMA journal_mode = WAL;
@@ -31,12 +36,22 @@ export function getDb() {
       `);
       return db;
     })();
+    globalThis[dbPromiseKey] = opening;
+    void opening.catch(() => {
+      if (globalThis[dbPromiseKey] === opening) {
+        delete globalThis[dbPromiseKey];
+      }
+    });
   }
-  return dbPromise;
+  return globalThis[dbPromiseKey];
 }
 
 /** Efface toutes les données locales (déconnexion). */
 export async function clearLocalData() {
+  if (Platform.OS === 'web') {
+    await clearWebData();
+    return;
+  }
   const db = await getDb();
   await db.execAsync('DELETE FROM cache; DELETE FROM pending_changes;');
 }

@@ -1,6 +1,7 @@
-package com.tripplanner.collaboration.service;
+package com.tripplanner.collaboration;
 
 import com.tripplanner.collaboration.entity.Invitation;
+import com.tripplanner.collaboration.service.CollaborationService;
 import com.tripplanner.common.enums.InvitationStatus;
 import com.tripplanner.common.enums.TripRole;
 import org.junit.jupiter.api.Test;

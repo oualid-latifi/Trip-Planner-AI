@@ -24,7 +24,7 @@ Le backend lit **`backend/.env` automatiquement** (profil `dev`), que vous le la
 | `DB_URL`, `DB_USER`, `DB_PASSWORD` | PostgreSQL (valeurs par défaut = docker compose) |
 | `JWT_SECRET` | secret JWT (≥ 32 caractères, **à changer en production**) |
 | `GEMINI_API_KEY` | clé Gemini — uniquement côté backend, jamais dans l'application mobile |
-| `GEMINI_MODEL` | optionnel, défaut `gemini-2.5-flash` |
+| `GEMINI_MODEL` | optionnel, défaut `gemini-3.8-flash` |
 | `GOOGLE_APPLICATION_CREDENTIALS` | compte de service Firebase (optionnel : sans lui, pas de push ; les notifications restent visibles dans l'application) |
 
 ### Activer l'assistant IA (chaque membre, sur sa machine)
