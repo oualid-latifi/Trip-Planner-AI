@@ -1,4 +1,4 @@
-package com.tripplanner.collaboration;
+package com.tripplanner.collaboration.service;
 
 import com.tripplanner.collaboration.entity.Invitation;
 import com.tripplanner.collaboration.service.CollaborationService;

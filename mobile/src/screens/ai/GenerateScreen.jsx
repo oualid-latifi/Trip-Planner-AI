@@ -61,7 +61,8 @@ export default function GenerateScreen() {
         budget: budget ? Number(budget.replace(',', '.')) : null, currency,
         travelers: parseInt(travelers, 10) || 1, tripType, preferences, notes: notes.trim() || null,
       });
-      router.replace(`/chat/${res.conversationId}`);
+      if (!res?.conversationId) throw new Error('Réponse invalide du serveur');
+      router.replace({ pathname: `/chat/${res.conversationId}`, params: tripId ? { tripId: String(tripId) } : {} });
     } catch (e) {
       Alert.alert('Génération impossible', aiErrorMessage(e));
     } finally {
@@ -75,7 +76,7 @@ export default function GenerateScreen() {
       <ScrollView style={styles.root} contentContainerStyle={{ padding: 16, paddingBottom: 40 }} keyboardShouldPersistTaps="handled">
         {trips.length > 0 && (
           <>
-            <Text style={styles.label}>Enregistrer dans un voyage (optionnel)</Text>
+            <Text style={styles.label}>Voyage où enregistrer le programme (nécessaire pour confirmer)</Text>
             <ScrollView horizontal showsHorizontalScrollIndicator={false} style={{ marginBottom: 8 }}>
               {trips.map((t) => (
                 <Chip key={t.id} label={t.title} active={tripId === t.id} onPress={() => pickTrip(t)} />

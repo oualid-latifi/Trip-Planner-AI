@@ -18,6 +18,8 @@ public class JwtService {
     public JwtService(
             @Value("${app.jwt.secret}") String secret,
             @Value("${app.jwt.expiration-ms}") long expirationMs) {
+        if (secret == null || secret.getBytes(StandardCharsets.UTF_8).length < 32)
+            throw new IllegalStateException("JWT_SECRET manquant ou trop court (32 caractères minimum)");
         this.key = Keys.hmacShaKeyFor(secret.getBytes(StandardCharsets.UTF_8));
         this.expirationMs = expirationMs;
     }
@@ -35,14 +37,6 @@ public class JwtService {
 
     public String extractEmail(String token) {
         return parseClaims(token).getSubject();
-    }
-
-    public Long extractUserId(String email) {
-        // convenience: used when we already have the email from the principal
-        // the actual userId is in the token claims but Spring security gives us the username (email)
-        // so this method is a placeholder – real lookup goes through UserRepository.
-        // However, we provide a version that reads from a token directly:
-        throw new UnsupportedOperationException("Use extractUserIdFromToken(token) or look up by email");
     }
 
     public Long extractUserIdFromToken(String token) {

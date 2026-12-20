@@ -19,6 +19,12 @@ const DESTINATIONS = [
     { name: 'Essaouira', tag: 'Plage et remparts', color: '#065F46', accent: '#10B981' },
     { name: 'Fès', tag: 'Histoire et artisanat', color: '#5B21B6', accent: '#8B5CF6' },
 ];
+// Idées de voyages : un appui ouvre l'assistant avec destination et durée préremplies.
+const IDEAS = [
+    { tag: 'WEEK-END', title: 'Escapade en bord de mer à Essaouira', bg: '#1F2937', params: { destination: 'Essaouira', days: '3' } },
+    { tag: 'CULTURE', title: 'Cinq jours entre médina et désert depuis Marrakech', bg: '#5B21B6', params: { destination: 'Marrakech', days: '5' } },
+    { tag: 'BUDGET', title: 'Pas d\'idée ? Trouvez une destination selon votre budget', bg: '#0F766E', params: null, route: '/ai/suggest' },
+];
 export default function HomeScreen() {
     const { user } = useAuth();
     const router = useRouter();
@@ -104,26 +110,18 @@ export default function HomeScreen() {
           <Ionicons name="chevron-forward" size={18} color="#D1D5DB"/>
         </TouchableOpacity>
 
-        {/* ── Offres ── */}
+        {/* ── Idées du moment (chaque carte ouvre la génération IA préremplie) ── */}
         <Text style={[s.sectionTitle, { paddingHorizontal: 20, marginBottom: 12, marginTop: 8 }]}>
-          Offres du moment
+          Idées du moment
         </Text>
 
-        <TouchableOpacity style={[s.offerCard, { backgroundColor: '#1F2937' }]} activeOpacity={0.88}>
-          <Text style={s.offerTag}>OFFRE DU MOMENT</Text>
-          <Text style={s.offerTitle}>Week-end en bord de mer, vol + hôtel inclus</Text>
-          <View style={s.offerArrowWrap}>
-            <Ionicons name="arrow-forward" size={15} color="#fff"/>
-          </View>
-        </TouchableOpacity>
-
-        <TouchableOpacity style={[s.offerCard, { backgroundColor: '#5B21B6' }]} activeOpacity={0.88}>
-          <Text style={s.offerTag}>DERNIÈRE MINUTE</Text>
-          <Text style={s.offerTitle}>Marrakech 3 nuits dès 890 MAD tout compris</Text>
-          <View style={s.offerArrowWrap}>
-            <Ionicons name="arrow-forward" size={15} color="#fff"/>
-          </View>
-        </TouchableOpacity>
+        {IDEAS.map((i) => (<TouchableOpacity key={i.title} style={[s.offerCard, { backgroundColor: i.bg }]} activeOpacity={0.88} onPress={() => router.push(i.route ? i.route : { pathname: '/ai/generate', params: i.params })}>
+            <Text style={s.offerTag}>{i.tag}</Text>
+            <Text style={s.offerTitle}>{i.title}</Text>
+            <View style={s.offerArrowWrap}>
+              <Ionicons name="arrow-forward" size={15} color="#fff"/>
+            </View>
+          </TouchableOpacity>))}
 
         <View style={{ height: 24 }}/>
       </ScrollView>
