@@ -28,12 +28,12 @@ Ajouter une ville : vérifier la licence sur Commons, copier l'image, ajouter l'
 ## Session et stockage du jeton
 
 - Mobile : `expo-secure-store` (Keychain / Keystore).
-- Web : `sessionStorage` (supprimé à la fermeture de l'onglet, survit au rechargement). Pas de cookie : le contrat du Backend (en-tête `Bearer`) est inchangé. Risque résiduel : une faille XSS pourrait lire le jeton ; il faut donc ne jamais injecter de HTML non échappé.
+- Web : `localStorage` (`src/services/auth/tokenStorage.js`). Pas de cookie : le contrat du Backend (en-tête `Bearer`) est inchangé. Risque résiduel : une faille XSS pourrait lire le jeton, et il persiste sur un ordinateur partagé ; passer à `sessionStorage` suffirait à le supprimer à la fermeture de l'onglet.
 - Le jeton n'est effacé que si le serveur répond 401/403. Une panne réseau ou un 5xx conserve la session et affiche « session conservée hors ligne ».
 
 ## Limites sur le web
 
-- Pas de cache SQLite ni de file de modifications hors ligne (`expo-sqlite` demande une configuration WebAssembly) : les écritures sans réseau échouent avec un message explicite au lieu d'être perdues.
+- Hors ligne : sur le web, cache et file de modifications utilisent la base locale du navigateur (`src/database/webDatabase.js`) au lieu d'`expo-sqlite`.
 - Carte : `react-native-maps` n'existe pas dans un navigateur ; `TripMapScreen.web.jsx` affiche une carte OpenStreetMap intégrée et la liste des étapes avec liens d'itinéraire. Pas de position GPS.
 - Notifications push : mobile uniquement.
 

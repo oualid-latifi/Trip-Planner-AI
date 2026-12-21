@@ -1,7 +1,7 @@
 import React, { createContext, useContext, useEffect, useState } from 'react';
 import { authApi } from '../services/api/authApi';
 import { isAuthRejected } from '../utils/authErrors';
-import { tokenStore } from '../services/storage/tokenStore';
+import { deleteToken, getCachedUser, getToken, setCachedUser, setToken } from '../services/auth/tokenStorage';
 import { unregisterPush } from '../services/notifications/pushNotifications';
 import { wipeLocalData } from '../services/sync/syncService';
 
@@ -15,23 +15,23 @@ export function AuthProvider({ children }) {
 
   useEffect(() => {
     (async () => {
-      const token = await tokenStore.getToken().catch(() => null);
+      const token = await getToken().catch(() => null);
       if (!token) {
         setState((s) => ({ ...s, loading: false }));
         return;
       }
       try {
         const res = await authApi.getMe();
-        await tokenStore.setUser(res.data.data).catch(() => {});
+        await setCachedUser(res.data.data).catch(() => {});
         setState({ token, user: res.data.data, loading: false });
       } catch (e) {
         if (isAuthRejected(e)) {
           // Session réellement expirée ou révoquée : on efface les identifiants.
-          await tokenStore.clear().catch(() => {});
+          await deleteToken().catch(() => {});
           setState({ token: null, user: null, loading: false });
         } else {
           // Réseau coupé / serveur indisponible : on garde la session et le dernier profil connu.
-          const user = await tokenStore.getUser();
+          const user = await getCachedUser();
           setOfflineSession(true);
           setState({ token, user, loading: false });
         }
@@ -41,8 +41,8 @@ export function AuthProvider({ children }) {
 
   const startSession = async (data) => {
     const { token, user } = data;
-    await tokenStore.setToken(token);
-    await tokenStore.setUser(user).catch(() => {});
+    await setToken(token);
+    await setCachedUser(user).catch(() => {});
     setOfflineSession(false);
     setState({ token, user, loading: false });
   };
@@ -54,7 +54,7 @@ export function AuthProvider({ children }) {
   const logout = async () => {
     await unregisterPush();
     await wipeLocalData().catch(() => {});
-    await tokenStore.clear();
+    await deleteToken();
     setOfflineSession(false);
     setState({ token: null, user: null, loading: false });
   };
@@ -62,13 +62,13 @@ export function AuthProvider({ children }) {
   const refreshUser = async () => {
     try {
       const res = await authApi.getMe();
-      await tokenStore.setUser(res.data.data).catch(() => {});
+      await setCachedUser(res.data.data).catch(() => {});
       setOfflineSession(false);
       setState((s) => ({ ...s, user: res.data.data }));
     } catch (e) {
       // Une session rejetée par le serveur pendant l'utilisation ramène à la connexion ; le reste est signalé à l'appelant.
       if (isAuthRejected(e)) {
-        await tokenStore.clear().catch(() => {});
+        await deleteToken().catch(() => {});
         setState({ token: null, user: null, loading: false });
       }
       throw e;

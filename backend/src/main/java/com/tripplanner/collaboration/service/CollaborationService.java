@@ -205,7 +205,7 @@ public class CollaborationService {
 
     // ------------------------------------------------------------------ Utilitaires
 
-    static String generateCode() {
+    public static String generateCode() {
         StringBuilder sb = new StringBuilder(8);
         for (int i = 0; i < 8; i++) sb.append(CODE_ALPHABET.charAt(RANDOM.nextInt(CODE_ALPHABET.length())));
         return sb.toString();

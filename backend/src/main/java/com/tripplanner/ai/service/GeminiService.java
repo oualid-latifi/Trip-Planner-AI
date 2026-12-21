@@ -23,7 +23,7 @@ public class GeminiService implements GeminiClient {
 
     public GeminiService(@Qualifier("geminiRestClient") RestClient client,
                          @Value("${app.gemini.api-key:}") String apiKey,
-                         @Value("${app.gemini.model:gemini-2.5-flash}") String model) {
+                         @Value("${app.gemini.model:gemini-3.8-flash}") String model) {
         this.client = client;
         this.apiKey = apiKey;
         this.model = model;
@@ -41,7 +41,7 @@ public class GeminiService implements GeminiClient {
                         "parts", List.of(Map.of("text", t.text())))).toList(),
                 "generationConfig", Map.of(
                         "responseMimeType", "application/json",
-                        "temperature", 0.7));
+                        "thinkingConfig", Map.of("thinkingLevel", "LOW")));
         try {
             JsonNode response = client.post()
                     .uri("/models/{model}:generateContent", model)

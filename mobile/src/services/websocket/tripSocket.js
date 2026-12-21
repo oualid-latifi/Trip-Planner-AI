@@ -1,5 +1,5 @@
-import { tokenStore } from '../storage/tokenStore';
 import { API_URL } from '../api/client';
+import { getToken } from '../auth/tokenStorage';
 
 /**
  * Connexion WebSocket temps réel à un voyage partagé. Se reconnecte automatiquement.
@@ -12,7 +12,7 @@ export function connectTripSocket(tripId, onEvent) {
   let timer = null;
 
   const open = async () => {
-    const token = await tokenStore.getToken();
+    const token = await getToken();
     if (closed || !token) return;
     const url = `${API_URL.replace(/^http/, 'ws')}/ws/trips?token=${encodeURIComponent(token)}`;
     socket = new WebSocket(url);
