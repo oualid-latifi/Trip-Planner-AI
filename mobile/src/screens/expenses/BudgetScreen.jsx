@@ -6,6 +6,8 @@ import { budgetApi, errorMessage, expenseApi } from '../../services/api/itinerar
 import { alertColors, colors, expenseCategories, formatDate, formatMoney, todayIso } from '../../utils/format';
 import { useTripEvents } from '../../hooks/useTripEvents';
 import LiveEventBanner from '../../components/LiveEventBanner';
+import { DateField, Notice } from '../../ui';
+import { parseAmount, validateCustomSplit } from '../../utils/validation';
 const CURRENCIES = ['MAD', 'EUR', 'USD', 'GBP'];
 const DATE_REGEX = /^\d{4}-\d{2}-\d{2}$/;
 export default function BudgetScreen() {
@@ -231,17 +233,36 @@ function ExpenseFormModal({ visible, expense, participants, tripCurrency, onClos
         setSplitType(expense?.splitType ?? 'EQUAL');
         setSelected(expense ? expense.shares.map((s) => s.userId) : participants.map((p) => p.userId));
         setCustomShares(expense ? Object.fromEntries(expense.shares.map((s) => [s.userId, String(s.amount)])) : {});
+        setErrors({});
     }, [visible, expense, participants, tripCurrency]);
     const toggleParticipant = (userId) => setSelected((prev) => (prev.includes(userId) ? prev.filter((idValue) => idValue !== userId) : [...prev, userId]));
-    const parsedAmount = Number(amount.replace(',', '.'));
-    const customTotal = Object.values(customShares).reduce((sum, v) => sum + (Number(v.replace(',', '.')) || 0), 0);
+    const [errors, setErrors] = useState({});
+    const parsedAmount = parseAmount(amount);
+    const customTotal = Object.values(customShares).reduce((sum, v) => sum + (parseAmount(v) || 0), 0);
+    // La somme des parts est exprimée dans la devise du voyage : on ne peut la comparer au montant que si les devises sont identiques
+    // (sinon le serveur convertit puis valide).
+    const splitCheck = splitType === 'CUSTOM' && currency === tripCurrency && parsedAmount > 0
+        ? validateCustomSplit(parsedAmount, customShares) : null;
     const submit = async () => {
+        const found = {};
         if (!title.trim())
-            return Alert.alert('Champ obligatoire', 'Le titre est obligatoire.');
+            found.title = 'Le titre est obligatoire.';
         if (!amount || Number.isNaN(parsedAmount) || parsedAmount <= 0)
-            return Alert.alert('Montant invalide', 'Saisissez un montant positif.');
+            found.amount = 'Saisissez un montant positif (ex. 250 ou 12,50).';
         if (!DATE_REGEX.test(date))
-            return Alert.alert('Date invalide', 'Format attendu : AAAA-MM-JJ.');
+            found.date = 'Choisissez une date valide.';
+        if (splitType === 'EQUAL' && selected.length === 0)
+            found.split = 'Sélectionnez au moins un participant.';
+        if (splitType === 'CUSTOM') {
+            const check = currency === tripCurrency ? validateCustomSplit(parsedAmount, customShares) : null;
+            if (check && !check.ok)
+                found.split = check.message;
+            else if (!check && customTotal <= 0)
+                found.split = 'Saisissez la part d’au moins un participant.';
+        }
+        setErrors(found);
+        if (Object.keys(found).length)
+            return;
         const input = {
             title: title.trim(),
             amount: Math.round(parsedAmount * 100) / 100,
@@ -253,24 +274,19 @@ function ExpenseFormModal({ visible, expense, participants, tripCurrency, onClos
             splitType,
         };
         if (splitType === 'EQUAL') {
-            if (selected.length === 0)
-                return Alert.alert('Répartition', 'Sélectionnez au moins un participant.');
             input.participantIds = selected;
         }
         else {
-            const shares = Object.entries(customShares)
-                .map(([userId, value]) => ({ userId: Number(userId), amount: Number(value.replace(',', '.')) || 0 }))
+            input.shares = Object.entries(customShares)
+                .map(([userId, value]) => ({ userId: Number(userId), amount: parseAmount(value) || 0 }))
                 .filter((s) => s.amount > 0);
-            if (shares.length === 0)
-                return Alert.alert('Répartition', 'Saisissez la part d’au moins un participant.');
-            input.shares = shares;
         }
         setSaving(true);
         try {
             await onSubmit(input);
         }
         catch (e) {
-            Alert.alert('Erreur', errorMessage(e));
+            setErrors({ form: errorMessage(e) });
         }
         finally {
             setSaving(false);
@@ -279,18 +295,22 @@ function ExpenseFormModal({ visible, expense, participants, tripCurrency, onClos
     return (<Modal visible={visible} animationType="slide" onRequestClose={onClose}>
       <KeyboardAvoidingView style={{ flex: 1, backgroundColor: colors.background }} behavior={Platform.OS === 'ios' ? 'padding' : undefined}>
         <View style={styles.modalHeader}>
-          <Pressable onPress={onClose}><Text style={styles.headerLink}>Annuler</Text></Pressable>
-          <Text style={styles.modalTitle}>{expense ? 'Modifier la dépense' : 'Nouvelle dépense'}</Text>
-          <Pressable onPress={submit} disabled={saving}>
-            <Text style={[styles.headerLink, saving && { opacity: 0.4 }]}>Enregistrer</Text>
+          <Pressable onPress={onClose} accessibilityRole="button" accessibilityLabel="Annuler" style={styles.headerTap}><Text style={styles.headerLink}>Annuler</Text></Pressable>
+          <Text accessibilityRole="header" style={styles.modalTitle}>{expense ? 'Modifier la dépense' : 'Nouvelle dépense'}</Text>
+          <Pressable onPress={submit} disabled={saving} accessibilityRole="button" accessibilityLabel="Enregistrer la dépense"
+            accessibilityState={{ disabled: saving, busy: saving }} style={styles.headerTap}>
+            <Text style={[styles.headerLink, saving && { opacity: 0.4 }]}>{saving ? 'Enregistrement…' : 'Enregistrer'}</Text>
           </Pressable>
         </View>
 
         <ScrollView contentContainerStyle={styles.form} keyboardShouldPersistTaps="handled">
-          <Field label="Titre *" value={title} onChangeText={setTitle} placeholder="Dîner place Jemaa el-Fna"/>
+          {errors.form ? <Notice tone="danger" icon="alert-circle" style={{ marginBottom: 12 }}>{errors.form}</Notice> : null}
+          <Field label="Titre *" value={title} onChangeText={setTitle} placeholder="Dîner place Jemaa el-Fna" error={errors.title}/>
           <View style={styles.formRow}>
-            <Field style={{ flex: 1 }} label="Montant *" value={amount} onChangeText={setAmount} keyboardType="decimal-pad" placeholder="250"/>
-            <Field style={{ flex: 1 }} label="Date" value={date} onChangeText={setDate} placeholder="2026-12-20"/>
+            <Field style={{ flex: 1 }} label="Montant *" value={amount} onChangeText={setAmount} keyboardType="decimal-pad" placeholder="250" error={errors.amount}/>
+            <View style={{ flex: 1, marginBottom: 12 }}>
+              <DateField label="Date" value={date} onChange={setDate} error={errors.date}/>
+            </View>
           </View>
 
           <Text style={styles.label}>Devise</Text>
@@ -324,22 +344,26 @@ function ExpenseFormModal({ visible, expense, participants, tripCurrency, onClos
             </View>) : (<View>
               {participants.map((p) => (<View key={p.userId} style={styles.shareRow}>
                   <Text style={{ flex: 1, color: colors.text }}>{p.name}</Text>
-                  <TextInput style={[styles.input, { width: 120, textAlign: 'right' }]} keyboardType="decimal-pad" placeholder="0" placeholderTextColor={colors.muted} value={customShares[p.userId] ?? ''} onChangeText={(v) => setCustomShares((prev) => ({ ...prev, [p.userId]: v }))}/>
+                  <TextInput style={[styles.input, { width: 120, textAlign: 'right' }]} keyboardType="decimal-pad" placeholder="0" placeholderTextColor={colors.muted} accessibilityLabel={`Part de ${p.name}`} value={customShares[p.userId] ?? ''} onChangeText={(v) => setCustomShares((prev) => ({ ...prev, [p.userId]: v }))}/>
                 </View>))}
               <Text style={styles.hint}>
-                Total des parts : {formatMoney(customTotal, tripCurrency)} — doit égaler le montant en {tripCurrency}.
+                Total des parts : {formatMoney(customTotal, tripCurrency)}{currency === tripCurrency && parsedAmount > 0 ? ` sur ${formatMoney(parsedAmount, tripCurrency)}` : ` — doit égaler le montant en ${tripCurrency}`}.
               </Text>
+              {splitCheck && !splitCheck.ok && customTotal > 0 ? (<Text accessibilityRole="alert" style={styles.fieldError}>{splitCheck.message}</Text>) : null}
+              {splitCheck?.ok ? (<Text style={[styles.hint, { color: colors.success, fontStyle: 'normal', fontWeight: '600' }]}>La répartition est complète.</Text>) : null}
             </View>)}
+          {errors.split ? (<Text accessibilityRole="alert" style={styles.fieldError}>{errors.split}</Text>) : null}
 
           <Field label="Description" value={description} onChangeText={setDescription} multiline/>
         </ScrollView>
       </KeyboardAvoidingView>
     </Modal>);
 }
-function Field({ label, style, multiline, ...props }) {
+function Field({ label, style, multiline, error, ...props }) {
     return (<View style={[{ marginBottom: 12 }, style]}>
       <Text style={styles.label}>{label}</Text>
-      <TextInput {...props} multiline={multiline} placeholderTextColor={colors.muted} style={[styles.input, multiline && { minHeight: 80, textAlignVertical: 'top' }]}/>
+      <TextInput {...props} accessibilityLabel={label.replace(' *', '')} multiline={multiline} placeholderTextColor={colors.muted} style={[styles.input, multiline && { minHeight: 80, textAlignVertical: 'top' }, !!error && { borderColor: colors.danger, borderWidth: 2 }]}/>
+      {error ? <Text accessibilityRole="alert" style={styles.fieldError}>{error}</Text> : null}
     </View>);
 }
 const styles = StyleSheet.create({
@@ -347,6 +371,8 @@ const styles = StyleSheet.create({
     center: { flex: 1, alignItems: 'center', justifyContent: 'center' },
     content: { padding: 16, paddingBottom: 100 },
     headerLink: { color: colors.accent, fontSize: 15, fontWeight: '600' },
+    headerTap: { minHeight: 44, minWidth: 44, justifyContent: 'center' },
+    fieldError: { color: colors.danger, fontSize: 12, marginTop: 4 },
     muted: { color: colors.muted, fontSize: 13 },
     hint: { color: colors.muted, fontSize: 12, fontStyle: 'italic', marginTop: 4, marginBottom: 8 },
     errorBanner: { backgroundColor: '#FDECEA', padding: 10, borderRadius: 10, marginBottom: 12 },

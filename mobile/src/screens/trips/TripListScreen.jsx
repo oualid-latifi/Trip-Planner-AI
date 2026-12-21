@@ -1,153 +1,135 @@
-import { useMemo, useState, useCallback } from 'react';
-import { View, Text, FlatList, TouchableOpacity, StyleSheet, ActivityIndicator, Alert, RefreshControl, StatusBar, TextInput, ScrollView, } from 'react-native';
+import { useCallback, useMemo, useState } from 'react';
+import { FlatList, Pressable, RefreshControl, ScrollView, StyleSheet, Text, TextInput, View } from 'react-native';
 import { useFocusEffect, useRouter } from 'expo-router';
 import { Ionicons } from '@expo/vector-icons';
+import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import { tripsApi } from '../../services/api/tripsApi';
 import { apiError } from '../../services/api/apiError';
+import { Badge, Chip, CityImage, EmptyState, ErrorState, IconButton, Loading, Page, cityKeyFor, font, palette, radius, shadow, space, useResponsive } from '../../ui';
 
 const FILTERS = [['ALL', 'Tous'], ['UPCOMING', 'À venir'], ['ONGOING', 'En cours'], ['PAST', 'Terminés'], ['ARCHIVED', 'Archivés']];
 const parse = (iso) => { const [y, m, d] = iso.split('-').map(Number); return new Date(y, m - 1, d); };
 const fmt = (iso) => parse(iso).toLocaleDateString('fr-FR', { day: 'numeric', month: 'short' });
+
 /** Phase réelle du voyage, calculée à partir des dates (le statut serveur n'évolue pas tout seul). */
 function phase(t) {
-    if (t.status === 'ARCHIVED') return { key: 'ARCHIVED', label: 'Archivé', color: '#92400E', bg: '#FEF3C7' };
-    const now = new Date(); now.setHours(0, 0, 0, 0);
-    const start = parse(t.departureDate), end = parse(t.returnDate);
-    if (now < start) { const n = Math.round((start - now) / 86400000); return { key: 'UPCOMING', label: n === 1 ? 'Demain' : `Dans ${n} j`, color: '#1D4ED8', bg: '#DBEAFE' }; }
-    if (now <= end) return { key: 'ONGOING', label: 'En cours', color: '#065F46', bg: '#D1FAE5' };
-    return { key: 'PAST', label: 'Terminé', color: '#374151', bg: '#F3F4F6' };
+  if (t.status === 'ARCHIVED') return { key: 'ARCHIVED', label: 'Archivé', tone: 'warning' };
+  const now = new Date(); now.setHours(0, 0, 0, 0);
+  const start = parse(t.departureDate), end = parse(t.returnDate);
+  if (now < start) { const n = Math.round((start - now) / 86400000); return { key: 'UPCOMING', label: n === 1 ? 'Demain' : `Dans ${n} j`, tone: 'info' }; }
+  if (now <= end) return { key: 'ONGOING', label: 'En cours', tone: 'success' };
+  return { key: 'PAST', label: 'Terminé', tone: 'neutral' };
 }
+
 export default function TripListScreen() {
-    const router = useRouter();
-    const [trips, setTrips] = useState([]);
-    const [loading, setLoading] = useState(true);
-    const [refreshing, setRefreshing] = useState(false);
-    const load = useCallback(async () => {
-        try {
-            const res = await tripsApi.list();
-            setTrips(res.data.data);
-        }
-        catch (e) {
-            Alert.alert('Chargement impossible', apiError(e));
-        }
-        finally {
-            setLoading(false);
-            setRefreshing(false);
-        }
-    }, []);
-    // À chaque retour sur l'écran (après création/modification/suppression), la liste se met à jour.
-    useFocusEffect(useCallback(() => { load(); }, [load]));
-    const [query, setQuery] = useState('');
-    const [filter, setFilter] = useState('ALL');
-    const visible = useMemo(() => {
-        const q = query.trim().toLowerCase();
-        return trips
-            .filter((t) => (filter === 'ALL' ? t.status !== 'ARCHIVED' : phase(t).key === filter))
-            .filter((t) => !q || `${t.title} ${t.destination}`.toLowerCase().includes(q))
-            .sort((a, b) => (a.departureDate < b.departureDate ? -1 : 1));
-    }, [trips, query, filter]);
-    if (loading) {
-        return (<View style={styles.centered}>
-        <ActivityIndicator size="large" color="#1E3A5F"/>
-      </View>);
-    }
-    return (<View style={styles.root}>
-      <StatusBar barStyle="light-content" backgroundColor="#1E3A5F"/>
+  const router = useRouter();
+  const insets = useSafeAreaInsets();
+  const { columns } = useResponsive();
+  const [trips, setTrips] = useState([]);
+  const [loading, setLoading] = useState(true);
+  const [refreshing, setRefreshing] = useState(false);
+  const [error, setError] = useState(null);
+  const [query, setQuery] = useState('');
+  const [filter, setFilter] = useState('ALL');
 
-      {/* Header */}
-      <View style={styles.header}>
-        <View>
-          <Text style={styles.headerTitle}>Mes voyages</Text>
-          <Text style={styles.headerSub}>{trips.length} voyage{trips.length !== 1 ? 's' : ''}</Text>
+  const load = useCallback(async () => {
+    try {
+      setError(null);
+      setTrips((await tripsApi.list()).data.data);
+    } catch (e) {
+      setError(apiError(e, 'Impossible de charger vos voyages.'));
+    } finally { setLoading(false); setRefreshing(false); }
+  }, []);
+  // À chaque retour sur l'écran (après création/modification/suppression), la liste se met à jour.
+  useFocusEffect(useCallback(() => { load(); }, [load]));
+
+  const visible = useMemo(() => {
+    const q = query.trim().toLowerCase();
+    return trips
+      .filter((t) => (filter === 'ALL' ? t.status !== 'ARCHIVED' : phase(t).key === filter))
+      .filter((t) => !q || `${t.title} ${t.destination}`.toLowerCase().includes(q))
+      .sort((a, b) => (a.departureDate < b.departureDate ? -1 : 1));
+  }, [trips, query, filter]);
+
+  const cols = Math.min(columns, 2);
+
+  return (
+    <Page>
+      <View style={[styles.header, { paddingTop: insets.top + space.lg }]}>
+        <View style={{ flex: 1 }}>
+          <Text accessibilityRole="header" style={[font.title, { color: palette.text }]}>Mes voyages</Text>
+          <Text style={[font.small, { color: palette.textMuted }]}>{trips.length} voyage{trips.length !== 1 ? 's' : ''}</Text>
         </View>
-        <TouchableOpacity style={styles.addBtn} onPress={() => router.push('/trips/new')} activeOpacity={0.85}>
-          <Ionicons name="add" size={24} color="#fff"/>
-        </TouchableOpacity>
+        <IconButton icon="add" label="Créer un voyage" color="#fff" onPress={() => router.push('/trips/new')} style={styles.add} />
       </View>
 
-      <View style={styles.searchWrap}>
-        <Ionicons name="search" size={16} color="#9CA3AF"/>
-        <TextInput style={styles.searchInput} value={query} onChangeText={setQuery} placeholder="Rechercher un voyage ou une destination" returnKeyType="search"/>
-        {query ? <TouchableOpacity onPress={() => setQuery('')}><Ionicons name="close-circle" size={18} color="#9CA3AF"/></TouchableOpacity> : null}
+      <View style={styles.search}>
+        <Ionicons name="search" size={18} color={palette.textMuted} />
+        <TextInput style={styles.searchInput} value={query} onChangeText={setQuery} placeholder="Rechercher un voyage ou une destination"
+          placeholderTextColor={palette.placeholder} returnKeyType="search" accessibilityLabel="Rechercher un voyage" />
+        {query ? <IconButton icon="close-circle" label="Effacer la recherche" color={palette.textMuted} onPress={() => setQuery('')} /> : null}
       </View>
-      <View style={{ height: 44 }}>
+      <View style={{ minHeight: 48 }}>
         <ScrollView horizontal showsHorizontalScrollIndicator={false} contentContainerStyle={styles.filters}>
-          {FILTERS.map(([key, label]) => (<TouchableOpacity key={key} onPress={() => setFilter(key)} style={[styles.filter, filter === key && styles.filterActive]}>
-              <Text style={[styles.filterText, filter === key && { color: '#fff' }]}>{label}</Text>
-            </TouchableOpacity>))}
+          {FILTERS.map(([key, label]) => <Chip key={key} label={label} active={filter === key} onPress={() => setFilter(key)} />)}
         </ScrollView>
       </View>
 
-      <FlatList data={visible} keyExtractor={t => String(t.id)} contentContainerStyle={visible.length === 0 ? styles.emptyContainer : styles.list} refreshControl={<RefreshControl refreshing={refreshing} onRefresh={() => { setRefreshing(true); load(); }} colors={['#1E3A5F']}/>} ListEmptyComponent={<View style={styles.emptyWrap}>
-            <Ionicons name="airplane-outline" size={64} color="#D1D5DB"/>
-            <Text style={styles.emptyTitle}>{trips.length === 0 ? 'Aucun voyage' : 'Aucun résultat'}</Text>
-            <Text style={styles.emptyDesc}>{trips.length === 0 ? 'Créez votre premier voyage en appuyant sur +' : 'Essayez un autre filtre ou une autre recherche.'}</Text>
-            <TouchableOpacity style={styles.emptyBtn} onPress={() => router.push('/trips/new')}>
-              <Text style={styles.emptyBtnText}>Créer un voyage</Text>
-            </TouchableOpacity>
-          </View>} renderItem={({ item }) => {
+      {loading ? <Loading label="Chargement de vos voyages…" style={{ flex: 1 }} /> : error && trips.length === 0 ? (
+        <ErrorState message={error} onRetry={load} />
+      ) : (
+        <FlatList
+          key={cols}
+          numColumns={cols}
+          data={visible}
+          keyExtractor={(t) => String(t.id)}
+          columnWrapperStyle={cols > 1 ? { gap: space.md } : undefined}
+          contentContainerStyle={visible.length === 0 ? { flexGrow: 1 } : styles.list}
+          refreshControl={<RefreshControl refreshing={refreshing} onRefresh={() => { setRefreshing(true); load(); }} colors={[palette.primary]} />}
+          ListHeaderComponent={error ? <Text accessibilityRole="alert" style={[font.small, { color: palette.danger, marginBottom: space.sm }]}>{error} Tirez pour réessayer.</Text> : null}
+          ListEmptyComponent={trips.length === 0
+            ? <EmptyState icon="airplane-outline" title="Aucun voyage" message="Créez votre premier voyage : dates, budget et participants, puis laissez l’assistant proposer un programme."
+                actionLabel="Créer un voyage" onAction={() => router.push('/trips/new')} />
+            : <EmptyState icon="search-outline" title="Aucun résultat" message="Essayez un autre filtre ou une autre recherche." />}
+          renderItem={({ item }) => {
             const s = phase(item);
-            return (<TouchableOpacity style={styles.card} onPress={() => router.push(`/trips/${item.id}`)} activeOpacity={0.85}>
-              <View style={styles.cardTop}>
-                <View style={styles.cardIconWrap}>
-                  <Ionicons name="airplane" size={22} color="#1E3A5F"/>
-                </View>
-                <View style={styles.cardInfo}>
-                  <Text style={styles.cardTitle} numberOfLines={1}>{item.title}</Text>
-                  <View style={styles.cardRow}>
-                    <Ionicons name="location-outline" size={13} color="#6B7280"/>
-                    <Text style={styles.cardDest}>{item.destination}</Text>
+            return (
+              <Pressable onPress={() => router.push(`/trips/${item.id}`)} accessibilityRole="button"
+                accessibilityLabel={`${item.title}, ${item.destination}, du ${fmt(item.departureDate)} au ${fmt(item.returnDate)}, ${s.label}`}
+                style={({ pressed, focused }) => [styles.card, cols > 1 && { flex: 1 }, pressed && { opacity: 0.9 }, focused && styles.focus]}>
+                <CityImage cityKey={cityKeyFor(item.destination)} height={96} radiusSize={0} overlay={0.28}>
+                  <Badge label={s.label} tone={s.tone} />
+                </CityImage>
+                <View style={{ padding: space.md }}>
+                  <Text style={[font.heading, { color: palette.text }]} numberOfLines={1}>{item.title}</Text>
+                  <View style={styles.meta}>
+                    <Ionicons name="location-outline" size={14} color={palette.textMuted} />
+                    <Text style={[font.small, { color: palette.textMuted, flex: 1 }]} numberOfLines={1}>{item.destination}</Text>
+                  </View>
+                  <View style={styles.meta}>
+                    <Ionicons name="calendar-outline" size={14} color={palette.textMuted} />
+                    <Text style={[font.small, { color: palette.textMuted }]}>
+                      {fmt(item.departureDate)} → {fmt(item.returnDate)} · {item.participantCount} pers.{item.budget != null ? ` · ${item.budget} ${item.currency}` : ''}
+                    </Text>
                   </View>
                 </View>
-                <View style={[styles.badge, { backgroundColor: s.bg }]}>
-                  <Text style={[styles.badgeText, { color: s.color }]}>{s.label}</Text>
-                </View>
-              </View>
-
-              <View style={styles.cardBottom}>
-                <View style={styles.cardMeta}>
-                  <Ionicons name="calendar-outline" size={13} color="#9CA3AF"/>
-                  <Text style={styles.cardMetaText}>{fmt(item.departureDate)} → {fmt(item.returnDate)} · {item.participantCount} 👤</Text>
-                </View>
-                {item.budget != null && (<View style={styles.cardMeta}>
-                    <Ionicons name="wallet-outline" size={13} color="#9CA3AF"/>
-                    <Text style={styles.cardMetaText}>{item.budget} {item.currency}</Text>
-                  </View>)}
-              </View>
-            </TouchableOpacity>);
-        }}/>
-    </View>);
+              </Pressable>
+            );
+          }}
+        />
+      )}
+    </Page>
+  );
 }
+
 const styles = StyleSheet.create({
-    root: { flex: 1, backgroundColor: '#F3F4F6' },
-    centered: { flex: 1, justifyContent: 'center', alignItems: 'center', backgroundColor: '#F3F4F6' },
-    header: { backgroundColor: '#1E3A5F', paddingTop: 52, paddingBottom: 20, paddingHorizontal: 20, flexDirection: 'row', justifyContent: 'space-between', alignItems: 'center' },
-    headerTitle: { color: '#fff', fontSize: 22, fontWeight: '800' },
-    headerSub: { color: '#93C5FD', fontSize: 13, marginTop: 2 },
-    addBtn: { width: 44, height: 44, borderRadius: 22, backgroundColor: '#3B82F6', justifyContent: 'center', alignItems: 'center' },
-    searchWrap: { flexDirection: 'row', alignItems: 'center', gap: 8, backgroundColor: '#fff', margin: 12, marginBottom: 6, borderRadius: 12, paddingHorizontal: 12, borderWidth: 1, borderColor: '#E5E7EB' },
-    searchInput: { flex: 1, paddingVertical: 10 },
-    filters: { paddingHorizontal: 12, gap: 8, alignItems: 'center' },
-    filter: { paddingHorizontal: 14, paddingVertical: 7, borderRadius: 18, backgroundColor: '#E5E7EB' },
-    filterActive: { backgroundColor: '#1E3A5F' },
-    filterText: { color: '#374151', fontWeight: '600', fontSize: 13 },
-    list: { padding: 16, paddingBottom: 32 },
-    emptyContainer: { flex: 1 },
-    emptyWrap: { flex: 1, justifyContent: 'center', alignItems: 'center', paddingTop: 100 },
-    emptyTitle: { fontSize: 18, fontWeight: '700', color: '#374151', marginTop: 16 },
-    emptyDesc: { fontSize: 14, color: '#9CA3AF', marginTop: 8, textAlign: 'center', paddingHorizontal: 40 },
-    emptyBtn: { backgroundColor: '#1E3A5F', borderRadius: 12, paddingHorizontal: 24, paddingVertical: 12, marginTop: 24 },
-    emptyBtnText: { color: '#fff', fontWeight: '700' },
-    card: { backgroundColor: '#fff', borderRadius: 16, padding: 16, marginBottom: 12, elevation: 2, shadowColor: '#000', shadowOffset: { width: 0, height: 2 }, shadowOpacity: 0.07, shadowRadius: 6 },
-    cardTop: { flexDirection: 'row', alignItems: 'center', marginBottom: 12 },
-    cardIconWrap: { width: 44, height: 44, borderRadius: 12, backgroundColor: '#EEF2FF', justifyContent: 'center', alignItems: 'center', marginRight: 12 },
-    cardInfo: { flex: 1 },
-    cardTitle: { fontSize: 15, fontWeight: '700', color: '#1F2937' },
-    cardRow: { flexDirection: 'row', alignItems: 'center', marginTop: 3, gap: 3 },
-    cardDest: { fontSize: 13, color: '#6B7280' },
-    badge: { borderRadius: 8, paddingHorizontal: 10, paddingVertical: 4 },
-    badgeText: { fontSize: 11, fontWeight: '700' },
-    cardBottom: { flexDirection: 'row', gap: 16, paddingTop: 10, borderTopWidth: 1, borderTopColor: '#F3F4F6' },
-    cardMeta: { flexDirection: 'row', alignItems: 'center', gap: 4 },
-    cardMetaText: { fontSize: 12, color: '#9CA3AF' },
+  header: { flexDirection: 'row', alignItems: 'center', paddingHorizontal: space.lg, paddingBottom: space.md, gap: space.md },
+  add: { backgroundColor: palette.accentStrong, width: 48, height: 48, borderRadius: 24 },
+  search: { flexDirection: 'row', alignItems: 'center', gap: space.sm, backgroundColor: palette.surface, marginHorizontal: space.lg, marginBottom: space.sm, borderRadius: radius.md, paddingHorizontal: space.md, minHeight: 48, borderWidth: 1, borderColor: palette.border },
+  searchInput: { flex: 1, ...font.body, color: palette.text, minHeight: 44, outlineStyle: 'none' },
+  filters: { paddingHorizontal: space.lg, gap: space.sm, alignItems: 'center', paddingVertical: 4 },
+  list: { padding: space.lg, paddingBottom: space.xxl, gap: space.md },
+  card: { backgroundColor: palette.surface, borderRadius: radius.lg, overflow: 'hidden', ...shadow.card },
+  meta: { flexDirection: 'row', alignItems: 'center', gap: 4, marginTop: 4 },
+  focus: { outlineWidth: 3, outlineColor: palette.focus, outlineStyle: 'solid', outlineOffset: 2 },
 });

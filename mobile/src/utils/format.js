@@ -1,15 +1,17 @@
+import { palette } from '../ui/theme';
+// Alias historiques : toutes les valeurs viennent des jetons de design (src/ui/theme.js).
 export const colors = {
-    primary: '#1B365D',
-    primaryLight: '#E8EEF6',
-    accent: '#2E86DE',
-    success: '#1E8E5A',
-    warning: '#E08E0B',
-    danger: '#C0392B',
-    text: '#1F2933',
-    muted: '#6B7785',
-    border: '#DDE3EA',
-    background: '#F5F7FA',
-    card: '#FFFFFF',
+    primary: palette.primary,
+    primaryLight: palette.primarySoft,
+    accent: palette.info,
+    success: palette.success,
+    warning: palette.warning,
+    danger: palette.danger,
+    text: palette.text,
+    muted: palette.textMuted,
+    border: palette.border,
+    background: palette.background,
+    card: palette.surface,
 };
 export function formatMoney(value, currency = 'MAD') {
     const amount = Number(value ?? 0);

@@ -1,4 +1,4 @@
-import * as SecureStore from 'expo-secure-store';
+import { tokenStore } from '../storage/tokenStore';
 import { API_URL } from '../api/client';
 
 /**
@@ -12,7 +12,7 @@ export function connectTripSocket(tripId, onEvent) {
   let timer = null;
 
   const open = async () => {
-    const token = await SecureStore.getItemAsync('auth_token');
+    const token = await tokenStore.getToken();
     if (closed || !token) return;
     const url = `${API_URL.replace(/^http/, 'ws')}/ws/trips?token=${encodeURIComponent(token)}`;
     socket = new WebSocket(url);

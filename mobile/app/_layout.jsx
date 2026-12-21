@@ -1,5 +1,7 @@
 import { useEffect } from 'react';
+import { Platform, View } from 'react-native';
 import { Stack, useRouter, useSegments } from 'expo-router';
+import { FeedbackProvider, Loading, palette } from '../src/ui';
 import { AuthProvider, useAuth } from '../src/context/AuthContext';
 import OfflineBanner from '../src/components/OfflineBanner';
 import { installOfflineCache } from '../src/services/sync/offlineCache';
@@ -33,13 +35,23 @@ function RootNavigator() {
         const stopTap = addNotificationTapListener((path) => router.push(path));
         return () => { stopMonitor(); stopTap(); };
     }, [token]);
+    if (loading)
+        return <Loading label="Ouverture de la session…" style={{ flex: 1 }}/>;
     return (<>
       <OfflineBanner />
-      <Stack screenOptions={{ headerShown: false }}/>
+      <Stack screenOptions={{ headerShown: false, headerTintColor: palette.primary, headerTitleStyle: { fontWeight: '700' }, contentStyle: { backgroundColor: palette.background } }}/>
     </>);
 }
 export default function RootLayout() {
+    // Sur le web, l'application est centrée avec une largeur maximale pour ne pas étirer les écrans mobiles.
+    const web = Platform.OS === 'web';
     return (<AuthProvider>
-      <RootNavigator />
+      <FeedbackProvider>
+        <View style={{ flex: 1, backgroundColor: web ? '#E4E9F0' : palette.background }}>
+          <View style={{ flex: 1, backgroundColor: palette.background, ...(web ? { width: '100%', maxWidth: 1180, alignSelf: 'center' } : {}) }}>
+            <RootNavigator />
+          </View>
+        </View>
+      </FeedbackProvider>
     </AuthProvider>);
 }

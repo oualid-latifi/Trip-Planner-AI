@@ -1,38 +1,38 @@
 import { Tabs } from 'expo-router';
 import { Ionicons } from '@expo/vector-icons';
-const PRIMARY = '#E8623A';
-const INACTIVE = '#9CA3AF';
+import { useSafeAreaInsets } from 'react-native-safe-area-context';
+import { palette, useResponsive } from '../../src/ui';
+
 function tabIcon(active, inactive) {
     return ({ color, focused }) => (<Ionicons name={focused ? active : inactive} size={22} color={color}/>);
 }
+
 export default function TabsLayout() {
+    const insets = useSafeAreaInsets();
+    const { isDesktop } = useResponsive();
+    // Écran large : navigation latérale ; téléphone et tablette : barre du bas (hauteur adaptée aux zones système).
     return (<Tabs screenOptions={{
             headerShown: false,
-            tabBarActiveTintColor: PRIMARY,
-            tabBarInactiveTintColor: INACTIVE,
-            tabBarStyle: {
-                backgroundColor: '#FFFFFF',
-                borderTopColor: '#F3F4F6',
-                borderTopWidth: 1,
-                height: 64,
-                paddingBottom: 10,
-                paddingTop: 6,
-                elevation: 12,
-                shadowColor: '#000',
-                shadowOffset: { width: 0, height: -3 },
-                shadowOpacity: 0.07,
-                shadowRadius: 10,
-            },
-            tabBarLabelStyle: {
-                fontSize: 11,
-                fontWeight: '600',
-                marginTop: 2,
-            },
+            tabBarPosition: isDesktop ? 'left' : 'bottom',
+            tabBarVariant: isDesktop ? 'material' : 'uikit',
+            tabBarActiveTintColor: palette.accentStrong,
+            tabBarInactiveTintColor: palette.textMuted,
+            tabBarStyle: isDesktop
+                ? { backgroundColor: palette.surface, borderRightColor: palette.border, width: 220, minWidth: 220, maxWidth: 220 }
+                : {
+                    backgroundColor: palette.surface,
+                    borderTopColor: palette.border,
+                    borderTopWidth: 1,
+                    height: 68 + insets.bottom,
+                    paddingBottom: Math.max(insets.bottom, 10),
+                    paddingTop: 8,
+                },
+            tabBarLabelStyle: { fontSize: 12, fontWeight: '600' },
         }}>
-      <Tabs.Screen name="index" options={{ title: 'Accueil', tabBarIcon: tabIcon('home', 'home-outline') }}/>
-      <Tabs.Screen name="trips" options={{ title: 'Voyages', tabBarIcon: tabIcon('airplane', 'airplane-outline') }}/>
-      <Tabs.Screen name="ai" options={{ title: 'Assistant IA', tabBarIcon: tabIcon('sparkles', 'sparkles-outline') }}/>
-      <Tabs.Screen name="expenses" options={{ title: 'Dépenses', tabBarIcon: tabIcon('wallet', 'wallet-outline') }}/>
-      <Tabs.Screen name="profile" options={{ title: 'Profil', tabBarIcon: tabIcon('person', 'person-outline') }}/>
+      <Tabs.Screen name="index" options={{ title: 'Accueil', tabBarIcon: tabIcon('home', 'home-outline'), tabBarAccessibilityLabel: 'Accueil' }}/>
+      <Tabs.Screen name="trips" options={{ title: 'Voyages', tabBarIcon: tabIcon('airplane', 'airplane-outline'), tabBarAccessibilityLabel: 'Mes voyages' }}/>
+      <Tabs.Screen name="ai" options={{ title: 'Assistant IA', tabBarIcon: tabIcon('sparkles', 'sparkles-outline'), tabBarAccessibilityLabel: 'Assistant IA' }}/>
+      <Tabs.Screen name="expenses" options={{ title: 'Dépenses', tabBarIcon: tabIcon('wallet', 'wallet-outline'), tabBarAccessibilityLabel: 'Dépenses' }}/>
+      <Tabs.Screen name="profile" options={{ title: 'Profil', tabBarIcon: tabIcon('person', 'person-outline'), tabBarAccessibilityLabel: 'Profil' }}/>
     </Tabs>);
 }

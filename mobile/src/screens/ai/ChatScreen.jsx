@@ -4,9 +4,10 @@ import { Stack, useLocalSearchParams, useRouter } from 'expo-router';
 import { Ionicons } from '@expo/vector-icons';
 import { aiApi, aiErrorMessage } from '../../services/api/aiApi';
 import { tripsApi } from '../../services/api/tripsApi';
+import { Badge, Page, palette, useReducedMotion } from '../../ui';
 
-const PRIMARY = '#1E3A5F';
-const ACCENT = '#E8623A';
+const PRIMARY = palette.primary;
+const ACCENT = palette.accentStrong;
 const SUGGESTIONS = [
   'Que puis-je visiter ?',
   'Propose-moi des activités moins chères',
@@ -79,12 +80,20 @@ export default function ChatScreen() {
   const updateStatus = (id, proposalStatus) =>
     setMessages((l) => l.map((m) => (m.id === id ? { ...m, proposalStatus } : m)));
 
-  const confirm = async (message, replace) => {
+  const confirm = (message, replace) => {
+    if (!replace) return doConfirm(message, false);
+    Alert.alert('Remplacer le programme ?', "Les activités actuelles de ce voyage seront supprimées et remplacées par cette proposition.", [
+      { text: 'Annuler', style: 'cancel' },
+      { text: 'Remplacer', style: 'destructive', onPress: () => doConfirm(message, true) },
+    ]);
+  };
+
+  const doConfirm = async (message, replace) => {
     const target = tripId;
     try {
       await aiApi.confirm(message.id, replace);
       updateStatus(message.id, 'CONFIRMED');
-      Alert.alert('Programme enregistré', 'Les activités ont été ajoutées à votre itinéraire.', [
+      Alert.alert('Programme enregistré', replace ? 'Votre itinéraire a été remplacé par cette proposition.' : 'Les activités ont été ajoutées à votre itinéraire.', [
         { text: 'Plus tard' },
         ...(target ? [{ text: "Voir l'itinéraire", onPress: () => router.push(`/trips/${target}/itinerary`) }] : []),
       ]);
@@ -93,12 +102,18 @@ export default function ChatScreen() {
     }
   };
 
-  const dismiss = async (message) => {
+  const dismiss = (message) => Alert.alert('Refuser cette proposition ?', "Elle restera dans la conversation mais ne sera pas enregistrée.", [
+    { text: 'Annuler', style: 'cancel' },
+    { text: 'Refuser', style: 'destructive', onPress: () => doDismiss(message) },
+  ]);
+
+  const doDismiss = async (message) => {
     try { await aiApi.dismiss(message.id); updateStatus(message.id, 'DISMISSED'); }
     catch (e) { Alert.alert('Erreur', aiErrorMessage(e)); }
   };
 
   return (
+    <Page maxWidth={820}>
     <KeyboardAvoidingView style={styles.root} behavior={Platform.OS === 'ios' ? 'padding' : undefined} keyboardVerticalOffset={90}>
       <Stack.Screen options={{ title: 'Assistant IA', headerShown: true }} />
       {isNew && messages.length === 0 && trips.length > 0 && (
@@ -144,20 +159,24 @@ export default function ChatScreen() {
           )} />
       )}
       <View style={styles.inputBar}>
-        <TextInput style={styles.input} value={text} onChangeText={setText} placeholder="Écrivez votre demande…"
+        <TextInput style={styles.input} value={text} onChangeText={setText} placeholder="Écrivez votre demande…" placeholderTextColor={palette.placeholder} accessibilityLabel="Votre message à l'assistant"
           multiline maxLength={2000} onSubmitEditing={() => send()} />
         <TouchableOpacity style={[styles.sendBtn, (!text.trim() || sending) && { opacity: 0.5 }]}
+          accessibilityRole="button" accessibilityLabel="Envoyer le message" accessibilityState={{ disabled: !text.trim() || sending }}
           disabled={!text.trim() || sending} onPress={() => send()}>
           <Ionicons name="send" size={20} color="#fff" />
         </TouchableOpacity>
       </View>
     </KeyboardAvoidingView>
+    </Page>
   );
 }
 
 function TypingDots() {
+  const reduced = useReducedMotion();
   const dots = useRef([0, 1, 2].map(() => new Animated.Value(0.3))).current;
   useEffect(() => {
+    if (reduced) { dots.forEach((v) => v.setValue(0.8)); return undefined; }
     const loops = dots.map((v, i) => Animated.loop(Animated.sequence([
       Animated.delay(i * 160),
       Animated.timing(v, { toValue: 1, duration: 360, useNativeDriver: true }),
@@ -165,9 +184,9 @@ function TypingDots() {
     ])));
     loops.forEach((l) => l.start());
     return () => loops.forEach((l) => l.stop());
-  }, [dots]);
+  }, [dots, reduced]);
   return (
-    <View style={styles.typingRow}>
+    <View style={styles.typingRow} accessibilityRole="progressbar" accessibilityLabel="L'assistant prépare une réponse" accessibilityLiveRegion="polite">
       <View style={styles.typingBubble}>
         {dots.map((v, i) => <Animated.View key={i} style={[styles.dot, { opacity: v }]} />)}
       </View>
@@ -192,7 +211,9 @@ function Bubble({ message, onConfirm, onDismiss, canSave, onRetry }) {
       ) : null}
       {proposal && (
         <View style={styles.proposal}>
-          <Text style={styles.proposalTitle}>{proposal.title ?? 'Programme proposé'}</Text>
+          <Badge tone={message.proposalStatus === 'CONFIRMED' ? 'success' : message.proposalStatus === 'DISMISSED' ? 'neutral' : 'accent'} icon="sparkles"
+            label={message.proposalStatus === 'CONFIRMED' ? 'Proposition IA — enregistrée' : message.proposalStatus === 'DISMISSED' ? 'Proposition IA — refusée' : "Proposition de l'IA — pas encore enregistrée"} />
+          <Text style={[styles.proposalTitle, { marginTop: 8 }]}>{proposal.title ?? 'Programme proposé'}</Text>
           {proposal.estimatedBudget != null && (
             <Text style={styles.proposalMeta}>Budget estimé (indicatif) : {proposal.estimatedBudget} {proposal.currency ?? ''}</Text>
           )}
@@ -211,24 +232,28 @@ function Bubble({ message, onConfirm, onDismiss, canSave, onRetry }) {
             <>
               {canSave ? (
                 <View style={styles.replaceRow}>
-                  <Text style={{ flex: 1, color: '#374151' }}>Remplacer le programme existant</Text>
-                  <Switch value={replace} onValueChange={setReplace} />
+                  <View style={{ flex: 1 }}>
+                    <Text style={{ color: palette.text, fontWeight: '600' }}>Remplacer le programme existant</Text>
+                    <Text style={{ color: palette.textMuted, fontSize: 12 }}>{replace ? 'Les activités actuelles seront supprimées.' : 'Sinon, ces activités sont ajoutées à celles déjà prévues.'}</Text>
+                  </View>
+                  <Switch value={replace} onValueChange={setReplace} accessibilityLabel="Remplacer le programme existant" />
                 </View>
               ) : (
                 <Text style={styles.proposalMeta}>Cette discussion n'est liée à aucun voyage : lancez « Générer un voyage » en choisissant un voyage pour pouvoir enregistrer.</Text>
               )}
               <View style={styles.proposalActions}>
-                <TouchableOpacity style={[styles.btn, { backgroundColor: '#E5E7EB' }]} onPress={() => onDismiss(message)}>
-                  <Text style={{ color: '#374151', fontWeight: '600' }}>Refuser</Text>
+                <TouchableOpacity accessibilityRole="button" accessibilityLabel="Refuser la proposition" style={[styles.btn, { backgroundColor: palette.background, borderWidth: 1, borderColor: palette.border }]} onPress={() => onDismiss(message)}>
+                  <Text style={{ color: palette.text, fontWeight: '600' }}>Refuser</Text>
                 </TouchableOpacity>
-                <TouchableOpacity style={[styles.btn, { backgroundColor: ACCENT }, !canSave && { opacity: 0.4 }]}
+                <TouchableOpacity accessibilityRole="button" accessibilityLabel={replace ? "Confirmer et remplacer l'itinéraire" : "Confirmer et ajouter à l'itinéraire"}
+                  accessibilityState={{ disabled: !canSave }} style={[styles.btn, { backgroundColor: ACCENT }, !canSave && { opacity: 0.4 }]}
                   disabled={!canSave} onPress={() => onConfirm(message, replace)}>
-                  <Text style={{ color: '#fff', fontWeight: '600' }}>Confirmer</Text>
+                  <Text style={{ color: '#fff', fontWeight: '600' }}>{replace ? 'Remplacer' : 'Ajouter à l’itinéraire'}</Text>
                 </TouchableOpacity>
               </View>
             </>
           ) : (
-            <Text style={[styles.status, message.proposalStatus === 'CONFIRMED' ? { color: '#047857' } : { color: '#6B7280' }]}>
+            <Text style={[styles.status, message.proposalStatus === 'CONFIRMED' ? { color: palette.success } : { color: palette.textMuted }]}>
               {message.proposalStatus === 'CONFIRMED' ? '✓ Enregistré dans l’itinéraire' : 'Proposition refusée'}
             </Text>
           )}

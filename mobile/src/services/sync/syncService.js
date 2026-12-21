@@ -1,3 +1,4 @@
+import { Platform } from 'react-native';
 import client from '../api/client';
 import { clearLocalData } from '../../database/schema';
 import { countChanges, enqueue, listChanges, markChange, removeChange, retryForced } from '../../database/pendingChanges';
@@ -39,6 +40,7 @@ let running = false;
  */
 export async function syncNow() {
   if (running) return;
+  if (Platform.OS === 'web') return;   // pas de file ni de cache local dans le navigateur
   running = true;
   setOfflineState({ syncing: true });
   try {
@@ -60,7 +62,8 @@ export async function syncNow() {
     await primeCache(snapshot);
     setOfflineState({ lastSync: Date.now() });
   } catch (e) {
-    if (!e?.response) setOfflineState({ online: false });
+    // Hors ligne seulement pour une vraie panne réseau (pas pour une erreur de traitement locale).
+    if (e?.isAxiosError && !e.response) setOfflineState({ online: false });
   } finally {
     running = false;
     setOfflineState({ syncing: false });

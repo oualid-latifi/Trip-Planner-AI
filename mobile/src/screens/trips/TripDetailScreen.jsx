@@ -1,138 +1,143 @@
-import { useEffect, useState } from 'react';
-import { View, Text, TouchableOpacity, StyleSheet, ScrollView, Alert, ActivityIndicator, } from 'react-native';
+import { useCallback, useEffect, useState } from 'react';
+import { Alert, Pressable, ScrollView, StyleSheet, Text, View } from 'react-native';
 import { Stack, useRouter, useLocalSearchParams } from 'expo-router';
+import { Ionicons } from '@expo/vector-icons';
 import { tripsApi } from '../../services/api/tripsApi';
-export default function TripDetailScreen() {
-    const { id } = useLocalSearchParams();
-    const router = useRouter();
-    const [trip, setTrip] = useState(null);
-    const [loading, setLoading] = useState(true);
-    useEffect(() => {
-        (async () => {
-            try {
-                const res = await tripsApi.get(Number(id));
-                setTrip(res.data.data);
-            }
-            catch {
-                Alert.alert('Erreur', 'Voyage introuvable.');
-                router.back();
-            }
-            finally {
-                setLoading(false);
-            }
-        })();
-    }, [id]);
-    const handleDelete = () => {
-        Alert.alert('Supprimer', 'Confirmer la suppression de ce voyage ?', [
-            { text: 'Annuler', style: 'cancel' },
-            {
-                text: 'Supprimer', style: 'destructive',
-                onPress: async () => {
-                    try {
-                        await tripsApi.delete(Number(id));
-                        router.replace('/(tabs)/trips');
-                    }
-                    catch {
-                        Alert.alert('Erreur', 'Suppression échouée.');
-                    }
-                },
-            },
-        ]);
-    };
-    const handleArchive = async () => {
-        try {
-            await tripsApi.archive(Number(id));
-            const res = await tripsApi.get(Number(id));
-            setTrip(res.data.data);
-            Alert.alert('Archivé', 'Le voyage a été archivé.');
-        }
-        catch {
-            Alert.alert('Erreur', 'Archivage échoué.');
-        }
-    };
-    if (loading || !trip)
-        return <ActivityIndicator style={styles.center} size="large" color="#1E3A5F"/>;
-    const info = describeTrip(trip);
-    return (<ScrollView style={styles.container} contentContainerStyle={{ paddingBottom: 40 }}>
-      <Stack.Screen options={{ headerShown: true, title: trip.title }}/>
-      <View style={styles.hero}>
-        <Text style={styles.heroDest}>📍 {trip.destination}</Text>
-        <Text style={styles.heroTitle}>{trip.title}</Text>
-        <View style={[styles.badge, { backgroundColor: info.color }]}><Text style={styles.badgeText}>{info.label}</Text></View>
-        <Text style={styles.heroDates}>{formatDate(trip.departureDate)}  →  {formatDate(trip.returnDate)}</Text>
-        <Text style={styles.heroMeta}>{info.days} jour{info.days > 1 ? 's' : ''} · {trip.participantCount} voyageur{trip.participantCount > 1 ? 's' : ''}{trip.budget != null ? ` · ${trip.budget} ${trip.currency}` : ''}</Text>
-      </View>
+import { apiError } from '../../services/api/apiError';
+import { Badge, Button, Card, CityImage, ErrorState, Loading, Page, cityKeyFor, font, palette, space, useResponsive, useToast } from '../../ui';
 
-      {trip.description ? (<View style={styles.section}>
-          <Text style={styles.sectionTitle}>Notes</Text>
-          <Text style={styles.desc}>{trip.description}</Text>
-        </View>) : null}
-
-      <Text style={styles.groupTitle}>Organiser</Text>
-      <View style={styles.nav}>
-        <NavButton icon="🗓" label="Itinéraire" onPress={() => router.push(`/trips/${id}/itinerary`)}/>
-        <NavButton icon="🗺" label="Carte" onPress={() => router.push(`/trips/${id}/map`)}/>
-        <NavButton icon="✨" label="Assistant IA" onPress={() => router.push({ pathname: '/chat/new', params: { tripId: id } })}/>
-        <NavButton icon="👥" label="Participants" onPress={() => router.push(`/trips/${id}/members`)}/>
-      </View>
-      <Text style={styles.groupTitle}>Argent</Text>
-      <View style={styles.nav}>
-        <NavButton icon="💰" label="Budget" onPress={() => router.push(`/trips/${id}/budget`)}/>
-        <NavButton icon="💸" label="Remboursements" onPress={() => router.push(`/trips/${id}/settlements`)}/>
-      </View>
-
-      <TouchableOpacity style={styles.editBtn} onPress={() => router.push({ pathname: '/trips/new', params: { editId: id } })}>
-        <Text style={styles.editBtnText}>✏️ Modifier le voyage</Text>
-      </TouchableOpacity>
-      <View style={styles.secondaryRow}>
-        {trip.status !== 'ARCHIVED' && (<TouchableOpacity style={styles.archiveBtn} onPress={handleArchive}>
-            <Text style={styles.secondaryText}>📦 Archiver</Text>
-          </TouchableOpacity>)}
-        <TouchableOpacity style={styles.deleteBtn} onPress={handleDelete}>
-          <Text style={[styles.secondaryText, { color: '#B91C1C' }]}>🗑 Supprimer</Text>
-        </TouchableOpacity>
-      </View>
-    </ScrollView>);
-}
 const parse = (iso) => { const [y, m, d] = iso.split('-').map(Number); return new Date(y, m - 1, d); };
 const formatDate = (iso) => parse(iso).toLocaleDateString('fr-FR', { day: 'numeric', month: 'short', year: 'numeric' });
+
 function describeTrip(trip) {
-    const start = parse(trip.departureDate), end = parse(trip.returnDate);
-    const now = new Date(); now.setHours(0, 0, 0, 0);
-    const days = Math.round((end - start) / 86400000) + 1;
-    if (trip.status === 'ARCHIVED') return { days, label: 'Archivé', color: '#6B7280' };
-    if (now < start) { const n = Math.round((start - now) / 86400000); return { days, label: n === 1 ? 'Départ demain' : `Départ dans ${n} jours`, color: '#2563EB' }; }
-    if (now <= end) return { days, label: 'En cours', color: '#059669' };
-    return { days, label: 'Terminé', color: '#6B7280' };
+  const start = parse(trip.departureDate), end = parse(trip.returnDate);
+  const now = new Date(); now.setHours(0, 0, 0, 0);
+  const days = Math.round((end - start) / 86400000) + 1;
+  if (trip.status === 'ARCHIVED') return { days, label: 'Archivé', tone: 'neutral' };
+  if (now < start) { const n = Math.round((start - now) / 86400000); return { days, label: n === 1 ? 'Départ demain' : `Départ dans ${n} jours`, tone: 'info' }; }
+  if (now <= end) return { days, label: 'En cours', tone: 'success' };
+  return { days, label: 'Terminé', tone: 'neutral' };
 }
-function NavButton({ icon, label, onPress }) {
-    return (<TouchableOpacity style={styles.navBtn} onPress={onPress}>
-      <Text style={styles.navIcon}>{icon}</Text>
-      <Text style={styles.navBtnText}>{label}</Text>
-    </TouchableOpacity>);
+
+const GROUPS = (id) => [
+  { title: 'Organiser', items: [
+    { icon: 'calendar-outline', label: 'Itinéraire', hint: 'Jours et activités', route: `/trips/${id}/itinerary` },
+    { icon: 'map-outline', label: 'Carte', hint: 'Lieux sur la carte', route: `/trips/${id}/map` },
+    { icon: 'sparkles-outline', label: 'Assistant IA', hint: 'Proposer ou modifier le programme', route: { pathname: '/chat/new', params: { tripId: id } } },
+    { icon: 'people-outline', label: 'Participants', hint: 'Invitations et rôles', route: `/trips/${id}/members` },
+  ] },
+  { title: 'Argent', items: [
+    { icon: 'wallet-outline', label: 'Budget', hint: 'Dépenses et répartition', route: `/trips/${id}/budget` },
+    { icon: 'swap-horizontal-outline', label: 'Remboursements', hint: 'Qui doit quoi', route: `/trips/${id}/settlements` },
+  ] },
+];
+
+export default function TripDetailScreen() {
+  const { id } = useLocalSearchParams();
+  const router = useRouter();
+  const toast = useToast();
+  const { isTablet } = useResponsive();
+  const [trip, setTrip] = useState(null);
+  const [loading, setLoading] = useState(true);
+  const [error, setError] = useState(null);
+  const [busy, setBusy] = useState(false);
+
+  const load = useCallback(async () => {
+    setLoading(true);
+    setError(null);
+    try {
+      setTrip((await tripsApi.get(Number(id))).data.data);
+    } catch (e) {
+      setError(e?.response?.status === 404 ? 'Ce voyage est introuvable ou vous n’y avez plus accès.' : apiError(e, 'Impossible de charger ce voyage.'));
+    } finally { setLoading(false); }
+  }, [id]);
+  useEffect(() => { load(); }, [load]);
+
+  const handleDelete = () => Alert.alert('Supprimer ce voyage ?', 'Le voyage, son itinéraire et ses dépenses seront supprimés pour tous les participants. Cette action est définitive.', [
+    { text: 'Annuler', style: 'cancel' },
+    { text: 'Supprimer', style: 'destructive', onPress: async () => {
+      try { await tripsApi.delete(Number(id)); router.replace('/(tabs)/trips'); }
+      catch (e) { toast.show(apiError(e, 'Suppression impossible.'), 'error'); }
+    } },
+  ]);
+
+  const handleArchive = () => Alert.alert('Archiver ce voyage ?', 'Il sera rangé avec les voyages terminés. Vous pourrez toujours le consulter.', [
+    { text: 'Annuler', style: 'cancel' },
+    { text: 'Archiver', onPress: async () => {
+      setBusy(true);
+      try {
+        await tripsApi.archive(Number(id));
+        setTrip((await tripsApi.get(Number(id))).data.data);
+        toast.show('Voyage archivé.', 'success');
+      } catch (e) { toast.show(apiError(e, 'Archivage impossible.'), 'error'); }
+      finally { setBusy(false); }
+    } },
+  ]);
+
+  if (loading) return <Loading label="Chargement du voyage…" style={{ flex: 1 }} />;
+  if (error || !trip) {
+    return (
+      <Page>
+        <Stack.Screen options={{ headerShown: true, title: 'Voyage' }} />
+        <ErrorState message={error ?? 'Voyage introuvable.'} onRetry={load} />
+      </Page>
+    );
+  }
+  const info = describeTrip(trip);
+
+  return (
+    <Page maxWidth={900}>
+      <Stack.Screen options={{ headerShown: true, title: trip.title }} />
+      <ScrollView contentContainerStyle={{ padding: space.lg, paddingBottom: space.xxl }}>
+        <CityImage cityKey={cityKeyFor(trip.destination)} height={isTablet ? 240 : 200} overlay={0.5}>
+          <Badge label={info.label} tone={info.tone} style={{ marginBottom: space.sm }} />
+          <Text style={[font.title, { color: '#fff' }]} numberOfLines={2}>{trip.title}</Text>
+          <Text style={[font.bodyStrong, { color: '#fff' }]}>{trip.destination}</Text>
+          <Text style={[font.small, { color: '#fff', marginTop: 2 }]}>
+            {formatDate(trip.departureDate)} → {formatDate(trip.returnDate)} · {info.days} jour{info.days > 1 ? 's' : ''} · {trip.participantCount} voyageur{trip.participantCount > 1 ? 's' : ''}{trip.budget != null ? ` · ${trip.budget} ${trip.currency}` : ''}
+          </Text>
+        </CityImage>
+
+        {trip.description ? (
+          <Card style={{ marginTop: space.lg }}>
+            <Text accessibilityRole="header" style={[font.heading, { marginBottom: space.xs }]}>Notes</Text>
+            <Text style={[font.body, { color: palette.text }]}>{trip.description}</Text>
+          </Card>
+        ) : null}
+
+        {GROUPS(id).map((g) => (
+          <View key={g.title}>
+            <Text accessibilityRole="header" style={styles.group}>{g.title}</Text>
+            <View style={styles.nav}>
+              {g.items.map((it) => (
+                <Pressable key={it.label} onPress={() => router.push(it.route)} accessibilityRole="button" accessibilityLabel={it.label}
+                  accessibilityHint={it.hint}
+                  style={({ pressed, focused }) => [styles.navBtn, isTablet && { width: '31.5%' }, pressed && { opacity: 0.85 }, focused && styles.focus]}>
+                  <View style={styles.navIcon}><Ionicons name={it.icon} size={24} color={palette.primary} /></View>
+                  <Text style={[font.bodyStrong, { color: palette.primary, textAlign: 'center' }]}>{it.label}</Text>
+                  <Text style={[font.caption, { color: palette.textMuted, textAlign: 'center', fontWeight: '400' }]}>{it.hint}</Text>
+                </Pressable>
+              ))}
+            </View>
+          </View>
+        ))}
+
+        <Button title="Modifier le voyage" icon="create-outline" variant="accent" style={{ marginTop: space.xl }}
+          onPress={() => router.push({ pathname: '/trips/new', params: { editId: id } })} />
+        <View style={styles.row}>
+          {trip.status !== 'ARCHIVED' ? <Button title="Archiver" icon="archive-outline" variant="secondary" onPress={handleArchive} loading={busy} style={{ flex: 1 }} /> : null}
+          <Button title="Supprimer" icon="trash-outline" variant="danger" onPress={handleDelete} style={{ flex: 1 }} />
+        </View>
+      </ScrollView>
+    </Page>
+  );
 }
+
 const styles = StyleSheet.create({
-    container: { flex: 1, backgroundColor: '#F5F6F8' },
-    center: { flex: 1, justifyContent: 'center' },
-    hero: { backgroundColor: '#1E3A5F', padding: 22, paddingTop: 18, borderBottomLeftRadius: 24, borderBottomRightRadius: 24, marginBottom: 16 },
-    heroDest: { color: '#BFD3EA', fontSize: 14, fontWeight: '600' },
-    heroTitle: { color: '#fff', fontSize: 25, fontWeight: '800', marginTop: 4, marginBottom: 10 },
-    badge: { alignSelf: 'flex-start', borderRadius: 12, paddingHorizontal: 10, paddingVertical: 4, marginBottom: 12 },
-    badgeText: { color: '#fff', fontWeight: '700', fontSize: 12 },
-    heroDates: { color: '#fff', fontSize: 15, fontWeight: '600' },
-    heroMeta: { color: '#BFD3EA', marginTop: 4 },
-    section: { backgroundColor: '#fff', borderRadius: 14, padding: 16, marginHorizontal: 16, marginBottom: 12 },
-    sectionTitle: { fontSize: 14, fontWeight: '700', color: '#1E3A5F', marginBottom: 6 },
-    desc: { fontSize: 14, color: '#444', lineHeight: 20 },
-    groupTitle: { marginHorizontal: 20, marginTop: 8, marginBottom: 8, color: '#6B7280', fontWeight: '700', fontSize: 12, textTransform: 'uppercase' },
-    nav: { flexDirection: 'row', flexWrap: 'wrap', gap: 10, paddingHorizontal: 16, marginBottom: 8 },
-    navBtn: { backgroundColor: '#fff', borderRadius: 14, paddingVertical: 16, width: '47.8%', alignItems: 'center', borderWidth: 1, borderColor: '#E5E7EB' },
-    navIcon: { fontSize: 24, marginBottom: 6 },
-    navBtnText: { color: '#1E3A5F', fontWeight: '700', fontSize: 13 },
-    editBtn: { backgroundColor: '#E8623A', borderRadius: 14, padding: 15, alignItems: 'center', marginHorizontal: 16, marginTop: 14 },
-    editBtnText: { color: '#fff', fontSize: 15, fontWeight: '700' },
-    secondaryRow: { flexDirection: 'row', gap: 10, marginHorizontal: 16, marginTop: 10 },
-    archiveBtn: { flex: 1, backgroundColor: '#fff', borderRadius: 12, padding: 13, alignItems: 'center', borderWidth: 1, borderColor: '#E5E7EB' },
-    deleteBtn: { flex: 1, backgroundColor: '#fff', borderRadius: 12, padding: 13, alignItems: 'center', borderWidth: 1, borderColor: '#FCA5A5' },
-    secondaryText: { color: '#374151', fontWeight: '600' },
+  group: { ...font.caption, color: palette.textMuted, textTransform: 'uppercase', letterSpacing: 0.8, marginTop: space.xl, marginBottom: space.sm },
+  nav: { flexDirection: 'row', flexWrap: 'wrap', gap: space.md },
+  navBtn: { width: '47.8%', backgroundColor: palette.surface, borderRadius: 16, paddingVertical: space.lg, paddingHorizontal: space.sm, alignItems: 'center', gap: 4, borderWidth: 1, borderColor: palette.border, minHeight: 112 },
+  navIcon: { width: 48, height: 48, borderRadius: 14, backgroundColor: palette.primarySoft, alignItems: 'center', justifyContent: 'center', marginBottom: 2 },
+  row: { flexDirection: 'row', gap: space.md, marginTop: space.md },
+  focus: { outlineWidth: 3, outlineColor: palette.focus, outlineStyle: 'solid', outlineOffset: 2 },
 });
