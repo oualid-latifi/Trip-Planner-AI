@@ -1,20 +1,24 @@
 import { useCallback, useEffect, useRef, useState } from 'react';
-import { ActivityIndicator, Alert, Animated, FlatList, KeyboardAvoidingView, Platform, StyleSheet, Switch, Text, TextInput, TouchableOpacity, View } from 'react-native';
+import { ActivityIndicator, Alert, Animated, FlatList, KeyboardAvoidingView, Platform, Pressable, StyleSheet, Switch, Text, TextInput, View } from 'react-native';
 import { Stack, useLocalSearchParams, useRouter } from 'expo-router';
 import { Ionicons } from '@expo/vector-icons';
 import { aiApi, aiErrorMessage } from '../../services/api/aiApi';
 import { tripsApi } from '../../services/api/tripsApi';
-import { Badge, Page, palette, useReducedMotion } from '../../ui';
+import { Badge, Page, font, palette, radius, shadow, space, useReducedMotion } from '../../ui';
 
-const PRIMARY = palette.primary;
-const ACCENT = palette.accentStrong;
-const SUGGESTIONS = [
-  'Que puis-je visiter ?',
-  'Propose-moi des activités moins chères',
-  'Ajoute une journée de détente',
-  'Réduis le budget du voyage',
-  'Organise les activités pour éviter les déplacements inutiles',
+const STARTERS = [
+  { icon: 'sparkles-outline', label: 'Planifier un voyage', text: 'Planifie 3 jours à Marrakech avec un budget de 2000 MAD' },
+  { icon: 'compass-outline', label: 'Trouver une destination', text: 'Où partir en mai avec 3000 MAD ?' },
+  { icon: 'restaurant-outline', label: 'Où manger', text: 'Où manger à Casablanca ?' },
+  { icon: 'partly-sunny-outline', label: 'Météo et saison', text: 'Quel temps fait-il à Fès en juillet ?' },
 ];
+const FALLBACK_REPLIES = ['Que puis-je visiter ?', 'Propose-moi des activités moins chères', 'Ajoute une journée de détente'];
+
+const hhmm = (iso) => {
+  if (!iso) return '';
+  const d = new Date(iso);
+  return Number.isNaN(d.getTime()) ? '' : d.toLocaleTimeString('fr-FR', { hour: '2-digit', minute: '2-digit' });
+};
 
 /** Conversation avec l'assistant. conversationId = "new" pour une nouvelle discussion. */
 export default function ChatScreen() {
@@ -56,7 +60,7 @@ export default function ChatScreen() {
     setText('');
     setSending(true);
     setQuickReplies([]);
-    setMessages((l) => [...l, { id: `tmp-${Date.now()}`, role: 'USER', content: message }]);
+    setMessages((l) => [...l, { id: `tmp-${Date.now()}`, role: 'USER', content: message, createdAt: new Date().toISOString() }]);
     scrollDown();
     try {
       const res = await aiApi.chat({ conversationId, tripId, message });
@@ -64,7 +68,7 @@ export default function ChatScreen() {
       setMessages((l) => [...l, res.message]);
       setQuickReplies(Array.isArray(res.suggestions) ? res.suggestions : []);
     } catch (e) {
-      setMessages((l) => [...l, { id: `err-${Date.now()}`, role: 'ASSISTANT', content: `⚠️ ${aiErrorMessage(e)}`, error: true }]);
+      setMessages((l) => [...l, { id: `err-${Date.now()}`, role: 'ASSISTANT', content: aiErrorMessage(e), error: true }]);
     } finally {
       setSending(false);
       scrollDown();
@@ -115,39 +119,48 @@ export default function ChatScreen() {
     catch (e) { Alert.alert('Erreur', aiErrorMessage(e)); }
   };
 
+  const canSend = !!text.trim() && !sending;
+  const chips = quickReplies.length ? quickReplies : FALLBACK_REPLIES;
+
   return (
     <Page maxWidth={820}>
     <KeyboardAvoidingView style={styles.root} behavior={Platform.OS === 'ios' ? 'padding' : undefined} keyboardVerticalOffset={90}>
-      <Stack.Screen options={{ title: 'Assistant IA', headerShown: true }} />
+      <Stack.Screen options={{
+        headerShown: true,
+        headerTitle: () => (
+          <View style={styles.headerTitle} accessibilityRole="header">
+            <View style={styles.headerAvatar}><Ionicons name="sparkles" size={16} color="#fff" /></View>
+            <View>
+              <Text style={styles.headerName}>Assistant Trip Planner</Text>
+              <Text style={styles.headerSub}>{sending ? 'écrit…' : 'en ligne'}</Text>
+            </View>
+          </View>
+        ),
+      }} />
+
       {isNew && messages.length === 0 && trips.length > 0 && (
         <View style={styles.tripBar}>
-          <Text style={styles.tripBarLabel}>Voyage concerné :</Text>
+          <Text style={styles.tripBarLabel}>Voyage concerné</Text>
           <FlatList horizontal data={trips} keyExtractor={(t) => String(t.id)} showsHorizontalScrollIndicator={false}
-            renderItem={({ item }) => (
-              <TouchableOpacity onPress={() => setTripId(tripId === item.id ? null : item.id)}
-                style={[styles.chip, tripId === item.id && styles.chipActive]}>
-                <Text style={[styles.chipText, tripId === item.id && { color: '#fff' }]}>{item.title}</Text>
-              </TouchableOpacity>
-            )} />
+            renderItem={({ item }) => {
+              const active = tripId === item.id;
+              return (
+                <Pressable onPress={() => setTripId(active ? null : item.id)} accessibilityRole="button" accessibilityState={{ selected: active }}
+                  style={[styles.tripChip, active && styles.tripChipActive]}>
+                  <Text style={[styles.tripChipText, active && { color: '#fff' }]} numberOfLines={1}>{item.title}</Text>
+                </Pressable>
+              );
+            }} />
         </View>
       )}
 
-      {loading ? <ActivityIndicator style={{ marginTop: 40 }} color={PRIMARY} /> : (
+      {loading ? <ActivityIndicator style={{ marginTop: 40 }} color={palette.primary} /> : (
         <FlatList
           ref={listRef}
           data={messages}
           keyExtractor={(m) => String(m.id)}
-          contentContainerStyle={{ padding: 12, paddingBottom: 8 }}
-          ListEmptyComponent={
-            <View style={{ padding: 8 }}>
-              <Text style={styles.welcome}>Que puis-je faire pour votre voyage ?</Text>
-              {SUGGESTIONS.map((s) => (
-                <TouchableOpacity key={s} style={styles.suggestion} onPress={() => send(s)}>
-                  <Text style={styles.suggestionText}>{s}</Text>
-                </TouchableOpacity>
-              ))}
-            </View>
-          }
+          contentContainerStyle={{ padding: space.md, paddingBottom: space.sm, flexGrow: 1 }}
+          ListEmptyComponent={<Welcome onPick={send} />}
           renderItem={({ item }) => <Bubble message={item} onConfirm={confirm} onDismiss={dismiss} canSave={!!tripId} onRetry={retry} />}
           onContentSizeChange={scrollDown}
         />
@@ -155,23 +168,47 @@ export default function ChatScreen() {
 
       {sending && <TypingDots />}
       {messages.length > 0 && !sending && (
-        <FlatList horizontal data={quickReplies.length ? quickReplies : SUGGESTIONS} keyExtractor={(x) => x} showsHorizontalScrollIndicator={false}
-          style={styles.quickBar} contentContainerStyle={{ paddingHorizontal: 10, gap: 8 }}
+        <FlatList horizontal data={chips} keyExtractor={(x) => x} showsHorizontalScrollIndicator={false}
+          style={styles.quickBar} contentContainerStyle={{ paddingHorizontal: space.md, gap: space.sm }}
           renderItem={({ item }) => (
-            <TouchableOpacity style={styles.quick} onPress={() => send(item)}><Text style={styles.quickText}>{item}</Text></TouchableOpacity>
+            <Pressable style={styles.quick} accessibilityRole="button" onPress={() => send(item)}>
+              <Text style={styles.quickText}>{item}</Text>
+            </Pressable>
           )} />
       )}
       <View style={styles.inputBar}>
-        <TextInput style={styles.input} value={text} onChangeText={setText} placeholder="Écrivez votre demande…" placeholderTextColor={palette.placeholder} accessibilityLabel="Votre message à l'assistant"
-          multiline maxLength={2000} onSubmitEditing={() => send()} />
-        <TouchableOpacity style={[styles.sendBtn, (!text.trim() || sending) && { opacity: 0.5 }]}
-          accessibilityRole="button" accessibilityLabel="Envoyer le message" accessibilityState={{ disabled: !text.trim() || sending }}
-          disabled={!text.trim() || sending} onPress={() => send()}>
-          <Ionicons name="send" size={20} color="#fff" />
-        </TouchableOpacity>
+        <TextInput style={styles.input} value={text} onChangeText={setText} placeholder="Posez votre question…" placeholderTextColor={palette.placeholder}
+          accessibilityLabel="Votre message à l'assistant" multiline maxLength={2000} onSubmitEditing={() => send()} />
+        <Pressable style={[styles.sendBtn, !canSend && { opacity: 0.4 }]} accessibilityRole="button" accessibilityLabel="Envoyer le message"
+          accessibilityState={{ disabled: !canSend }} disabled={!canSend} onPress={() => send()}>
+          <Ionicons name="arrow-up" size={22} color="#fff" />
+        </Pressable>
       </View>
     </KeyboardAvoidingView>
     </Page>
+  );
+}
+
+function Welcome({ onPick }) {
+  return (
+    <View style={styles.welcome}>
+      <View style={styles.welcomeIcon}><Ionicons name="sparkles" size={30} color="#fff" /></View>
+      <Text style={styles.welcomeTitle}>Bonjour, je suis votre assistant de voyage</Text>
+      <Text style={styles.welcomeText}>Je peux planifier un programme jour par jour, comparer des villes, estimer un budget et adapter votre itinéraire.</Text>
+      <View style={styles.starters}>
+        {STARTERS.map((s) => (
+          <Pressable key={s.label} style={styles.starter} accessibilityRole="button" accessibilityLabel={s.label} onPress={() => onPick(s.text)}>
+            <View style={styles.starterIcon}><Ionicons name={s.icon} size={20} color={palette.accentStrong} /></View>
+            <View style={{ flex: 1 }}>
+              <Text style={styles.starterLabel}>{s.label}</Text>
+              <Text style={styles.starterText} numberOfLines={2}>{s.text}</Text>
+            </View>
+            <Ionicons name="chevron-forward" size={18} color={palette.textMuted} />
+          </Pressable>
+        ))}
+      </View>
+      <Text style={styles.disclaimer}>Les budgets et horaires sont des estimations indicatives. Une information absente est signalée comme inconnue.</Text>
+    </View>
   );
 }
 
@@ -190,116 +227,190 @@ function TypingDots() {
   }, [dots, reduced]);
   return (
     <View style={styles.typingRow} accessibilityRole="progressbar" accessibilityLabel="L'assistant prépare une réponse" accessibilityLiveRegion="polite">
+      <View style={styles.avatar}><Ionicons name="sparkles" size={14} color="#fff" /></View>
       <View style={styles.typingBubble}>
         {dots.map((v, i) => <Animated.View key={i} style={[styles.dot, { opacity: v }]} />)}
       </View>
-      <Text style={styles.typing}>L'assistant prépare une réponse…</Text>
     </View>
   );
 }
+
+const money = (v, cur) => (v == null ? null : `${Math.round(Number(v))}${cur ? ` ${cur}` : ''}`);
 
 function Bubble({ message, onConfirm, onDismiss, canSave, onRetry }) {
   const mine = message.role === 'USER';
   const [replace, setReplace] = useState(false);
   const proposal = message.proposal;
+  const status = message.proposalStatus;
+  const time = hhmm(message.createdAt);
   return (
-    <View style={[styles.bubbleWrap, mine ? { alignItems: 'flex-end' } : { alignItems: 'flex-start' }]}>
-      <View style={[styles.bubble, mine ? styles.mine : styles.theirs, message.error && styles.error]}>
-        <Text selectable style={[styles.bubbleText, mine && { color: '#fff' }]}>{message.content}</Text>
-      </View>
-      {message.error && onRetry ? (
-        <TouchableOpacity onPress={() => onRetry(message)} style={styles.retry}>
-          <Ionicons name="refresh" size={14} color={ACCENT} /><Text style={{ color: ACCENT, fontWeight: '600' }}> Réessayer</Text>
-        </TouchableOpacity>
-      ) : null}
-      {proposal && (
-        <View style={styles.proposal}>
-          <Badge tone={message.proposalStatus === 'CONFIRMED' ? 'success' : message.proposalStatus === 'DISMISSED' ? 'neutral' : 'accent'} icon="sparkles"
-            label={message.proposalStatus === 'CONFIRMED' ? 'Proposition IA — enregistrée' : message.proposalStatus === 'DISMISSED' ? 'Proposition IA — refusée' : "Proposition de l'IA — pas encore enregistrée"} />
-          <Text style={[styles.proposalTitle, { marginTop: 8 }]}>{proposal.title ?? 'Programme proposé'}</Text>
-          {proposal.estimatedBudget != null && (
-            <Text style={styles.proposalMeta}>Budget estimé (indicatif) : {proposal.estimatedBudget} {proposal.currency ?? ''}</Text>
-          )}
-          {proposal.days.map((d) => (
-            <View key={d.dayNumber} style={{ marginTop: 8 }}>
-              <Text style={styles.dayTitle}>Jour {d.dayNumber}{d.title ? ` – ${d.title}` : ''}</Text>
-              {(d.activities ?? []).map((a, i) => (
-                <Text key={i} style={styles.activity}>
-                  • {a.startTime ? `${String(a.startTime).slice(0, 5)} ` : ''}{a.name}
-                  {a.estimatedCost != null ? ` (${a.estimatedCost})` : ''}
-                </Text>
-              ))}
-            </View>
-          ))}
-          {message.proposalStatus === 'PENDING' ? (
-            <>
-              {canSave ? (
-                <View style={styles.replaceRow}>
-                  <View style={{ flex: 1 }}>
-                    <Text style={{ color: palette.text, fontWeight: '600' }}>Remplacer le programme existant</Text>
-                    <Text style={{ color: palette.textMuted, fontSize: 12 }}>{replace ? 'Les activités actuelles seront supprimées.' : 'Sinon, ces activités sont ajoutées à celles déjà prévues.'}</Text>
-                  </View>
-                  <Switch value={replace} onValueChange={setReplace} accessibilityLabel="Remplacer le programme existant" />
-                </View>
-              ) : (
-                <Text style={styles.proposalMeta}>Cette discussion n'est liée à aucun voyage : lancez « Générer un voyage » en choisissant un voyage pour pouvoir enregistrer.</Text>
-              )}
-              <View style={styles.proposalActions}>
-                <TouchableOpacity accessibilityRole="button" accessibilityLabel="Refuser la proposition" style={[styles.btn, { backgroundColor: palette.background, borderWidth: 1, borderColor: palette.border }]} onPress={() => onDismiss(message)}>
-                  <Text style={{ color: palette.text, fontWeight: '600' }}>Refuser</Text>
-                </TouchableOpacity>
-                <TouchableOpacity accessibilityRole="button" accessibilityLabel={replace ? "Confirmer et remplacer l'itinéraire" : "Confirmer et ajouter à l'itinéraire"}
-                  accessibilityState={{ disabled: !canSave }} style={[styles.btn, { backgroundColor: ACCENT }, !canSave && { opacity: 0.4 }]}
-                  disabled={!canSave} onPress={() => onConfirm(message, replace)}>
-                  <Text style={{ color: '#fff', fontWeight: '600' }}>{replace ? 'Remplacer' : 'Ajouter à l’itinéraire'}</Text>
-                </TouchableOpacity>
-              </View>
-            </>
-          ) : (
-            <Text style={[styles.status, message.proposalStatus === 'CONFIRMED' ? { color: palette.success } : { color: palette.textMuted }]}>
-              {message.proposalStatus === 'CONFIRMED' ? '✓ Enregistré dans l’itinéraire' : 'Proposition refusée'}
-            </Text>
-          )}
+    <View style={[styles.row, mine ? styles.rowMine : styles.rowTheirs]}>
+      {!mine && <View style={[styles.avatar, message.error && { backgroundColor: palette.danger }]}>
+        <Ionicons name={message.error ? 'cloud-offline-outline' : 'sparkles'} size={14} color="#fff" />
+      </View>}
+      <View style={{ flexShrink: 1, maxWidth: proposal ? '100%' : '84%', alignItems: mine ? 'flex-end' : 'flex-start' }}>
+        <View style={[styles.bubble, mine ? styles.mine : styles.theirs, message.error && styles.error]}>
+          <Text selectable style={[styles.bubbleText, mine && { color: '#fff' }, message.error && { color: palette.danger }]}>{message.content}</Text>
         </View>
-      )}
+        {!!time && !message.error && <Text style={styles.time}>{time}</Text>}
+        {message.error && onRetry ? (
+          <Pressable onPress={() => onRetry(message)} style={styles.retry} accessibilityRole="button" accessibilityLabel="Réessayer l'envoi">
+            <Ionicons name="refresh" size={15} color={palette.accentStrong} /><Text style={styles.retryText}>Réessayer</Text>
+          </Pressable>
+        ) : null}
+
+        {proposal && (
+          <View style={styles.proposal}>
+            <View style={styles.proposalHead}>
+              <Badge tone={status === 'CONFIRMED' ? 'success' : status === 'DISMISSED' ? 'neutral' : 'accent'} icon="sparkles"
+                label={status === 'CONFIRMED' ? 'Enregistré' : status === 'DISMISSED' ? 'Refusé' : 'Proposition — non enregistrée'} />
+              <Text style={styles.proposalTitle}>{proposal.title ?? 'Programme proposé'}</Text>
+              <View style={styles.metaRow}>
+                {!!proposal.destination && <Meta icon="location-outline" text={proposal.destination} />}
+                <Meta icon="calendar-outline" text={`${proposal.days.length} jour${proposal.days.length > 1 ? 's' : ''}`} />
+                {proposal.estimatedBudget != null && <Meta icon="wallet-outline" text={`≈ ${money(proposal.estimatedBudget, proposal.currency)}`} />}
+              </View>
+            </View>
+
+            {proposal.days.map((d) => (
+              <View key={d.dayNumber} style={styles.day}>
+                <View style={styles.dayHead}>
+                  <View style={styles.dayNum}><Text style={styles.dayNumText}>{d.dayNumber}</Text></View>
+                  <Text style={styles.dayTitle} numberOfLines={2}>{d.title || `Jour ${d.dayNumber}`}</Text>
+                </View>
+                {(d.activities ?? []).map((a, i) => (
+                  <View key={i} style={styles.act}>
+                    <Text style={styles.actTime}>{a.startTime ? String(a.startTime).slice(0, 5) : '·'}</Text>
+                    <View style={{ flex: 1 }}>
+                      <Text style={styles.actName}>{a.name}</Text>
+                      {!!a.description && <Text style={styles.actDesc} numberOfLines={2}>{a.description}</Text>}
+                    </View>
+                    {a.estimatedCost != null && <Text style={styles.actCost}>{Number(a.estimatedCost) === 0 ? 'Gratuit' : money(a.estimatedCost)}</Text>}
+                  </View>
+                ))}
+              </View>
+            ))}
+
+            {status === 'PENDING' ? (
+              <View style={styles.proposalFoot}>
+                {canSave ? (
+                  <View style={styles.replaceRow}>
+                    <View style={{ flex: 1 }}>
+                      <Text style={styles.replaceTitle}>Remplacer le programme existant</Text>
+                      <Text style={styles.replaceHint}>{replace ? 'Les activités actuelles seront supprimées.' : 'Sinon, ces activités sont ajoutées à celles déjà prévues.'}</Text>
+                    </View>
+                    <Switch value={replace} onValueChange={setReplace} accessibilityLabel="Remplacer le programme existant" />
+                  </View>
+                ) : (
+                  <Text style={styles.replaceHint}>Cette discussion n'est liée à aucun voyage : lancez « Générer un voyage » en choisissant un voyage pour pouvoir enregistrer.</Text>
+                )}
+                <View style={styles.actions}>
+                  <Pressable accessibilityRole="button" accessibilityLabel="Refuser la proposition" style={[styles.btn, styles.btnGhost]} onPress={() => onDismiss(message)}>
+                    <Text style={styles.btnGhostText}>Refuser</Text>
+                  </Pressable>
+                  <Pressable accessibilityRole="button" accessibilityLabel={replace ? "Confirmer et remplacer l'itinéraire" : "Confirmer et ajouter à l'itinéraire"}
+                    accessibilityState={{ disabled: !canSave }} style={[styles.btn, styles.btnPrimary, !canSave && { opacity: 0.4 }]}
+                    disabled={!canSave} onPress={() => onConfirm(message, replace)}>
+                    <Ionicons name="checkmark" size={18} color="#fff" />
+                    <Text style={styles.btnPrimaryText}>{replace ? 'Remplacer' : 'Ajouter à l’itinéraire'}</Text>
+                  </Pressable>
+                </View>
+              </View>
+            ) : (
+              <Text style={[styles.status, status === 'CONFIRMED' ? { color: palette.success } : { color: palette.textMuted }]}>
+                {status === 'CONFIRMED' ? '✓ Enregistré dans l’itinéraire' : 'Proposition refusée'}
+              </Text>
+            )}
+          </View>
+        )}
+      </View>
+    </View>
+  );
+}
+
+function Meta({ icon, text }) {
+  return (
+    <View style={styles.meta}>
+      <Ionicons name={icon} size={14} color={palette.textMuted} />
+      <Text style={styles.metaText}>{text}</Text>
     </View>
   );
 }
 
 const styles = StyleSheet.create({
-  root: { flex: 1, backgroundColor: '#F9FAFB' },
-  tripBar: { flexDirection: 'row', alignItems: 'center', padding: 10, backgroundColor: '#fff', borderBottomWidth: 1, borderColor: '#E5E7EB' },
-  tripBarLabel: { fontWeight: '600', marginRight: 8, color: '#374151' },
-  chip: { paddingHorizontal: 12, paddingVertical: 6, borderRadius: 16, backgroundColor: '#E5E7EB', marginRight: 6 },
-  chipActive: { backgroundColor: PRIMARY },
-  chipText: { color: '#374151' },
-  welcome: { fontWeight: '700', fontSize: 16, color: '#111827', marginBottom: 12 },
-  suggestion: { backgroundColor: '#fff', borderRadius: 12, padding: 12, marginBottom: 8, borderWidth: 1, borderColor: '#E5E7EB' },
-  suggestionText: { color: PRIMARY },
-  bubbleWrap: { marginBottom: 10 },
-  bubble: { maxWidth: '85%', borderRadius: 16, padding: 12 },
-  mine: { backgroundColor: PRIMARY, borderBottomRightRadius: 4 },
-  theirs: { backgroundColor: '#fff', borderBottomLeftRadius: 4, borderWidth: 1, borderColor: '#E5E7EB' },
-  error: { backgroundColor: '#FEF2F2', borderColor: '#FCA5A5' },
-  bubbleText: { color: '#111827', lineHeight: 20 },
-  proposal: { width: '92%', backgroundColor: '#fff', borderRadius: 14, padding: 14, marginTop: 8, borderWidth: 1, borderColor: ACCENT },
-  proposalTitle: { fontWeight: '700', fontSize: 16, color: PRIMARY },
-  proposalMeta: { color: '#6B7280', marginTop: 4, fontSize: 12 },
-  dayTitle: { fontWeight: '700', color: '#111827' },
-  activity: { color: '#374151', marginTop: 2 },
-  replaceRow: { flexDirection: 'row', alignItems: 'center', marginTop: 12 },
-  proposalActions: { flexDirection: 'row', gap: 10, marginTop: 12 },
-  btn: { flex: 1, borderRadius: 10, padding: 12, alignItems: 'center' },
-  retry: { flexDirection: 'row', alignItems: 'center', marginTop: 4, marginLeft: 4 },
-  status: { marginTop: 12, fontWeight: '600' },
-  typingRow: { flexDirection: 'row', alignItems: 'center', paddingHorizontal: 12, paddingBottom: 6, gap: 8 },
-  typingBubble: { flexDirection: 'row', gap: 4, backgroundColor: '#fff', borderRadius: 14, paddingHorizontal: 12, paddingVertical: 10, borderWidth: 1, borderColor: '#E5E7EB' },
-  dot: { width: 7, height: 7, borderRadius: 4, backgroundColor: PRIMARY },
-  quickBar: { maxHeight: 44, flexGrow: 0, paddingVertical: 4 },
-  quick: { backgroundColor: '#fff', borderRadius: 16, paddingHorizontal: 12, paddingVertical: 7, borderWidth: 1, borderColor: '#D1D5DB' },
-  quickText: { color: PRIMARY, fontSize: 13 },
-  typing: { paddingHorizontal: 16, paddingBottom: 4, color: '#6B7280', fontStyle: 'italic' },
-  inputBar: { flexDirection: 'row', alignItems: 'flex-end', padding: 10, gap: 8, backgroundColor: '#fff', borderTopWidth: 1, borderColor: '#E5E7EB' },
-  input: { flex: 1, maxHeight: 110, backgroundColor: '#F3F4F6', borderRadius: 20, paddingHorizontal: 14, paddingVertical: 10 },
-  sendBtn: { backgroundColor: ACCENT, width: 42, height: 42, borderRadius: 21, alignItems: 'center', justifyContent: 'center' },
+  root: { flex: 1, backgroundColor: palette.background },
+  headerTitle: { flexDirection: 'row', alignItems: 'center', gap: space.sm },
+  headerAvatar: { width: 32, height: 32, borderRadius: 16, backgroundColor: palette.accentStrong, alignItems: 'center', justifyContent: 'center' },
+  headerName: { ...font.bodyStrong, color: palette.primary },
+  headerSub: { ...font.caption, color: palette.success },
+
+  tripBar: { paddingVertical: space.sm, paddingLeft: space.md, backgroundColor: palette.surface, borderBottomWidth: 1, borderColor: palette.border },
+  tripBarLabel: { ...font.caption, color: palette.textMuted, marginBottom: space.xs, textTransform: 'uppercase' },
+  tripChip: { maxWidth: 200, paddingHorizontal: space.md, paddingVertical: 7, borderRadius: radius.pill, backgroundColor: palette.primarySoft, marginRight: space.sm },
+  tripChipActive: { backgroundColor: palette.primary },
+  tripChipText: { ...font.small, fontWeight: '600', color: palette.primary },
+
+  welcome: { alignItems: 'center', paddingTop: space.xl, paddingHorizontal: space.sm },
+  welcomeIcon: { width: 64, height: 64, borderRadius: 32, backgroundColor: palette.accentStrong, alignItems: 'center', justifyContent: 'center', ...shadow.raised },
+  welcomeTitle: { ...font.title, fontSize: 20, textAlign: 'center', color: palette.primary, marginTop: space.lg },
+  welcomeText: { ...font.body, textAlign: 'center', color: palette.textMuted, marginTop: space.sm, marginBottom: space.xl },
+  starters: { alignSelf: 'stretch', gap: space.sm },
+  starter: { flexDirection: 'row', alignItems: 'center', gap: space.md, backgroundColor: palette.surface, borderRadius: radius.lg, padding: space.md, borderWidth: 1, borderColor: palette.border, minHeight: 64, ...shadow.card },
+  starterIcon: { width: 40, height: 40, borderRadius: 20, backgroundColor: palette.accentSoft, alignItems: 'center', justifyContent: 'center' },
+  starterLabel: { ...font.bodyStrong, color: palette.text },
+  starterText: { ...font.small, color: palette.textMuted, marginTop: 2 },
+  disclaimer: { ...font.small, color: palette.textMuted, textAlign: 'center', marginTop: space.xl, paddingHorizontal: space.md },
+
+  row: { flexDirection: 'row', alignItems: 'flex-end', gap: space.sm, marginBottom: space.md },
+  rowMine: { justifyContent: 'flex-end' },
+  rowTheirs: { justifyContent: 'flex-start' },
+  avatar: { width: 28, height: 28, borderRadius: 14, backgroundColor: palette.accentStrong, alignItems: 'center', justifyContent: 'center', marginBottom: 18 },
+  bubble: { borderRadius: radius.lg, paddingHorizontal: space.md, paddingVertical: 10 },
+  mine: { backgroundColor: palette.primary, borderBottomRightRadius: 4 },
+  theirs: { backgroundColor: palette.surface, borderBottomLeftRadius: 4, borderWidth: 1, borderColor: palette.border },
+  error: { backgroundColor: palette.dangerSoft, borderColor: '#F2B8B5' },
+  bubbleText: { ...font.body, color: palette.text },
+  time: { ...font.caption, fontWeight: '400', color: palette.textMuted, marginTop: 3, marginHorizontal: 4 },
+  retry: { flexDirection: 'row', alignItems: 'center', gap: 4, marginTop: 6, paddingVertical: 6, paddingHorizontal: space.sm },
+  retryText: { ...font.bodyStrong, color: palette.accentStrong },
+
+  proposal: { alignSelf: 'stretch', backgroundColor: palette.surface, borderRadius: radius.lg, marginTop: space.sm, borderWidth: 1, borderColor: palette.border, overflow: 'hidden', ...shadow.card },
+  proposalHead: { padding: space.md, backgroundColor: palette.primarySoft, gap: space.sm, alignItems: 'flex-start' },
+  proposalTitle: { ...font.heading, color: palette.primary },
+  metaRow: { flexDirection: 'row', flexWrap: 'wrap', gap: space.md },
+  meta: { flexDirection: 'row', alignItems: 'center', gap: 4 },
+  metaText: { ...font.small, color: palette.textMuted, fontWeight: '600' },
+  day: { paddingHorizontal: space.md, paddingTop: space.md, borderTopWidth: 1, borderColor: palette.border },
+  dayHead: { flexDirection: 'row', alignItems: 'center', gap: space.sm, marginBottom: space.xs },
+  dayNum: { width: 26, height: 26, borderRadius: 13, backgroundColor: palette.accentStrong, alignItems: 'center', justifyContent: 'center' },
+  dayNumText: { color: '#fff', fontWeight: '800', fontSize: 13 },
+  dayTitle: { ...font.bodyStrong, color: palette.text, flex: 1 },
+  act: { flexDirection: 'row', gap: space.sm, paddingVertical: 7, alignItems: 'flex-start' },
+  actTime: { ...font.small, fontWeight: '700', color: palette.primary, width: 42, fontVariant: ['tabular-nums'] },
+  actName: { ...font.body, color: palette.text },
+  actDesc: { ...font.small, color: palette.textMuted, marginTop: 1 },
+  actCost: { ...font.small, fontWeight: '700', color: palette.textMuted },
+  proposalFoot: { padding: space.md, borderTopWidth: 1, borderColor: palette.border, marginTop: space.sm },
+  replaceRow: { flexDirection: 'row', alignItems: 'center', gap: space.md },
+  replaceTitle: { ...font.bodyStrong, color: palette.text },
+  replaceHint: { ...font.small, color: palette.textMuted },
+  actions: { flexDirection: 'row', gap: space.sm, marginTop: space.md },
+  btn: { flex: 1, minHeight: 46, borderRadius: radius.md, paddingHorizontal: space.md, alignItems: 'center', justifyContent: 'center', flexDirection: 'row', gap: 6 },
+  btnGhost: { backgroundColor: palette.surface, borderWidth: 1, borderColor: palette.borderStrong, flex: 0.6 },
+  btnGhostText: { ...font.bodyStrong, color: palette.text },
+  btnPrimary: { backgroundColor: palette.accentStrong },
+  btnPrimaryText: { ...font.bodyStrong, color: '#fff' },
+  status: { ...font.bodyStrong, padding: space.md, borderTopWidth: 1, borderColor: palette.border, marginTop: space.sm },
+
+  typingRow: { flexDirection: 'row', alignItems: 'center', gap: space.sm, paddingHorizontal: space.md, paddingBottom: space.sm },
+  typingBubble: { flexDirection: 'row', gap: 5, backgroundColor: palette.surface, borderRadius: radius.lg, paddingHorizontal: space.md, paddingVertical: 14, borderWidth: 1, borderColor: palette.border },
+  dot: { width: 7, height: 7, borderRadius: 4, backgroundColor: palette.primary },
+
+  quickBar: { maxHeight: 48, flexGrow: 0, paddingVertical: 6 },
+  quick: { backgroundColor: palette.surface, borderRadius: radius.pill, paddingHorizontal: space.md, paddingVertical: 8, borderWidth: 1, borderColor: palette.primary, justifyContent: 'center' },
+  quickText: { ...font.small, color: palette.primary, fontWeight: '600' },
+
+  inputBar: { flexDirection: 'row', alignItems: 'flex-end', padding: space.sm, paddingHorizontal: space.md, gap: space.sm, backgroundColor: palette.surface, borderTopWidth: 1, borderColor: palette.border },
+  input: { flex: 1, maxHeight: 120, minHeight: 44, backgroundColor: palette.background, borderRadius: 22, borderWidth: 1, borderColor: palette.border, paddingHorizontal: space.lg, paddingTop: 11, paddingBottom: 11, ...font.body, color: palette.text },
+  sendBtn: { backgroundColor: palette.accentStrong, width: 44, height: 44, borderRadius: 22, alignItems: 'center', justifyContent: 'center' },
 });
