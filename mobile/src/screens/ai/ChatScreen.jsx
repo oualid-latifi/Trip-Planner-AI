@@ -27,6 +27,7 @@ export default function ChatScreen() {
   const [messages, setMessages] = useState([]);
   const [text, setText] = useState('');
   const [sending, setSending] = useState(false);
+  const [quickReplies, setQuickReplies] = useState([]);   // suggestions renvoyées par le moteur pour le dernier échange
   const [loading, setLoading] = useState(!isNew);
   const listRef = useRef(null);
 
@@ -54,12 +55,14 @@ export default function ChatScreen() {
     if (!message || sending) return;
     setText('');
     setSending(true);
+    setQuickReplies([]);
     setMessages((l) => [...l, { id: `tmp-${Date.now()}`, role: 'USER', content: message }]);
     scrollDown();
     try {
       const res = await aiApi.chat({ conversationId, tripId, message });
       setConversationId(res.conversationId);
       setMessages((l) => [...l, res.message]);
+      setQuickReplies(Array.isArray(res.suggestions) ? res.suggestions : []);
     } catch (e) {
       setMessages((l) => [...l, { id: `err-${Date.now()}`, role: 'ASSISTANT', content: `⚠️ ${aiErrorMessage(e)}`, error: true }]);
     } finally {
@@ -152,7 +155,7 @@ export default function ChatScreen() {
 
       {sending && <TypingDots />}
       {messages.length > 0 && !sending && (
-        <FlatList horizontal data={SUGGESTIONS} keyExtractor={(x) => x} showsHorizontalScrollIndicator={false}
+        <FlatList horizontal data={quickReplies.length ? quickReplies : SUGGESTIONS} keyExtractor={(x) => x} showsHorizontalScrollIndicator={false}
           style={styles.quickBar} contentContainerStyle={{ paddingHorizontal: 10, gap: 8 }}
           renderItem={({ item }) => (
             <TouchableOpacity style={styles.quick} onPress={() => send(item)}><Text style={styles.quickText}>{item}</Text></TouchableOpacity>

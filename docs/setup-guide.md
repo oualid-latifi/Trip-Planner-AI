@@ -9,7 +9,8 @@ docker compose up -d        # PostgreSQL 16 sur localhost:5432 (tripplanner / tr
 ```
 Les tables (V1 à V5) sont créées automatiquement par Flyway au démarrage du backend.
 
-Tout en conteneurs (base + API) : `JWT_SECRET=<secret-32-car> GEMINI_API_KEY=<clé> docker compose --profile full up -d --build`.
+Tout en conteneurs (base + moteur IA + API) : `JWT_SECRET=<secret-32-car> AI_ENGINE_TOKEN=<jeton-long-aléatoire> docker compose --profile full up -d --build`.
+Le premier démarrage du moteur charge le jeu de données et entraîne le classifieur (quelques minutes). Si votre volume `pgdata` existait déjà, la base `engine` n'est pas créée automatiquement : `docker compose down -v` (efface les données de test) ou `docker exec tripplanner-db psql -U tripplanner -c "CREATE DATABASE engine"`.
 
 ## 2. Backend
 ```bash
@@ -23,16 +24,22 @@ Le backend lit **`backend/.env` automatiquement** (profil `dev`), que vous le la
 |---|---|
 | `DB_URL`, `DB_USER`, `DB_PASSWORD` | PostgreSQL (valeurs par défaut = docker compose) |
 | `JWT_SECRET` | secret JWT (≥ 32 caractères, **à changer en production**) |
-| `GEMINI_API_KEY` | clé Gemini — uniquement côté backend, jamais dans l'application mobile |
-| `GEMINI_MODEL` | optionnel, défaut `gemini-3.8-flash` |
+| `AI_ENGINE_URL` | URL du moteur IA interne (défaut `http://localhost:8000`) |
+| `AI_ENGINE_TOKEN` | jeton interne partagé avec le moteur (`INTERNAL_TOKEN` côté moteur) — jamais dans l'application mobile |
 | `GOOGLE_APPLICATION_CREDENTIALS` | compte de service Firebase (optionnel : sans lui, pas de push ; les notifications restent visibles dans l'application) |
 
-### Activer l'assistant IA (chaque membre, sur sa machine)
-1. Créer une clé gratuite : <https://aistudio.google.com/apikey>.
-2. La mettre dans `backend/.env` : `GEMINI_API_KEY=AIza…` (ne jamais la committer ni la partager dans le chat).
-3. Redémarrer le backend. Test : onglet **Assistant IA** → **Générer un voyage**.
-
-Sans clé, les routes `/api/ai/*` répondent 502 « assistant IA non configuré » ; le reste de l'application fonctionne.
+### Activer l'assistant IA
+Aucune clé externe. Démarrer le moteur (voir [ai-engine/README.md](../ai-engine/README.md)) :
+```bash
+cd ai-engine
+python -m venv .venv && . .venv/bin/activate          # Windows : .venv\Scripts\activate
+pip install -r requirements.txt -r requirements-ml.txt
+cp .env.example .env                                   # mettre le même jeton que AI_ENGINE_TOKEN
+python -m data_pipeline.load                           # charge data/dataset.json (SQLite en local)
+python -m training.evaluate                            # entraîne le classifieur + écrit data/intent_report.md
+python -m uvicorn app.main:app --port 8000
+```
+Sans moteur, les routes `/api/ai/*` répondent 502 « assistant IA momentanément indisponible » ; le reste de l'application fonctionne.
 
 ### Erreur Flyway « checksum mismatch » au démarrage
 La base locale a été créée avec une ancienne version des migrations. En développement, recréez-la :

@@ -142,6 +142,18 @@ export default function ProfileScreen() {
             </Pressable>
           </Card>
 
+          <Card>
+            <Text accessibilityRole="header" style={[font.heading, { marginBottom: space.xs }]}>Sources de l'assistant IA</Text>
+            <Text style={[font.small, { color: palette.textMuted, marginBottom: space.sm }]}>
+              L'assistant fonctionne avec notre propre moteur, sans service d'IA externe. Ses informations sur les villes viennent de données ouvertes ;
+              budgets et horaires sont des estimations indicatives et peuvent être incomplets.
+            </Text>
+            <Text style={[font.small, { color: palette.text }]}>• Wikivoyage — CC BY-SA 4.0</Text>
+            <Text style={[font.small, { color: palette.text }]}>• Wikidata — CC0</Text>
+            <Text style={[font.small, { color: palette.text }]}>• OpenStreetMap — © contributeurs OpenStreetMap, ODbL</Text>
+            <Text style={[font.small, { color: palette.text }]}>• Open-Meteo — CC BY 4.0 (climat)</Text>
+          </Card>
+
           <Button title="Se déconnecter" icon="log-out-outline" variant="danger" onPress={handleLogout} />
         </View>
       </ScrollView>

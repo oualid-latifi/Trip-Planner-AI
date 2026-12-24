@@ -1,0 +1,7 @@
+data/raw
+data/engine.db
+data/models
+data/collect.log
+**/__pycache__
+.env
+tests

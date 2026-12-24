@@ -1,0 +1,2 @@
+# Optionnel : embeddings multilingues (utilisés par défaut dans Docker). Sans eux, repli n-grammes de caractères.
+sentence-transformers>=2.7

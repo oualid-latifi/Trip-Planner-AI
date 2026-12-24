@@ -39,7 +39,7 @@ let installed = false;
 
 /**
  * Mode hors ligne en lecture : chaque GET réussi est mémorisé dans SQLite ; sans réseau,
- * la dernière réponse mémorisée est servie. Les fonctions Internet (ex. Gemini) échouent normalement.
+ * la dernière réponse mémorisée est servie. Les fonctions Internet (ex. l'assistant IA) échouent normalement.
  */
 export function installOfflineCache() {
   if (installed) return;

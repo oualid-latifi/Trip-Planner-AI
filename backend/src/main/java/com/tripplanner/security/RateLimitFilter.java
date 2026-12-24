@@ -16,7 +16,7 @@ import org.springframework.web.filter.OncePerRequestFilter;
 import java.io.IOException;
 import java.nio.charset.StandardCharsets;
 
-/** Applique la limite de requêtes aux appels qui sollicitent Gemini (POST /api/ai/**). */
+/** Applique la limite de requêtes aux appels qui sollicitent l'assistant IA (POST /api/ai/**). */
 @Component
 public class RateLimitFilter extends OncePerRequestFilter {
 
@@ -30,9 +30,9 @@ public class RateLimitFilter extends OncePerRequestFilter {
     @Override
     protected boolean shouldNotFilter(HttpServletRequest request) {
         String path = request.getRequestURI();
-        boolean callsGemini = path.startsWith("/api/ai/")
+        boolean callsAi = path.startsWith("/api/ai/")
                 && !path.contains("/confirm") && !path.contains("/dismiss");
-        return !"POST".equals(request.getMethod()) || !callsGemini;
+        return !"POST".equals(request.getMethod()) || !callsAi;
     }
 
     @Override

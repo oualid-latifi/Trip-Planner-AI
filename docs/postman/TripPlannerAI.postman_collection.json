@@ -1817,7 +1817,7 @@
       ]
     },
     {
-      "name": "6 · Assistant IA (Gemini)",
+      "name": "6 · Assistant IA (moteur interne)",
       "item": [
         {
           "name": "Générer un itinéraire",
@@ -1867,7 +1867,7 @@
               "script": {
                 "type": "text/javascript",
                 "exec": [
-                  "pm.test('200 (clé Gemini configurée) ou 502 (non configurée)', ()=>pm.expect([200,502]).to.include(pm.response.code));",
+                  "pm.test('200 (moteur IA démarré) ou 502 (moteur indisponible)', ()=>pm.expect([200,502]).to.include(pm.response.code));",
                   "if(pm.response.code===200){const d=pm.response.json().data; pm.collectionVariables.set('conversationId', d.conversationId); pm.collectionVariables.set('proposalMessageId', d.message.id); pm.test('4 jours proposés', ()=>pm.expect(d.message.proposal.days.length).to.eql(4));}"
                 ]
               }
@@ -2169,7 +2169,7 @@
               "script": {
                 "type": "text/javascript",
                 "exec": [
-                  "pm.test('200 (clé Gemini configurée) ou 502 (non configurée)', ()=>pm.expect([200,502]).to.include(pm.response.code));"
+                  "pm.test('200 (moteur IA démarré) ou 502 (moteur indisponible)', ()=>pm.expect([200,502]).to.include(pm.response.code));"
                 ]
               }
             }

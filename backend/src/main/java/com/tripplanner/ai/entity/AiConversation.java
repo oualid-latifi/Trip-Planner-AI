@@ -18,6 +18,10 @@ public class AiConversation extends BaseEntity {
     @Column(nullable = false, length = 200)
     private String title;
 
+    /** État du dialogue renvoyé par le moteur IA (JSON) : le moteur est sans état, c'est Spring qui le conserve. */
+    @Column(name = "context_json", columnDefinition = "text")
+    private String contextJson;
+
     protected AiConversation() { }
 
     public AiConversation(Long userId, Long tripId, String title) {
@@ -31,4 +35,6 @@ public class AiConversation extends BaseEntity {
     public String getTitle() { return title; }
     public void setTripId(Long tripId) { this.tripId = tripId; }
     public void setTitle(String title) { this.title = title; }
+    public String getContextJson() { return contextJson; }
+    public void setContextJson(String contextJson) { this.contextJson = contextJson; }
 }

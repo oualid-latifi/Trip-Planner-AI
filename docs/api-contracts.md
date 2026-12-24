@@ -2,7 +2,7 @@
 
 Base : `http://<hôte>:8080` · Authentification : `Authorization: Bearer <JWT>` (sauf inscription / connexion).
 Réponse : `{ "success": true, "message": "OK", "data": … }` — erreur : `{ "success": false, "message": "…" }`.
-Codes : 400 validation · 401 non authentifié · 403 droits insuffisants · 404 introuvable · 409 conflit/doublon · 429 trop de requêtes IA · 502 erreur Gemini.
+Codes : 400 validation · 401 non authentifié · 403 droits insuffisants · 404 introuvable · 409 conflit/doublon · 429 trop de requêtes IA · 502 moteur IA indisponible.
 
 ## Authentification et utilisateur
 | Méthode | Endpoint | Description |

@@ -1,19 +1,25 @@
 package com.tripplanner.ai.service;
 
 import com.fasterxml.jackson.core.JsonProcessingException;
+import com.fasterxml.jackson.core.type.TypeReference;
+import com.fasterxml.jackson.databind.JsonNode;
 import com.fasterxml.jackson.databind.ObjectMapper;
+import com.fasterxml.jackson.databind.node.ObjectNode;
 import com.tripplanner.ai.dto.AiDtos.*;
+import com.tripplanner.ai.engine.AiEngineClient;
+import com.tripplanner.ai.engine.AiEngineException;
 import com.tripplanner.ai.entity.AiConversation;
 import com.tripplanner.ai.entity.AiMessage;
 import com.tripplanner.ai.entity.AiMessage.ProposalStatus;
 import com.tripplanner.ai.entity.AiMessage.Role;
 import com.tripplanner.ai.repository.AiConversationRepository;
 import com.tripplanner.ai.repository.AiMessageRepository;
-import com.tripplanner.ai.service.GeminiClient.Turn;
 import com.tripplanner.common.exception.AiServiceException;
 import com.tripplanner.common.exception.ConflictException;
 import com.tripplanner.common.exception.ForbiddenException;
 import com.tripplanner.common.exception.ResourceNotFoundException;
+import com.tripplanner.itinerary.dto.ItineraryDtos.ActivityResponse;
+import com.tripplanner.itinerary.dto.ItineraryDtos.DayResponse;
 import com.tripplanner.itinerary.dto.ItineraryDtos.ItineraryImport;
 import com.tripplanner.itinerary.dto.ItineraryDtos.ItineraryResponse;
 import com.tripplanner.itinerary.entity.Activity;
@@ -22,20 +28,20 @@ import com.tripplanner.itinerary.service.TripAccessService;
 import com.tripplanner.itinerary.service.TripAccessService.TripInfo;
 import org.springframework.stereotype.Service;
 
-import java.util.ArrayList;
-import java.util.Collections;
-import java.util.List;
+import java.util.*;
 
 /**
- * Orchestration IA (§5.5) : droits → contexte → Gemini → validation → historique.
- * Gemini ne touche jamais la base : l'enregistrement se fait ici, après confirmation.
- * Volontairement non transactionnel : aucun appel HTTP ne garde de connexion ouverte.
+ * Orchestration IA : droits -> contexte -> moteur IA interne -> validation -> historique.
+ * Le moteur Python ne touche jamais à la base : l'enregistrement se fait ici, après confirmation de l'utilisateur.
+ * Volontairement non transactionnel : aucun appel HTTP ne garde de connexion ouverte. Rien n'est écrit tant que
+ * le moteur n'a pas répondu (une panne ne laisse donc aucun message orphelin dans l'historique).
  */
 @Service
 public class ItineraryAiService {
 
-    private final GeminiClient gemini;
-    private final AiPromptService prompts;
+    static final String DEFAULT_LANGUAGE = "fr";
+
+    private final AiEngineClient engine;
     private final AiResponseValidator validator;
     private final AiConversationRepository conversations;
     private final AiMessageRepository messages;
@@ -43,12 +49,11 @@ public class ItineraryAiService {
     private final ItineraryService itineraryService;
     private final ObjectMapper mapper;
 
-    public ItineraryAiService(GeminiClient gemini, AiPromptService prompts, AiResponseValidator validator,
+    public ItineraryAiService(AiEngineClient engine, AiResponseValidator validator,
                               AiConversationRepository conversations, AiMessageRepository messages,
                               TripAccessService tripAccess, ItineraryService itineraryService,
                               ObjectMapper mapper) {
-        this.gemini = gemini;
-        this.prompts = prompts;
+        this.engine = engine;
         this.validator = validator;
         this.conversations = conversations;
         this.messages = messages;
@@ -67,35 +72,104 @@ public class ItineraryAiService {
         }
         int days = req.days() != null ? req.days() : daysOf(trip);
         if (days <= 0) throw new IllegalArgumentException("Indiquez le nombre de jours du voyage");
-        if (req.destination() == null && trip == null) throw new IllegalArgumentException("Indiquez la destination");
-        GenerateRequest filled = new GenerateRequest(req.tripId(), req.destination(), days, req.startDate(),
-                req.budget() != null ? req.budget() : trip != null ? trip.budget() : null, req.currency(),
-                req.travelers(), req.tripType(), req.preferences(), req.notes(), req.conversationId());
-        String message = prompts.generationMessage(filled, trip);
-        return exchange(req.conversationId(), req.tripId(), message, message, days, true);
+        String destination = req.destination() != null && !req.destination().isBlank() ? req.destination()
+                : trip != null ? trip.destination() : null;
+        if (destination == null) throw new IllegalArgumentException("Indiquez la destination");
+
+        Map<String, Object> body = new LinkedHashMap<>();
+        body.put("destination", destination);
+        body.put("days", days);
+        if (req.startDate() != null) body.put("startDate", req.startDate().toString());
+        else if (trip != null && trip.startDate() != null) body.put("startDate", trip.startDate().toString());
+        var budget = req.budget() != null ? req.budget() : trip != null ? trip.budget() : null;
+        if (budget != null && budget.signum() > 0) body.put("budget", budget);
+        body.put("currency", req.currency() != null ? req.currency() : trip != null ? trip.currency().name() : "MAD");
+        body.put("travelers", req.travelers() != null ? req.travelers() : 1);
+        List<String> interests = new ArrayList<>(req.preferences() == null ? List.of() : req.preferences());
+        if (req.tripType() != null && !req.tripType().isBlank()) interests.add(req.tripType());
+        body.put("interests", interests.stream().limit(10).toList());
+        body.put("language", DEFAULT_LANGUAGE);
+
+        JsonNode result = callEngine(() -> engine.generate(body), destination);
+        String display = generationText(destination, days, budget, body.get("currency"), req);
+        AiResult ai = validator.parse(toValidatorJson(result.path("reply").asText(""), result.path("itinerary"), true), days, true);
+        return store(req.conversationId(), req.tripId(), display, ai, null, List.of());
     }
 
     public ChatResponse chat(ChatRequest req) {
         if (req.tripId() != null) tripAccess.requireMember(req.tripId());
-        return exchange(req.conversationId(), req.tripId(), req.message(), req.message(), null, false);
+        AiConversation conversation = req.conversationId() != null ? ownedConversation(req.conversationId()) : null;
+        Long tripId = conversation != null && conversation.getTripId() != null ? conversation.getTripId() : req.tripId();
+
+        Map<String, Object> context = loadContext(conversation);
+        if (tripId != null) seedFromTrip(context, tripId, conversation);
+
+        Map<String, Object> body = new LinkedHashMap<>();
+        body.put("conversationId", conversation != null ? String.valueOf(conversation.getId()) : null);
+        body.put("message", req.message());
+        body.put("history", conversation != null ? history(conversation.getId(), 10) : List.of());
+        body.put("context", context);
+
+        JsonNode result = callEngine(() -> engine.chat(body), null);
+        AiResult ai = validator.parse(toValidatorJson(result.path("reply").asText(""), result.path("itinerary"),
+                result.path("replaceExisting").asBoolean(false)), null, false);
+        List<String> suggestions = new ArrayList<>();
+        result.path("suggestions").forEach(n -> suggestions.add(n.asText()));
+        return store(req.conversationId(), tripId, req.message(), ai, result.path("context"), suggestions);
     }
 
     public ChatResponse revise(Long tripId, ReviseRequest req) {
         tripAccess.requireEditor(tripId);
-        return exchange(req.conversationId(), tripId, req.instruction(),
-                prompts.revisionMessage(req.instruction()), null, true);
+        TripInfo trip = tripAccess.getTrip(tripId);
+        AiConversation conversation = req.conversationId() != null ? ownedConversation(req.conversationId()) : null;
+        Map<String, Object> current = currentItinerary(conversation, tripId);
+        if (current == null) {
+            throw new IllegalArgumentException("Aucun programme à modifier : générez d'abord un itinéraire");
+        }
+        Map<String, Object> body = new LinkedHashMap<>();
+        body.put("instruction", req.instruction());
+        body.put("itinerary", current);
+        body.put("currency", trip.currency().name());
+        body.put("travelers", 1);
+        body.put("language", DEFAULT_LANGUAGE);
+        try {
+            JsonNode result = callEngine(() -> engine.modify(body), null);
+            AiResult ai = validator.parse(toValidatorJson(result.path("reply").asText(""), result.path("itinerary"), true), null, true);
+            return store(req.conversationId(), tripId, req.instruction(), ai, null, List.of());
+        } catch (AiEngineException e) {
+            if (!"INSTRUCTION_NOT_UNDERSTOOD".equals(e.getCode())) throw e;
+            String help = "Je n'ai pas compris cette modification. Essayez : « rends le jour 2 plus tranquille », « remplace le musée », "
+                    + "« rends-le moins cher » ou « ajoute un jour ».";
+            return store(req.conversationId(), tripId, req.instruction(), new AiResult(help, null, false), null,
+                    List.of("Rends-le moins cher", "Ajoute un jour"));
+        }
     }
 
     /** Idées de destinations selon le budget : pas de conversation ni d'écriture en base. */
     public List<DestinationSuggestion> suggestDestinations(SuggestRequest req) {
         tripAccess.currentUserId();                    // authentification requise
-        List<Turn> turns = List.of(new Turn("user", prompts.destinationsMessage(req)));
-        try {
-            return validator.parseDestinations(gemini.generateJson(prompts.destinationsSystemPrompt(), turns));
-        } catch (AiServiceException first) {
-            if (!first.getMessage().contains("IA")) throw first;       // erreur réseau/quota : pas de nouvelle tentative
-            return validator.parseDestinations(gemini.generateJson(prompts.destinationsSystemPrompt(), turns));
+        Map<String, Object> body = new LinkedHashMap<>();
+        body.put("budget", req.budget());
+        body.put("currency", req.currency() != null ? req.currency() : "MAD");
+        if (req.days() != null) body.put("days", req.days());
+        body.put("travelers", req.travelers() != null ? req.travelers() : 1);
+        body.put("interests", req.preferences() == null ? List.of() : req.preferences());
+        if (req.period() != null && !req.period().isBlank()) body.put("period", req.period());
+        body.put("limit", 6);
+        body.put("language", DEFAULT_LANGUAGE);
+        JsonNode result = callEngine(() -> engine.recommend(body), null);
+        ObjectNode wrapper = mapper.createObjectNode();
+        var list = wrapper.putArray("destinations");
+        for (JsonNode r : result) {
+            ObjectNode d = list.addObject();
+            d.put("name", r.path("city").asText());
+            d.put("country", r.path("country").asText());
+            if (r.hasNonNull("estimatedBudget")) d.set("estimatedBudget", r.get("estimatedBudget"));
+            List<String> reasons = new ArrayList<>();
+            r.path("reasons").forEach(n -> reasons.add(n.asText()));
+            d.put("reason", reasons.isEmpty() ? "Correspond à vos critères" : String.join(" ; ", reasons));
         }
+        return validator.parseDestinations(wrapper.toString());
     }
 
     /** Enregistre la proposition après confirmation explicite de l'utilisateur. */
@@ -148,56 +222,87 @@ public class ItineraryAiService {
 
     // ------------------------------------------------------------ interne
 
-    private ChatResponse exchange(Long conversationId, Long tripId, String displayText, String promptText,
-                                  Integer expectedDays, boolean requireItinerary) {
+    /** Appelle le moteur ; les erreurs réseau deviennent un message clair (502), jamais une exception technique brute. */
+    private JsonNode callEngine(java.util.function.Supplier<JsonNode> call, String destination) {
+        try {
+            return call.get();
+        } catch (AiEngineException e) {
+            if ("CITY_NOT_FOUND".equals(e.getCode())) {
+                throw new IllegalArgumentException("Je n'ai pas encore de données sur « " + destination
+                        + " ». Choisissez une ville connue de l'assistant (ex. Marrakech, Casablanca, Paris, Rome…).");
+            }
+            throw e;
+        }
+    }
+
+    /** Écrit la conversation et les deux messages une fois la réponse obtenue. */
+    private ChatResponse store(Long conversationId, Long tripId, String displayText, AiResult ai, JsonNode newContext, List<String> suggestions) {
         Long userId = tripAccess.currentUserId();
         AiConversation conversation = conversationId != null
                 ? ownedConversation(conversationId)
                 : conversations.save(new AiConversation(userId, tripId, title(displayText)));
-        if (conversation.getTripId() == null && tripId != null) {
-            conversation.setTripId(tripId);
-            conversations.save(conversation);
-        }
-        Long effectiveTripId = conversation.getTripId();
-
-        List<Turn> turns = new ArrayList<>(history(conversation.getId(), 10));
-        if (effectiveTripId != null) {
-            TripInfo trip = tripAccess.getTrip(effectiveTripId);
-            ItineraryResponse current = itineraryService.getItinerary(effectiveTripId);
-            turns.add(0, new Turn("user", prompts.tripContext(trip, current)));
-            if (turns.size() > 1) turns.add(1, new Turn("model", "{\"reply\":\"Contexte reçu.\",\"itinerary\":null}"));
-        }
-        turns.add(new Turn("user", promptText));
+        if (conversation.getTripId() == null && tripId != null) conversation.setTripId(tripId);
+        if (newContext != null && newContext.isObject()) conversation.setContextJson(newContext.toString());
         messages.save(new AiMessage(conversation.getId(), Role.USER, displayText));
-
-        AiResult result = callWithRetry(turns, expectedDays, requireItinerary);
-
-        AiMessage reply = new AiMessage(conversation.getId(), Role.ASSISTANT, result.reply());
-        if (result.proposal() != null) reply.attachProposal(writeProposal(result.proposal()));
+        AiMessage reply = new AiMessage(conversation.getId(), Role.ASSISTANT, ai.reply());
+        if (ai.proposal() != null) reply.attachProposal(writeProposal(ai.proposal()));
         reply = messages.save(reply);
         conversations.save(conversation);   // met à jour updatedAt (tri de l'historique)
-        return new ChatResponse(conversation.getId(), toDto(reply));
+        return new ChatResponse(conversation.getId(), toDto(reply), suggestions);
     }
 
-    /** Une seconde tentative est faite si la réponse est invalide (JSON incomplet, mauvais nombre de jours). */
-    private AiResult callWithRetry(List<Turn> turns, Integer expectedDays, boolean requireItinerary) {
+    private Map<String, Object> loadContext(AiConversation conversation) {
+        if (conversation == null || conversation.getContextJson() == null) return new LinkedHashMap<>();
         try {
-            return validator.parse(gemini.generateJson(prompts.systemPrompt(), turns), expectedDays, requireItinerary);
-        } catch (AiServiceException first) {
-            if (!first.getMessage().contains("IA") && !first.getMessage().contains("itinéraire")) throw first;
-            List<Turn> retry = new ArrayList<>(turns);
-            retry.add(new Turn("user", "Ta réponse précédente était invalide (" + first.getMessage()
-                    + "). Renvoie uniquement le JSON demandé, conforme aux règles."));
-            return validator.parse(gemini.generateJson(prompts.systemPrompt(), retry), expectedDays, requireItinerary);
+            return mapper.readValue(conversation.getContextJson(), new TypeReference<LinkedHashMap<String, Object>>() { });
+        } catch (JsonProcessingException e) {
+            return new LinkedHashMap<>();                 // contexte corrompu : on repart d'un contexte vide plutôt que d'échouer
         }
     }
 
-    private List<Turn> history(Long conversationId, int limit) {
+    /** Ville, durée, devise et budget du voyage, et son programme actuel (sauf si une proposition non enregistrée est en cours de discussion). */
+    private void seedFromTrip(Map<String, Object> context, Long tripId, AiConversation conversation) {
+        TripInfo trip = tripAccess.getTrip(tripId);
+        context.putIfAbsent("city", trip.destination());
+        int days = daysOf(trip);
+        if (days > 0) context.putIfAbsent("days", days);
+        context.putIfAbsent("currency", trip.currency().name());
+        if (trip.budget() != null && trip.budget().signum() > 0) context.putIfAbsent("budget_amount", trip.budget());
+        Map<String, Object> current = currentItinerary(conversation, tripId);
+        if (current != null) context.put("itinerary", current);
+    }
+
+    /** Proposition en attente de la conversation, sinon programme enregistré du voyage, sinon null. */
+    private Map<String, Object> currentItinerary(AiConversation conversation, Long tripId) {
+        if (conversation != null) {
+            List<AiMessage> last = messages.findTop12ByConversationIdOrderByIdDesc(conversation.getId());
+            for (AiMessage m : last) {
+                if (m.getProposalJson() != null && m.getProposalStatus() == ProposalStatus.PENDING) {
+                    return mapper.convertValue(readProposal(m.getProposalJson()), new TypeReference<LinkedHashMap<String, Object>>() { });
+                }
+            }
+        }
+        if (tripId == null) return null;
+        TripInfo trip = tripAccess.getTrip(tripId);
+        ItineraryResponse saved = itineraryService.getItinerary(tripId);
+        return EngineItineraryMapper.toEngine(saved, trip.destination());
+    }
+
+    private List<Map<String, String>> history(Long conversationId, int limit) {
         List<AiMessage> last = new ArrayList<>(messages.findTop12ByConversationIdOrderByIdDesc(conversationId));
         Collections.reverse(last);
         List<AiMessage> window = last.size() > limit ? last.subList(last.size() - limit, last.size()) : last;
-        return window.stream()
-                .map(m -> new Turn(m.getRole() == Role.USER ? "user" : "model", m.getContent())).toList();
+        return window.stream().map(m -> Map.of("role", m.getRole() == Role.USER ? "user" : "assistant",
+                "content", m.getContent() == null ? "" : (m.getContent().length() > 4000 ? m.getContent().substring(0, 4000) : m.getContent()))).toList();
+    }
+
+    String toValidatorJson(String reply, JsonNode itinerary, boolean replaceExisting) {
+        ObjectNode root = mapper.createObjectNode();
+        root.put("reply", reply);
+        root.put("replaceExisting", replaceExisting);
+        if (itinerary != null && itinerary.isObject()) root.set("itinerary", itinerary);
+        else root.putNull("itinerary");
+        return root.toString();
     }
 
     private AiConversation ownedConversation(Long id) {
@@ -227,6 +332,14 @@ public class ItineraryAiService {
         } catch (JsonProcessingException e) {
             throw new AiServiceException("Proposition illisible");
         }
+    }
+
+    private static String generationText(String destination, int days, java.math.BigDecimal budget, Object currency, GenerateRequest r) {
+        StringBuilder sb = new StringBuilder("Génère un programme de ").append(days).append(days > 1 ? " jours" : " jour").append(" à ").append(destination);
+        if (budget != null && budget.signum() > 0) sb.append(", budget ").append(budget.stripTrailingZeros().toPlainString()).append(' ').append(currency);
+        if (r.travelers() != null && r.travelers() > 1) sb.append(", ").append(r.travelers()).append(" voyageurs");
+        if (r.preferences() != null && !r.preferences().isEmpty()) sb.append(", préférences : ").append(String.join(", ", r.preferences()));
+        return sb.toString();
     }
 
     private static int daysOf(TripInfo trip) {

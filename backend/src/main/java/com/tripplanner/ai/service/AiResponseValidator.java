@@ -19,7 +19,7 @@ import java.util.ArrayList;
 import java.util.List;
 import java.util.Locale;
 
-/** Valide et normalise le JSON renvoyé par Gemini avant toute utilisation (§4.3-F). */
+/** Valide et normalise le JSON renvoyé par le moteur IA avant toute utilisation (§4.3-F). */
 @Service
 public class AiResponseValidator {
 

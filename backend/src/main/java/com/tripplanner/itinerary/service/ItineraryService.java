@@ -102,7 +102,7 @@ public class ItineraryService {
     // ------------------------------------------------------------------ Import IA
 
     /**
-     * Enregistre un itinéraire complet (ex. généré par Gemini puis confirmé par l'utilisateur).
+     * Enregistre un itinéraire complet (ex. proposé par l'assistant IA puis confirmé par l'utilisateur).
      *
      * @param replace  true : remplace le programme existant ; false : ajoute aux journées existantes
      * @param status   CONFIRMED pour un programme validé, SUGGESTED pour des suggestions à accepter une à une

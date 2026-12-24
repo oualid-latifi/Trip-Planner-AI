@@ -1,0 +1,3362 @@
+[
+{
+"text": "GOOD DAY",
+"intent": "greeting",
+"lang": "en",
+"tpl": "2-greeting-en-2"
+},
+{
+"text": "HELLO TERE FRIEND",
+"intent": "greeting",
+"lang": "en",
+"tpl": "2-greeting-en-0"
+},
+{
+"text": "HEY HEY",
+"intent": "greeting",
+"lang": "en",
+"tpl": "2-greeting-en-1"
+},
+{
+"text": "HI! ANYBDOY HOME?",
+"intent": "greeting",
+"lang": "en",
+"tpl": "2-greeting-en-3"
+},
+{
+"text": "MORNING",
+"intent": "greeting",
+"lang": "en",
+"tpl": "2-greeting-en-4"
+},
+{
+"text": "good day",
+"intent": "greeting",
+"lang": "en",
+"tpl": "2-greeting-en-2"
+},
+{
+"text": "hello theer friend",
+"intent": "greeting",
+"lang": "en",
+"tpl": "2-greeting-en-0"
+},
+{
+"text": "hello there friend",
+"intent": "greeting",
+"lang": "en",
+"tpl": "2-greeting-en-0"
+},
+{
+"text": "hey hey",
+"intent": "greeting",
+"lang": "en",
+"tpl": "2-greeting-en-1"
+},
+{
+"text": "hi! anbody home?",
+"intent": "greeting",
+"lang": "en",
+"tpl": "2-greeting-en-3"
+},
+{
+"text": "hi! anybody home",
+"intent": "greeting",
+"lang": "en",
+"tpl": "2-greeting-en-3"
+},
+{
+"text": "hi! anybody home?",
+"intent": "greeting",
+"lang": "en",
+"tpl": "2-greeting-en-3"
+},
+{
+"text": "hi! anyboody home?",
+"intent": "greeting",
+"lang": "en",
+"tpl": "2-greeting-en-3"
+},
+{
+"text": "hi! anyody home?",
+"intent": "greeting",
+"lang": "en",
+"tpl": "2-greeting-en-3"
+},
+{
+"text": "hi! aybody home?",
+"intent": "greeting",
+"lang": "en",
+"tpl": "2-greeting-en-3"
+},
+{
+"text": "monring",
+"intent": "greeting",
+"lang": "en",
+"tpl": "2-greeting-en-4"
+},
+{
+"text": "moring",
+"intent": "greeting",
+"lang": "en",
+"tpl": "2-greeting-en-4"
+},
+{
+"text": "morniing",
+"intent": "greeting",
+"lang": "en",
+"tpl": "2-greeting-en-4"
+},
+{
+"text": "morning",
+"intent": "greeting",
+"lang": "en",
+"tpl": "2-greeting-en-4"
+},
+{
+"text": "mornnig",
+"intent": "greeting",
+"lang": "en",
+"tpl": "2-greeting-en-4"
+},
+{
+"text": "I'm after a nature getaway, ideas?",
+"intent": "recommend_destination",
+"lang": "en",
+"tpl": "2-recommend_destination-en-1"
+},
+{
+"text": "I'm after a naure getaway, ideas?",
+"intent": "recommend_destination",
+"lang": "en",
+"tpl": "2-recommend_destination-en-1"
+},
+{
+"text": "i'm after a beach getaway, ideas?",
+"intent": "recommend_destination",
+"lang": "en",
+"tpl": "2-recommend_destination-en-1"
+},
+{
+"text": "i'm after a relaixng getaway, ideas?",
+"intent": "recommend_destination",
+"lang": "en",
+"tpl": "2-recommend_destination-en-1"
+},
+{
+"text": "ideas for my next trip please",
+"intent": "recommend_destination",
+"lang": "en",
+"tpl": "2-recommend_destination-en-4"
+},
+{
+"text": "pick me a destination for 500 euros",
+"intent": "recommend_destination",
+"lang": "en",
+"tpl": "2-recommend_destination-en-2"
+},
+{
+"text": "pick me a destination for 800 eur",
+"intent": "recommend_destination",
+"lang": "en",
+"tpl": "2-recommend_destination-en-2"
+},
+{
+"text": "pick me a destination for a tighht budget",
+"intent": "recommend_destination",
+"lang": "en",
+"tpl": "2-recommend_destination-en-2"
+},
+{
+"text": "pick me a destination for a tight budget",
+"intent": "recommend_destination",
+"lang": "en",
+"tpl": "2-recommend_destination-en-2"
+},
+{
+"text": "pick me a dstination for $1200",
+"intent": "recommend_destination",
+"lang": "en",
+"tpl": "2-recommend_destination-en-2"
+},
+{
+"text": "what are good places for food holidays?",
+"intent": "recommend_destination",
+"lang": "en",
+"tpl": "2-recommend_destination-en-3"
+},
+{
+"text": "what are good places for nature holidays?",
+"intent": "recommend_destination",
+"lang": "en",
+"tpl": "2-recommend_destination-en-3"
+},
+{
+"text": "what are good placse for family holidays?",
+"intent": "recommend_destination",
+"lang": "en",
+"tpl": "2-recommend_destination-en-3"
+},
+{
+"text": "where do you think I should travel in April?",
+"intent": "recommend_destination",
+"lang": "en",
+"tpl": "2-recommend_destination-en-0"
+},
+{
+"text": "where do you think I should travel in July",
+"intent": "recommend_destination",
+"lang": "en",
+"tpl": "2-recommend_destination-en-0"
+},
+{
+"text": "where do you think I should travel in June?",
+"intent": "recommend_destination",
+"lang": "en",
+"tpl": "2-recommend_destination-en-0"
+},
+{
+"text": "where do you think I should travel in October?",
+"intent": "recommend_destination",
+"lang": "en",
+"tpl": "2-recommend_destination-en-0"
+},
+{
+"text": "where do you think I should trvel in February?",
+"intent": "recommend_destination",
+"lang": "en",
+"tpl": "2-recommend_destination-en-0"
+},
+{
+"text": "where do you think i should travel in january?",
+"intent": "recommend_destination",
+"lang": "en",
+"tpl": "2-recommend_destination-en-0"
+},
+{
+"text": "where do you think i should travel in march?",
+"intent": "recommend_destination",
+"lang": "en",
+"tpl": "2-recommend_destination-en-0"
+},
+{
+"text": "I'd like an introduciton to Lisbonne",
+"intent": "city_info",
+"lang": "en",
+"tpl": "2-city_info-en-0"
+},
+{
+"text": "I'd like an introduction to Mrrakech",
+"intent": "city_info",
+"lang": "en",
+"tpl": "2-city_info-en-0"
+},
+{
+"text": "I'd like an introduction to Tangier",
+"intent": "city_info",
+"lang": "en",
+"tpl": "2-city_info-en-0"
+},
+{
+"text": "everything I should know about Mexico City",
+"intent": "city_info",
+"lang": "en",
+"tpl": "2-city_info-en-4"
+},
+{
+"text": "everything I should know about casa",
+"intent": "city_info",
+"lang": "en",
+"tpl": "2-city_info-en-4"
+},
+{
+"text": "everything i shold know about barcelone",
+"intent": "city_info",
+"lang": "en",
+"tpl": "2-city_info-en-4"
+},
+{
+"text": "everything i should know abotu prague",
+"intent": "city_info",
+"lang": "en",
+"tpl": "2-city_info-en-4"
+},
+{
+"text": "everything i should know about tokyo",
+"intent": "city_info",
+"lang": "en",
+"tpl": "2-city_info-en-4"
+},
+{
+"text": "give me a quicck summary of Tunis",
+"intent": "city_info",
+"lang": "en",
+"tpl": "2-city_info-en-2"
+},
+{
+"text": "give me a quick summarry of Agadir",
+"intent": "city_info",
+"lang": "en",
+"tpl": "2-city_info-en-2"
+},
+{
+"text": "give me a quick summary of Marakech",
+"intent": "city_info",
+"lang": "en",
+"tpl": "2-city_info-en-2"
+},
+{
+"text": "give me a quick summary of agadir",
+"intent": "city_info",
+"lang": "en",
+"tpl": "2-city_info-en-2"
+},
+{
+"text": "i'd like an introduction to fès",
+"intent": "city_info",
+"lang": "en",
+"tpl": "2-city_info-en-0"
+},
+{
+"text": "what kind of place is Barcelone?",
+"intent": "city_info",
+"lang": "en",
+"tpl": "2-city_info-en-3"
+},
+{
+"text": "what kind of place is Madrid",
+"intent": "city_info",
+"lang": "en",
+"tpl": "2-city_info-en-3"
+},
+{
+"text": "what kind of place is Rio de Janeiro?",
+"intent": "city_info",
+"lang": "en",
+"tpl": "2-city_info-en-3"
+},
+{
+"text": "what kind of place is tokyo?",
+"intent": "city_info",
+"lang": "en",
+"tpl": "2-city_info-en-3"
+},
+{
+"text": "what's spcial about Londres",
+"intent": "city_info",
+"lang": "en",
+"tpl": "2-city_info-en-1"
+},
+{
+"text": "what's special about Prague",
+"intent": "city_info",
+"lang": "en",
+"tpl": "2-city_info-en-1"
+},
+{
+"text": "what's special about casa?",
+"intent": "city_info",
+"lang": "en",
+"tpl": "2-city_info-en-1"
+},
+{
+"text": "any local customs I must respect in Athens",
+"intent": "culture",
+"lang": "en",
+"tpl": "2-culture-en-1"
+},
+{
+"text": "any local customs I must respect in Madrid",
+"intent": "culture",
+"lang": "en",
+"tpl": "2-culture-en-1"
+},
+{
+"text": "any local customs i must respct in tanger?",
+"intent": "culture",
+"lang": "en",
+"tpl": "2-culture-en-1"
+},
+{
+"text": "is it safe to walk aorund rome?",
+"intent": "culture",
+"lang": "en",
+"tpl": "2-culture-en-4"
+},
+{
+"text": "is it safe to walk around Bangkok?",
+"intent": "culture",
+"lang": "en",
+"tpl": "2-culture-en-4"
+},
+{
+"text": "is it safe to walk around Marrakech",
+"intent": "culture",
+"lang": "en",
+"tpl": "2-culture-en-4"
+},
+{
+"text": "is it safe to walk around le caire?",
+"intent": "culture",
+"lang": "en",
+"tpl": "2-culture-en-4"
+},
+{
+"text": "tell me about tradiions and festivals in Fes",
+"intent": "culture",
+"lang": "en",
+"tpl": "2-culture-en-3"
+},
+{
+"text": "tell me about traditions and festivals in Fes",
+"intent": "culture",
+"lang": "en",
+"tpl": "2-culture-en-3"
+},
+{
+"text": "tell me about traditions and festivals in Londres",
+"intent": "culture",
+"lang": "en",
+"tpl": "2-culture-en-3"
+},
+{
+"text": "tell me about traditions and festivals in Marakech",
+"intent": "culture",
+"lang": "en",
+"tpl": "2-culture-en-3"
+},
+{
+"text": "what to wear when visiiting Rome?",
+"intent": "culture",
+"lang": "en",
+"tpl": "2-culture-en-2"
+},
+{
+"text": "what to wear when visitig casa?",
+"intent": "culture",
+"lang": "en",
+"tpl": "2-culture-en-2"
+},
+{
+"text": "what to wear when visiting Rio de Janeiro?",
+"intent": "culture",
+"lang": "en",
+"tpl": "2-culture-en-2"
+},
+{
+"text": "what to wear when vsiiting Fes",
+"intent": "culture",
+"lang": "en",
+"tpl": "2-culture-en-2"
+},
+{
+"text": "what's the etiquette in Rabat?",
+"intent": "culture",
+"lang": "en",
+"tpl": "2-culture-en-0"
+},
+{
+"text": "what's the etiquette in Tokyo?",
+"intent": "culture",
+"lang": "en",
+"tpl": "2-culture-en-0"
+},
+{
+"text": "what's the etiquette in cairo?",
+"intent": "culture",
+"lang": "en",
+"tpl": "2-culture-en-0"
+},
+{
+"text": "what's the etiquette in madrid?",
+"intent": "culture",
+"lang": "en",
+"tpl": "2-culture-en-0"
+},
+{
+"text": "what's the etiquette in tokyo?",
+"intent": "culture",
+"lang": "en",
+"tpl": "2-culture-en-0"
+},
+{
+"text": "good srteet food spots in Rome",
+"intent": "food",
+"lang": "en",
+"tpl": "2-food-en-4"
+},
+{
+"text": "good street food spots in Istanbul",
+"intent": "food",
+"lang": "en",
+"tpl": "2-food-en-4"
+},
+{
+"text": "good street food spots in Le Caire",
+"intent": "food",
+"lang": "en",
+"tpl": "2-food-en-4"
+},
+{
+"text": "good street food spots in Singapore",
+"intent": "food",
+"lang": "en",
+"tpl": "2-food-en-4"
+},
+{
+"text": "recommend restaurants in Rabat",
+"intent": "food",
+"lang": "en",
+"tpl": "2-food-en-1"
+},
+{
+"text": "recommennd restaurants in New York",
+"intent": "food",
+"lang": "en",
+"tpl": "2-food-en-1"
+},
+{
+"text": "wehre to grab a bite in Lisbon?",
+"intent": "food",
+"lang": "en",
+"tpl": "2-food-en-2"
+},
+{
+"text": "what are the best local dihes in istanbul?",
+"intent": "food",
+"lang": "en",
+"tpl": "2-food-en-0"
+},
+{
+"text": "what are the best local dishes in Londres?",
+"intent": "food",
+"lang": "en",
+"tpl": "2-food-en-0"
+},
+{
+"text": "what are the best local dishes in Mexico City?",
+"intent": "food",
+"lang": "en",
+"tpl": "2-food-en-0"
+},
+{
+"text": "what are the best local dishes in Tunis",
+"intent": "food",
+"lang": "en",
+"tpl": "2-food-en-0"
+},
+{
+"text": "what are the best local dishes in vienne?",
+"intent": "food",
+"lang": "en",
+"tpl": "2-food-en-0"
+},
+{
+"text": "what's the cuisine like in Cape Town",
+"intent": "food",
+"lang": "en",
+"tpl": "2-food-en-3"
+},
+{
+"text": "what's the cuisine like in Marrakech?",
+"intent": "food",
+"lang": "en",
+"tpl": "2-food-en-3"
+},
+{
+"text": "what's the cuisine like in Vienna?",
+"intent": "food",
+"lang": "en",
+"tpl": "2-food-en-3"
+},
+{
+"text": "what's the cuisine like in vienna?",
+"intent": "food",
+"lang": "en",
+"tpl": "2-food-en-3"
+},
+{
+"text": "wheere to grab a bite in fes?",
+"intent": "food",
+"lang": "en",
+"tpl": "2-food-en-2"
+},
+{
+"text": "where to grab a bite in London?",
+"intent": "food",
+"lang": "en",
+"tpl": "2-food-en-2"
+},
+{
+"text": "where to grab a bite in casa?",
+"intent": "food",
+"lang": "en",
+"tpl": "2-food-en-2"
+},
+{
+"text": "where to grab a bite in lisbonne?",
+"intent": "food",
+"lang": "en",
+"tpl": "2-food-en-2"
+},
+{
+"text": "best museums and monuments in Agadir",
+"intent": "attractions",
+"lang": "en",
+"tpl": "2-attractions-en-3"
+},
+{
+"text": "best museums and monuments in Istanboul",
+"intent": "attractions",
+"lang": "en",
+"tpl": "2-attractions-en-3"
+},
+{
+"text": "give me ideas of places to see in Singapore",
+"intent": "attractions",
+"lang": "en",
+"tpl": "2-attractions-en-1"
+},
+{
+"text": "give me ideas of places to see in marrakesh",
+"intent": "attractions",
+"lang": "en",
+"tpl": "2-attractions-en-1"
+},
+{
+"text": "give me ideas of places to see in tunis",
+"intent": "attractions",
+"lang": "en",
+"tpl": "2-attractions-en-1"
+},
+{
+"text": "what are the main sights of Barcelone?",
+"intent": "attractions",
+"lang": "en",
+"tpl": "2-attractions-en-0"
+},
+{
+"text": "what are the main sights of Istanbul?",
+"intent": "attractions",
+"lang": "en",
+"tpl": "2-attractions-en-0"
+},
+{
+"text": "what are the main sights of Le Caire?",
+"intent": "attractions",
+"lang": "en",
+"tpl": "2-attractions-en-0"
+},
+{
+"text": "what are the main sights of marrakesh?",
+"intent": "attractions",
+"lang": "en",
+"tpl": "2-attractions-en-0"
+},
+{
+"text": "what are the main sights of new york?",
+"intent": "attractions",
+"lang": "en",
+"tpl": "2-attractions-en-0"
+},
+{
+"text": "what is there to do in Le Caire",
+"intent": "attractions",
+"lang": "en",
+"tpl": "2-attractions-en-4"
+},
+{
+"text": "what is there to do in Rome",
+"intent": "attractions",
+"lang": "en",
+"tpl": "2-attractions-en-4"
+},
+{
+"text": "what shold I visit in Chefchaouen",
+"intent": "attractions",
+"lang": "en",
+"tpl": "2-attractions-en-2"
+},
+{
+"text": "what shoud I visit in Cape Town",
+"intent": "attractions",
+"lang": "en",
+"tpl": "2-attractions-en-2"
+},
+{
+"text": "what should I visit in Bangkok",
+"intent": "attractions",
+"lang": "en",
+"tpl": "2-attractions-en-2"
+},
+{
+"text": "what should I visit in marrakesh?",
+"intent": "attractions",
+"lang": "en",
+"tpl": "2-attractions-en-2"
+},
+{
+"text": "what should I vist in Paris?",
+"intent": "attractions",
+"lang": "en",
+"tpl": "2-attractions-en-2"
+},
+{
+"text": "what should i visit in fes?",
+"intent": "attractions",
+"lang": "en",
+"tpl": "2-attractions-en-2"
+},
+{
+"text": "what should i visit in lisbonne?",
+"intent": "attractions",
+"lang": "en",
+"tpl": "2-attractions-en-2"
+},
+{
+"text": "what should i visit in tangier?",
+"intent": "attractions",
+"lang": "en",
+"tpl": "2-attractions-en-2"
+},
+{
+"text": "how do I travel from the airport to Cairo center?",
+"intent": "transport",
+"lang": "en",
+"tpl": "2-transport-en-0"
+},
+{
+"text": "how do I travel from the airport to Istanboul center?",
+"intent": "transport",
+"lang": "en",
+"tpl": "2-transport-en-0"
+},
+{
+"text": "how do i travel from the airport to dubai center?",
+"intent": "transport",
+"lang": "en",
+"tpl": "2-transport-en-0"
+},
+{
+"text": "how do i travel from the airport to essaouira center?",
+"intent": "transport",
+"lang": "en",
+"tpl": "2-transport-en-0"
+},
+{
+"text": "how do i travel from the airport to london center?",
+"intent": "transport",
+"lang": "en",
+"tpl": "2-transport-en-0"
+},
+{
+"text": "how do i travle from the airport to amsterdam center?",
+"intent": "transport",
+"lang": "en",
+"tpl": "2-transport-en-0"
+},
+{
+"text": "how to move around Prague",
+"intent": "transport",
+"lang": "en",
+"tpl": "2-transport-en-4"
+},
+{
+"text": "how to reach Agadir by train?",
+"intent": "transport",
+"lang": "en",
+"tpl": "2-transport-en-2"
+},
+{
+"text": "how to reach Vienna by train?",
+"intent": "transport",
+"lang": "en",
+"tpl": "2-transport-en-2"
+},
+{
+"text": "shoud i rent a car in tunis?",
+"intent": "transport",
+"lang": "en",
+"tpl": "2-transport-en-3"
+},
+{
+"text": "shoudl I rent a car in Fes?",
+"intent": "transport",
+"lang": "en",
+"tpl": "2-transport-en-3"
+},
+{
+"text": "should I rent a car in Amsterdam?",
+"intent": "transport",
+"lang": "en",
+"tpl": "2-transport-en-3"
+},
+{
+"text": "should I rent a car in Cairo?",
+"intent": "transport",
+"lang": "en",
+"tpl": "2-transport-en-3"
+},
+{
+"text": "should I rent a car in Vienne?",
+"intent": "transport",
+"lang": "en",
+"tpl": "2-transport-en-3"
+},
+{
+"text": "should i rent a car in barcelone?",
+"intent": "transport",
+"lang": "en",
+"tpl": "2-transport-en-3"
+},
+{
+"text": "shoulld i rent a car in essaouira?",
+"intent": "transport",
+"lang": "en",
+"tpl": "2-transport-en-3"
+},
+{
+"text": "shuold I rent a car in marrakesh?",
+"intent": "transport",
+"lang": "en",
+"tpl": "2-transport-en-3"
+},
+{
+"text": "shuold i rent a car in amsterdam?",
+"intent": "transport",
+"lang": "en",
+"tpl": "2-transport-en-3"
+},
+{
+"text": "what public transport exists in marrakesh?",
+"intent": "transport",
+"lang": "en",
+"tpl": "2-transport-en-1"
+},
+{
+"text": "what public transport exitss in dubai?",
+"intent": "transport",
+"lang": "en",
+"tpl": "2-transport-en-1"
+},
+{
+"text": "does it rain a lot in London",
+"intent": "weather",
+"lang": "en",
+"tpl": "2-weather-en-4"
+},
+{
+"text": "does it rain a lot in Mexico City?",
+"intent": "weather",
+"lang": "en",
+"tpl": "2-weather-en-4"
+},
+{
+"text": "does it rain a lot in Rio de Janeiro?",
+"intent": "weather",
+"lang": "en",
+"tpl": "2-weather-en-4"
+},
+{
+"text": "does it rain a lot in Tunis?",
+"intent": "weather",
+"lang": "en",
+"tpl": "2-weather-en-4"
+},
+{
+"text": "how's the climaet in Cape Town in April",
+"intent": "weather",
+"lang": "en",
+"tpl": "2-weather-en-0"
+},
+{
+"text": "how's the climate in Dbuai in January?",
+"intent": "weather",
+"lang": "en",
+"tpl": "2-weather-en-0"
+},
+{
+"text": "how's the climate in Fes in May?",
+"intent": "weather",
+"lang": "en",
+"tpl": "2-weather-en-0"
+},
+{
+"text": "is it cold in Barcelone in April?",
+"intent": "weather",
+"lang": "en",
+"tpl": "2-weather-en-2"
+},
+{
+"text": "is it cold in Rbaat in September?",
+"intent": "weather",
+"lang": "en",
+"tpl": "2-weather-en-2"
+},
+{
+"text": "is it cold in caro in june?",
+"intent": "weather",
+"lang": "en",
+"tpl": "2-weather-en-2"
+},
+{
+"text": "what is the weather like in London",
+"intent": "weather",
+"lang": "en",
+"tpl": "2-weather-en-3"
+},
+{
+"text": "what is the weather like in Tangier",
+"intent": "weather",
+"lang": "en",
+"tpl": "2-weather-en-3"
+},
+{
+"text": "what is the weather like in agadir",
+"intent": "weather",
+"lang": "en",
+"tpl": "2-weather-en-3"
+},
+{
+"text": "what is the weather like in casablanca",
+"intent": "weather",
+"lang": "en",
+"tpl": "2-weather-en-3"
+},
+{
+"text": "what is the weather like in chefchaouen",
+"intent": "weather",
+"lang": "en",
+"tpl": "2-weather-en-3"
+},
+{
+"text": "when is the best seaason to go to Chefchaouen?",
+"intent": "weather",
+"lang": "en",
+"tpl": "2-weather-en-1"
+},
+{
+"text": "when is the best season to go to Dubai",
+"intent": "weather",
+"lang": "en",
+"tpl": "2-weather-en-1"
+},
+{
+"text": "when is the best season to go to cairo?",
+"intent": "weather",
+"lang": "en",
+"tpl": "2-weather-en-1"
+},
+{
+"text": "when is the best season to go to le caire?",
+"intent": "weather",
+"lang": "en",
+"tpl": "2-weather-en-1"
+},
+{
+"text": "when is the best seasson to go to Rome?",
+"intent": "weather",
+"lang": "en",
+"tpl": "2-weather-en-1"
+},
+{
+"text": "can $1200 cover 7 days in berlin?",
+"intent": "budget",
+"lang": "en",
+"tpl": "2-budget-en-3"
+},
+{
+"text": "can 1500 euros cover 3 days in prague?",
+"intent": "budget",
+"lang": "en",
+"tpl": "2-budget-en-3"
+},
+{
+"text": "can 800 eur cover 3 days in tokyo?",
+"intent": "budget",
+"lang": "en",
+"tpl": "2-budget-en-3"
+},
+{
+"text": "how expensive is Agadir?",
+"intent": "budget",
+"lang": "en",
+"tpl": "2-budget-en-0"
+},
+{
+"text": "how expensive is Marrakech",
+"intent": "budget",
+"lang": "en",
+"tpl": "2-budget-en-0"
+},
+{
+"text": "how expensive is Singapore",
+"intent": "budget",
+"lang": "en",
+"tpl": "2-budget-en-0"
+},
+{
+"text": "how expensive is amsterdam?",
+"intent": "budget",
+"lang": "en",
+"tpl": "2-budget-en-0"
+},
+{
+"text": "how exppensive is Prague?",
+"intent": "budget",
+"lang": "en",
+"tpl": "2-budget-en-0"
+},
+{
+"text": "how much will i spend in bangkok?",
+"intent": "budget",
+"lang": "en",
+"tpl": "2-budget-en-4"
+},
+{
+"text": "what budget do I need for Agadir",
+"intent": "budget",
+"lang": "en",
+"tpl": "2-budget-en-1"
+},
+{
+"text": "what budget do I need for Cape Town?",
+"intent": "budget",
+"lang": "en",
+"tpl": "2-budget-en-1"
+},
+{
+"text": "what budget do I need for Marakech?",
+"intent": "budget",
+"lang": "en",
+"tpl": "2-budget-en-1"
+},
+{
+"text": "what budget do i need for lisbonne?",
+"intent": "budget",
+"lang": "en",
+"tpl": "2-budget-en-1"
+},
+{
+"text": "what budget do i need for singapore?",
+"intent": "budget",
+"lang": "en",
+"tpl": "2-budget-en-1"
+},
+{
+"text": "what buudget do i need for marrakesh?",
+"intent": "budget",
+"lang": "en",
+"tpl": "2-budget-en-1"
+},
+{
+"text": "what's the average daily cost in Cairo?",
+"intent": "budget",
+"lang": "en",
+"tpl": "2-budget-en-2"
+},
+{
+"text": "what's the average daily cost in Fès?",
+"intent": "budget",
+"lang": "en",
+"tpl": "2-budget-en-2"
+},
+{
+"text": "what's the average daily cost in Rome",
+"intent": "budget",
+"lang": "en",
+"tpl": "2-budget-en-2"
+},
+{
+"text": "what's the average daiyl cost in Tanger",
+"intent": "budget",
+"lang": "en",
+"tpl": "2-budget-en-2"
+},
+{
+"text": "what's the average dialy cost in Madrid?",
+"intent": "budget",
+"lang": "en",
+"tpl": "2-budget-en-2"
+},
+{
+"text": "I want a 4 day plan for Maraekch",
+"intent": "create_itinerary",
+"lang": "en",
+"tpl": "2-create_itinerary-en-0"
+},
+{
+"text": "can you build my itinerary in Barcelona",
+"intent": "create_itinerary",
+"lang": "en",
+"tpl": "2-create_itinerary-en-3"
+},
+{
+"text": "can you build my itinerary in Berlin?",
+"intent": "create_itinerary",
+"lang": "en",
+"tpl": "2-create_itinerary-en-3"
+},
+{
+"text": "can you build my itinerary in Chefchaouen",
+"intent": "create_itinerary",
+"lang": "en",
+"tpl": "2-create_itinerary-en-3"
+},
+{
+"text": "can you build my itinrary in tunis?",
+"intent": "create_itinerary",
+"lang": "en",
+"tpl": "2-create_itinerary-en-3"
+},
+{
+"text": "craete a trip to Lisbonne with 2000 MAD",
+"intent": "create_itinerary",
+"lang": "en",
+"tpl": "2-create_itinerary-en-2"
+},
+{
+"text": "i want a 5 day plan for marrakesh",
+"intent": "create_itinerary",
+"lang": "en",
+"tpl": "2-create_itinerary-en-0"
+},
+{
+"text": "organise 3 days in London for me",
+"intent": "create_itinerary",
+"lang": "en",
+"tpl": "2-create_itinerary-en-1"
+},
+{
+"text": "organise 3 days in Rome for me",
+"intent": "create_itinerary",
+"lang": "en",
+"tpl": "2-create_itinerary-en-1"
+},
+{
+"text": "organise 4 days in Vienna for me",
+"intent": "create_itinerary",
+"lang": "en",
+"tpl": "2-create_itinerary-en-1"
+},
+{
+"text": "organise 5 days in dubai for me",
+"intent": "create_itinerary",
+"lang": "en",
+"tpl": "2-create_itinerary-en-1"
+},
+{
+"text": "organise 6 days in le cire for me",
+"intent": "create_itinerary",
+"lang": "en",
+"tpl": "2-create_itinerary-en-1"
+},
+{
+"text": "organise 6 days in toyko for me",
+"intent": "create_itinerary",
+"lang": "en",
+"tpl": "2-create_itinerary-en-1"
+},
+{
+"text": "organise 7 days in Casablanca for me",
+"intent": "create_itinerary",
+"lang": "en",
+"tpl": "2-create_itinerary-en-1"
+},
+{
+"text": "organise 9 days in Berlin for me",
+"intent": "create_itinerary",
+"lang": "en",
+"tpl": "2-create_itinerary-en-1"
+},
+{
+"text": "organise 9 days in Marakech for me",
+"intent": "create_itinerary",
+"lang": "en",
+"tpl": "2-create_itinerary-en-1"
+},
+{
+"text": "plan a cultue trip to Rome, 8 days",
+"intent": "create_itinerary",
+"lang": "en",
+"tpl": "2-create_itinerary-en-4"
+},
+{
+"text": "plan a hisstory trip to Fes, 4 days",
+"intent": "create_itinerary",
+"lang": "en",
+"tpl": "2-create_itinerary-en-4"
+},
+{
+"text": "plan a nigghtlife trip to cape town, 6 days",
+"intent": "create_itinerary",
+"lang": "en",
+"tpl": "2-create_itinerary-en-4"
+},
+{
+"text": "plan a relaxing trip to Le Caire, 2 days",
+"intent": "create_itinerary",
+"lang": "en",
+"tpl": "2-create_itinerary-en-4"
+},
+{
+"text": "REMOVE SOMETHING FROM DAY 1",
+"intent": "modify_itinerary",
+"lang": "en",
+"tpl": "2-modify_itinerary-en-3"
+},
+{
+"text": "SWAP THE ACTIVITY ON DAY 4",
+"intent": "modify_itinerary",
+"lang": "en",
+"tpl": "2-modify_itinerary-en-1"
+},
+{
+"text": "add a day to my trip",
+"intent": "modify_itinerary",
+"lang": "en",
+"tpl": "2-modify_itinerary-en-2"
+},
+{
+"text": "make day 2 more relaexd",
+"intent": "modify_itinerary",
+"lang": "en",
+"tpl": "2-modify_itinerary-en-4"
+},
+{
+"text": "make day 2 more relaxed",
+"intent": "modify_itinerary",
+"lang": "en",
+"tpl": "2-modify_itinerary-en-4"
+},
+{
+"text": "make day 3 more relaxed",
+"intent": "modify_itinerary",
+"lang": "en",
+"tpl": "2-modify_itinerary-en-4"
+},
+{
+"text": "make day 5 more relaxed",
+"intent": "modify_itinerary",
+"lang": "en",
+"tpl": "2-modify_itinerary-en-4"
+},
+{
+"text": "make my plan ceaper",
+"intent": "modify_itinerary",
+"lang": "en",
+"tpl": "2-modify_itinerary-en-0"
+},
+{
+"text": "make my plan cheaepr",
+"intent": "modify_itinerary",
+"lang": "en",
+"tpl": "2-modify_itinerary-en-0"
+},
+{
+"text": "make my plan cheaer",
+"intent": "modify_itinerary",
+"lang": "en",
+"tpl": "2-modify_itinerary-en-0"
+},
+{
+"text": "make my plan cheaper",
+"intent": "modify_itinerary",
+"lang": "en",
+"tpl": "2-modify_itinerary-en-0"
+},
+{
+"text": "remove something from day 2",
+"intent": "modify_itinerary",
+"lang": "en",
+"tpl": "2-modify_itinerary-en-3"
+},
+{
+"text": "remove something from day 3",
+"intent": "modify_itinerary",
+"lang": "en",
+"tpl": "2-modify_itinerary-en-3"
+},
+{
+"text": "remove something from day 5",
+"intent": "modify_itinerary",
+"lang": "en",
+"tpl": "2-modify_itinerary-en-3"
+},
+{
+"text": "rmove something from day 4",
+"intent": "modify_itinerary",
+"lang": "en",
+"tpl": "2-modify_itinerary-en-3"
+},
+{
+"text": "swap the activitty on day 4",
+"intent": "modify_itinerary",
+"lang": "en",
+"tpl": "2-modify_itinerary-en-1"
+},
+{
+"text": "swap the activity on day 1",
+"intent": "modify_itinerary",
+"lang": "en",
+"tpl": "2-modify_itinerary-en-1"
+},
+{
+"text": "swap the activity on day 2",
+"intent": "modify_itinerary",
+"lang": "en",
+"tpl": "2-modify_itinerary-en-1"
+},
+{
+"text": "swap the activity on day 3",
+"intent": "modify_itinerary",
+"lang": "en",
+"tpl": "2-modify_itinerary-en-1"
+},
+{
+"text": "swap the activity on day 5",
+"intent": "modify_itinerary",
+"lang": "en",
+"tpl": "2-modify_itinerary-en-1"
+},
+{
+"text": "Agadir or Le Caire for history?",
+"intent": "compare_cities",
+"lang": "en",
+"tpl": "2-compare_cities-en-4"
+},
+{
+"text": "Agadir vs Dubai, whicch is cheaper?",
+"intent": "compare_cities",
+"lang": "en",
+"tpl": "2-compare_cities-en-0"
+},
+{
+"text": "COMPARE ISTANBOUL TO LISBON",
+"intent": "compare_cities",
+"lang": "en",
+"tpl": "2-compare_cities-en-2"
+},
+{
+"text": "COOMPARE BANGKOK TO FES",
+"intent": "compare_cities",
+"lang": "en",
+"tpl": "2-compare_cities-en-2"
+},
+{
+"text": "Chefchaouen or Cape Town for beach?",
+"intent": "compare_cities",
+"lang": "en",
+"tpl": "2-compare_cities-en-4"
+},
+{
+"text": "compae Rome to casa",
+"intent": "compare_cities",
+"lang": "en",
+"tpl": "2-compare_cities-en-2"
+},
+{
+"text": "compare Mexico City to Prage",
+"intent": "compare_cities",
+"lang": "en",
+"tpl": "2-compare_cities-en-2"
+},
+{
+"text": "compare casa to Lisbonne",
+"intent": "compare_cities",
+"lang": "en",
+"tpl": "2-compare_cities-en-2"
+},
+{
+"text": "istanbul vs barcelona, which is cheaper?",
+"intent": "compare_cities",
+"lang": "en",
+"tpl": "2-compare_cities-en-0"
+},
+{
+"text": "marrakseh vs barcelone, which is cheaper?",
+"intent": "compare_cities",
+"lang": "en",
+"tpl": "2-compare_cities-en-0"
+},
+{
+"text": "paris vs rome, which is cheaper?",
+"intent": "compare_cities",
+"lang": "en",
+"tpl": "2-compare_cities-en-0"
+},
+{
+"text": "rio de janeiro vs tokyo, which is cheaper?",
+"intent": "compare_cities",
+"lang": "en",
+"tpl": "2-compare_cities-en-0"
+},
+{
+"text": "rome vs casablanca, which is cheaper?",
+"intent": "compare_cities",
+"lang": "en",
+"tpl": "2-compare_cities-en-0"
+},
+{
+"text": "sholud I pick Barcelona or Tangier?",
+"intent": "compare_cities",
+"lang": "en",
+"tpl": "2-compare_cities-en-3"
+},
+{
+"text": "should I pick Fès or Londres?",
+"intent": "compare_cities",
+"lang": "en",
+"tpl": "2-compare_cities-en-3"
+},
+{
+"text": "should I pick Londres or Fès?",
+"intent": "compare_cities",
+"lang": "en",
+"tpl": "2-compare_cities-en-3"
+},
+{
+"text": "should i pick cape town or prague?",
+"intent": "compare_cities",
+"lang": "en",
+"tpl": "2-compare_cities-en-3"
+},
+{
+"text": "which is better for a trip: Cape Town or Barcelona",
+"intent": "compare_cities",
+"lang": "en",
+"tpl": "2-compare_cities-en-1"
+},
+{
+"text": "which is better for a trip: amsterdam or lisbonne?",
+"intent": "compare_cities",
+"lang": "en",
+"tpl": "2-compare_cities-en-1"
+},
+{
+"text": "which is better for a trip: madrid or cairo?",
+"intent": "compare_cities",
+"lang": "en",
+"tpl": "2-compare_cities-en-1"
+},
+{
+"text": "HELP ME USE THIS",
+"intent": "help",
+"lang": "en",
+"tpl": "2-help-en-3"
+},
+{
+"text": "HOW CAN YOU HELP ME?",
+"intent": "help",
+"lang": "en",
+"tpl": "2-help-en-1"
+},
+{
+"text": "WHAT ARE YOU FOR?",
+"intent": "help",
+"lang": "en",
+"tpl": "2-help-en-2"
+},
+{
+"text": "WHAT CAN THIS APP DO?",
+"intent": "help",
+"lang": "en",
+"tpl": "2-help-en-0"
+},
+{
+"text": "WHAT FEATURES DO YOU HAVE?",
+"intent": "help",
+"lang": "en",
+"tpl": "2-help-en-4"
+},
+{
+"text": "WHAT FEATURSE DO YOU HAVE?",
+"intent": "help",
+"lang": "en",
+"tpl": "2-help-en-4"
+},
+{
+"text": "help me use this",
+"intent": "help",
+"lang": "en",
+"tpl": "2-help-en-3"
+},
+{
+"text": "how can you help me",
+"intent": "help",
+"lang": "en",
+"tpl": "2-help-en-1"
+},
+{
+"text": "how can you help me?",
+"intent": "help",
+"lang": "en",
+"tpl": "2-help-en-1"
+},
+{
+"text": "what are you for",
+"intent": "help",
+"lang": "en",
+"tpl": "2-help-en-2"
+},
+{
+"text": "what are you for?",
+"intent": "help",
+"lang": "en",
+"tpl": "2-help-en-2"
+},
+{
+"text": "what can this app do",
+"intent": "help",
+"lang": "en",
+"tpl": "2-help-en-0"
+},
+{
+"text": "what can this app do?",
+"intent": "help",
+"lang": "en",
+"tpl": "2-help-en-0"
+},
+{
+"text": "what feaatures do you have?",
+"intent": "help",
+"lang": "en",
+"tpl": "2-help-en-4"
+},
+{
+"text": "what featrues do you have?",
+"intent": "help",
+"lang": "en",
+"tpl": "2-help-en-4"
+},
+{
+"text": "what featues do you have?",
+"intent": "help",
+"lang": "en",
+"tpl": "2-help-en-4"
+},
+{
+"text": "what featurees do you have",
+"intent": "help",
+"lang": "en",
+"tpl": "2-help-en-4"
+},
+{
+"text": "what features do you have",
+"intent": "help",
+"lang": "en",
+"tpl": "2-help-en-4"
+},
+{
+"text": "what features do you have?",
+"intent": "help",
+"lang": "en",
+"tpl": "2-help-en-4"
+},
+{
+"text": "what feeatures do you have",
+"intent": "help",
+"lang": "en",
+"tpl": "2-help-en-4"
+},
+{
+"text": "DO YOU LIKE PIZZA?",
+"intent": "out_of_scope",
+"lang": "en",
+"tpl": "2-out_of_scope-en-4"
+},
+{
+"text": "HOW TALL IS MOUNT EVEREST?",
+"intent": "out_of_scope",
+"lang": "en",
+"tpl": "2-out_of_scope-en-2"
+},
+{
+"text": "do you like pizza",
+"intent": "out_of_scope",
+"lang": "en",
+"tpl": "2-out_of_scope-en-4"
+},
+{
+"text": "do you like pizza?",
+"intent": "out_of_scope",
+"lang": "en",
+"tpl": "2-out_of_scope-en-4"
+},
+{
+"text": "how tall is mounnt everest?",
+"intent": "out_of_scope",
+"lang": "en",
+"tpl": "2-out_of_scope-en-2"
+},
+{
+"text": "how tall is mount everest",
+"intent": "out_of_scope",
+"lang": "en",
+"tpl": "2-out_of_scope-en-2"
+},
+{
+"text": "how tall is mount everest?",
+"intent": "out_of_scope",
+"lang": "en",
+"tpl": "2-out_of_scope-en-2"
+},
+{
+"text": "how tall is moutn everest?",
+"intent": "out_of_scope",
+"lang": "en",
+"tpl": "2-out_of_scope-en-2"
+},
+{
+"text": "how tall is munt everest",
+"intent": "out_of_scope",
+"lang": "en",
+"tpl": "2-out_of_scope-en-2"
+},
+{
+"text": "tell me the news",
+"intent": "out_of_scope",
+"lang": "en",
+"tpl": "2-out_of_scope-en-1"
+},
+{
+"text": "what is the best proggramming language?",
+"intent": "out_of_scope",
+"lang": "en",
+"tpl": "2-out_of_scope-en-0"
+},
+{
+"text": "what is the best programming language",
+"intent": "out_of_scope",
+"lang": "en",
+"tpl": "2-out_of_scope-en-0"
+},
+{
+"text": "what is the best programming language?",
+"intent": "out_of_scope",
+"lang": "en",
+"tpl": "2-out_of_scope-en-0"
+},
+{
+"text": "what is the best programminng language?",
+"intent": "out_of_scope",
+"lang": "en",
+"tpl": "2-out_of_scope-en-0"
+},
+{
+"text": "what is the best progrmaming language?",
+"intent": "out_of_scope",
+"lang": "en",
+"tpl": "2-out_of_scope-en-0"
+},
+{
+"text": "who is the best foobtall player?",
+"intent": "out_of_scope",
+"lang": "en",
+"tpl": "2-out_of_scope-en-3"
+},
+{
+"text": "who is the best football player",
+"intent": "out_of_scope",
+"lang": "en",
+"tpl": "2-out_of_scope-en-3"
+},
+{
+"text": "who is the best football player?",
+"intent": "out_of_scope",
+"lang": "en",
+"tpl": "2-out_of_scope-en-3"
+},
+{
+"text": "who is the best footbll player?",
+"intent": "out_of_scope",
+"lang": "en",
+"tpl": "2-out_of_scope-en-3"
+},
+{
+"text": "who is the best foottball player?",
+"intent": "out_of_scope",
+"lang": "en",
+"tpl": "2-out_of_scope-en-3"
+},
+{
+"text": "BONJORU À TOI",
+"intent": "greeting",
+"lang": "fr",
+"tpl": "2-greeting-fr-0"
+},
+{
+"text": "COUOCU !",
+"intent": "greeting",
+"lang": "fr",
+"tpl": "2-greeting-fr-4"
+},
+{
+"text": "HELLO, ÇA VA ?",
+"intent": "greeting",
+"lang": "fr",
+"tpl": "2-greeting-fr-3"
+},
+{
+"text": "bojnour à toi",
+"intent": "greeting",
+"lang": "fr",
+"tpl": "2-greeting-fr-0"
+},
+{
+"text": "bonjour à toi",
+"intent": "greeting",
+"lang": "fr",
+"tpl": "2-greeting-fr-0"
+},
+{
+"text": "bonne siorée",
+"intent": "greeting",
+"lang": "fr",
+"tpl": "2-greeting-fr-2"
+},
+{
+"text": "bonne soirée",
+"intent": "greeting",
+"lang": "fr",
+"tpl": "2-greeting-fr-2"
+},
+{
+"text": "bonnne soirée",
+"intent": "greeting",
+"lang": "fr",
+"tpl": "2-greeting-fr-2"
+},
+{
+"text": "bonour à toi",
+"intent": "greeting",
+"lang": "fr",
+"tpl": "2-greeting-fr-0"
+},
+{
+"text": "cocuou !",
+"intent": "greeting",
+"lang": "fr",
+"tpl": "2-greeting-fr-4"
+},
+{
+"text": "couccou !",
+"intent": "greeting",
+"lang": "fr",
+"tpl": "2-greeting-fr-4"
+},
+{
+"text": "coucou",
+"intent": "greeting",
+"lang": "fr",
+"tpl": "2-greeting-fr-4"
+},
+{
+"text": "coucou !",
+"intent": "greeting",
+"lang": "fr",
+"tpl": "2-greeting-fr-4"
+},
+{
+"text": "coucuo !",
+"intent": "greeting",
+"lang": "fr",
+"tpl": "2-greeting-fr-4"
+},
+{
+"text": "cuocou !",
+"intent": "greeting",
+"lang": "fr",
+"tpl": "2-greeting-fr-4"
+},
+{
+"text": "hello, ça va",
+"intent": "greeting",
+"lang": "fr",
+"tpl": "2-greeting-fr-3"
+},
+{
+"text": "hello, ça va ?",
+"intent": "greeting",
+"lang": "fr",
+"tpl": "2-greeting-fr-3"
+},
+{
+"text": "salut salut",
+"intent": "greeting",
+"lang": "fr",
+"tpl": "2-greeting-fr-1"
+},
+{
+"text": "salut saut",
+"intent": "greeting",
+"lang": "fr",
+"tpl": "2-greeting-fr-1"
+},
+{
+"text": "saut salut",
+"intent": "greeting",
+"lang": "fr",
+"tpl": "2-greeting-fr-1"
+},
+{
+"text": "choisis-moi une destination pour 1500 euros",
+"intent": "recommend_destination",
+"lang": "fr",
+"tpl": "2-recommend_destination-fr-2"
+},
+{
+"text": "choisis-moi une destination pour 3000 DH",
+"intent": "recommend_destination",
+"lang": "fr",
+"tpl": "2-recommend_destination-fr-2"
+},
+{
+"text": "choisis-moi une destination pour 500 eurso",
+"intent": "recommend_destination",
+"lang": "fr",
+"tpl": "2-recommend_destination-fr-2"
+},
+{
+"text": "choisis-moi une destination pour un petit budget",
+"intent": "recommend_destination",
+"lang": "fr",
+"tpl": "2-recommend_destination-fr-2"
+},
+{
+"text": "des idées pour mon prochain voyage svp",
+"intent": "recommend_destination",
+"lang": "fr",
+"tpl": "2-recommend_destination-fr-4"
+},
+{
+"text": "des iées pour mon prochain voyage svp",
+"intent": "recommend_destination",
+"lang": "fr",
+"tpl": "2-recommend_destination-fr-4"
+},
+{
+"text": "je cerche une escapade vie nocturne, des idées ?",
+"intent": "recommend_destination",
+"lang": "fr",
+"tpl": "2-recommend_destination-fr-1"
+},
+{
+"text": "je cherche une escapadde histoire, des idées ?",
+"intent": "recommend_destination",
+"lang": "fr",
+"tpl": "2-recommend_destination-fr-1"
+},
+{
+"text": "je cherche une escapade aventure, des idées ?",
+"intent": "recommend_destination",
+"lang": "fr",
+"tpl": "2-recommend_destination-fr-1"
+},
+{
+"text": "je cherche une escapade aventure, des iées ?",
+"intent": "recommend_destination",
+"lang": "fr",
+"tpl": "2-recommend_destination-fr-1"
+},
+{
+"text": "je cherche une escapade culture, des idées ?",
+"intent": "recommend_destination",
+"lang": "fr",
+"tpl": "2-recommend_destination-fr-1"
+},
+{
+"text": "où penses-tu que je devrais voyager en avril ?",
+"intent": "recommend_destination",
+"lang": "fr",
+"tpl": "2-recommend_destination-fr-0"
+},
+{
+"text": "où penses-tu que je devrais voyager en mai ?",
+"intent": "recommend_destination",
+"lang": "fr",
+"tpl": "2-recommend_destination-fr-0"
+},
+{
+"text": "où penses-tu que je devrais voyager en mars ?",
+"intent": "recommend_destination",
+"lang": "fr",
+"tpl": "2-recommend_destination-fr-0"
+},
+{
+"text": "où penses-tu que je devrais voyager en octobre ?",
+"intent": "recommend_destination",
+"lang": "fr",
+"tpl": "2-recommend_destination-fr-0"
+},
+{
+"text": "où penses-tu que je devrais voyager en septembre ?",
+"intent": "recommend_destination",
+"lang": "fr",
+"tpl": "2-recommend_destination-fr-0"
+},
+{
+"text": "quels sont de bons endroits pour des vacances aventure ?",
+"intent": "recommend_destination",
+"lang": "fr",
+"tpl": "2-recommend_destination-fr-3"
+},
+{
+"text": "quels sont de bons endroits pour des vacances culture ?",
+"intent": "recommend_destination",
+"lang": "fr",
+"tpl": "2-recommend_destination-fr-3"
+},
+{
+"text": "quels sont de bons endroits pour des vacances détente ?",
+"intent": "recommend_destination",
+"lang": "fr",
+"tpl": "2-recommend_destination-fr-3"
+},
+{
+"text": "quels sont de bons endrots pour des vacances plage ?",
+"intent": "recommend_destination",
+"lang": "fr",
+"tpl": "2-recommend_destination-fr-3"
+},
+{
+"text": "c'est quel gene d'endroit Lisbonne ?",
+"intent": "city_info",
+"lang": "fr",
+"tpl": "2-city_info-fr-3"
+},
+{
+"text": "c'est quel gener d'endroit Bangkok",
+"intent": "city_info",
+"lang": "fr",
+"tpl": "2-city_info-fr-3"
+},
+{
+"text": "c'est quel genre d'endroit Barcelone ?",
+"intent": "city_info",
+"lang": "fr",
+"tpl": "2-city_info-fr-3"
+},
+{
+"text": "c'est quel genre d'endroit Madrid ?",
+"intent": "city_info",
+"lang": "fr",
+"tpl": "2-city_info-fr-3"
+},
+{
+"text": "c'est quel genre d'endroit Marakech ?",
+"intent": "city_info",
+"lang": "fr",
+"tpl": "2-city_info-fr-3"
+},
+{
+"text": "c'est quel genre d'endroit Marrakech",
+"intent": "city_info",
+"lang": "fr",
+"tpl": "2-city_info-fr-3"
+},
+{
+"text": "c'est quel genre d'endroit Rome ?",
+"intent": "city_info",
+"lang": "fr",
+"tpl": "2-city_info-fr-3"
+},
+{
+"text": "c'est quel genre d'endroit lisbon ?",
+"intent": "city_info",
+"lang": "fr",
+"tpl": "2-city_info-fr-3"
+},
+{
+"text": "c'est quel genre d'endroit marakech ?",
+"intent": "city_info",
+"lang": "fr",
+"tpl": "2-city_info-fr-3"
+},
+{
+"text": "c'est quel genre d'endroit rome ?",
+"intent": "city_info",
+"lang": "fr",
+"tpl": "2-city_info-fr-3"
+},
+{
+"text": "fais-moi un résumé rapide de Cape Town",
+"intent": "city_info",
+"lang": "fr",
+"tpl": "2-city_info-fr-2"
+},
+{
+"text": "fais-moi un résumé rapide de Tunis",
+"intent": "city_info",
+"lang": "fr",
+"tpl": "2-city_info-fr-2"
+},
+{
+"text": "fais-moi un résumé rapide de casablanca",
+"intent": "city_info",
+"lang": "fr",
+"tpl": "2-city_info-fr-2"
+},
+{
+"text": "j'aimerais une introduction à Essaouira",
+"intent": "city_info",
+"lang": "fr",
+"tpl": "2-city_info-fr-0"
+},
+{
+"text": "j'aimerais une introduction à Rio de Janeiro",
+"intent": "city_info",
+"lang": "fr",
+"tpl": "2-city_info-fr-0"
+},
+{
+"text": "j'aimerais une introduction à berlin",
+"intent": "city_info",
+"lang": "fr",
+"tpl": "2-city_info-fr-0"
+},
+{
+"text": "qu'est-ce qui est spécial à casa",
+"intent": "city_info",
+"lang": "fr",
+"tpl": "2-city_info-fr-1"
+},
+{
+"text": "qu'est-ce qui est spécial à london ?",
+"intent": "city_info",
+"lang": "fr",
+"tpl": "2-city_info-fr-1"
+},
+{
+"text": "qu'est-ce qui est spécial à new york ?",
+"intent": "city_info",
+"lang": "fr",
+"tpl": "2-city_info-fr-1"
+},
+{
+"text": "tout ce que je dois savior sur fes",
+"intent": "city_info",
+"lang": "fr",
+"tpl": "2-city_info-fr-4"
+},
+{
+"text": "c'est sûr de se promener à Prague ?",
+"intent": "culture",
+"lang": "fr",
+"tpl": "2-culture-fr-4"
+},
+{
+"text": "c'est sûr de se promener à Tokyo ?",
+"intent": "culture",
+"lang": "fr",
+"tpl": "2-culture-fr-4"
+},
+{
+"text": "des coutumes locales à respecter à Fes ?",
+"intent": "culture",
+"lang": "fr",
+"tpl": "2-culture-fr-1"
+},
+{
+"text": "des coutumes locales à respecter à Lisbon ?",
+"intent": "culture",
+"lang": "fr",
+"tpl": "2-culture-fr-1"
+},
+{
+"text": "des coutumes locales à respecter à Londres ?",
+"intent": "culture",
+"lang": "fr",
+"tpl": "2-culture-fr-1"
+},
+{
+"text": "des coutumes locales à respecter à Prague ?",
+"intent": "culture",
+"lang": "fr",
+"tpl": "2-culture-fr-1"
+},
+{
+"text": "parle-moi des traditions et festivals de Chefchaouen",
+"intent": "culture",
+"lang": "fr",
+"tpl": "2-culture-fr-3"
+},
+{
+"text": "parle-moi des traditions et festivals de Istanbul",
+"intent": "culture",
+"lang": "fr",
+"tpl": "2-culture-fr-3"
+},
+{
+"text": "parle-moi des traditions et festivals de casablanca",
+"intent": "culture",
+"lang": "fr",
+"tpl": "2-culture-fr-3"
+},
+{
+"text": "parle-moi des traditions et festivals de istanboul",
+"intent": "culture",
+"lang": "fr",
+"tpl": "2-culture-fr-3"
+},
+{
+"text": "parle-moi des traditions et festivals de marrakesh",
+"intent": "culture",
+"lang": "fr",
+"tpl": "2-culture-fr-3"
+},
+{
+"text": "parle-moi des traditioons et festivals de Cairo",
+"intent": "culture",
+"lang": "fr",
+"tpl": "2-culture-fr-3"
+},
+{
+"text": "que poretr pour visiter marrakech ?",
+"intent": "culture",
+"lang": "fr",
+"tpl": "2-culture-fr-2"
+},
+{
+"text": "que porter pour visiteer Agadir ?",
+"intent": "culture",
+"lang": "fr",
+"tpl": "2-culture-fr-2"
+},
+{
+"text": "que porter pour visiter essaouira ?",
+"intent": "culture",
+"lang": "fr",
+"tpl": "2-culture-fr-2"
+},
+{
+"text": "que porter pour visiter istanbul ?",
+"intent": "culture",
+"lang": "fr",
+"tpl": "2-culture-fr-2"
+},
+{
+"text": "que porter pour visiter tunis ?",
+"intent": "culture",
+"lang": "fr",
+"tpl": "2-culture-fr-2"
+},
+{
+"text": "quele est l'étiquette à mexico city ?",
+"intent": "culture",
+"lang": "fr",
+"tpl": "2-culture-fr-0"
+},
+{
+"text": "quelle est l'étiquette à cairo ?",
+"intent": "culture",
+"lang": "fr",
+"tpl": "2-culture-fr-0"
+},
+{
+"text": "quelle est l'étiquette à istanbul ?",
+"intent": "culture",
+"lang": "fr",
+"tpl": "2-culture-fr-0"
+},
+{
+"text": "bons spots de street food à New York",
+"intent": "food",
+"lang": "fr",
+"tpl": "2-food-fr-4"
+},
+{
+"text": "bons spots de street food à singapore",
+"intent": "food",
+"lang": "fr",
+"tpl": "2-food-fr-4"
+},
+{
+"text": "bons spots de street food à tanger",
+"intent": "food",
+"lang": "fr",
+"tpl": "2-food-fr-4"
+},
+{
+"text": "bons sppots de street food à Bangkok",
+"intent": "food",
+"lang": "fr",
+"tpl": "2-food-fr-4"
+},
+{
+"text": "cmment est la cuisine à marrakech ?",
+"intent": "food",
+"lang": "fr",
+"tpl": "2-food-fr-3"
+},
+{
+"text": "comment est la cuisine à Berlin ?",
+"intent": "food",
+"lang": "fr",
+"tpl": "2-food-fr-3"
+},
+{
+"text": "comment est la cuisine à Tangier",
+"intent": "food",
+"lang": "fr",
+"tpl": "2-food-fr-3"
+},
+{
+"text": "comment est la cuisine à barcelona ?",
+"intent": "food",
+"lang": "fr",
+"tpl": "2-food-fr-3"
+},
+{
+"text": "où grignoter à Dubai",
+"intent": "food",
+"lang": "fr",
+"tpl": "2-food-fr-2"
+},
+{
+"text": "où grignoter à londres ?",
+"intent": "food",
+"lang": "fr",
+"tpl": "2-food-fr-2"
+},
+{
+"text": "où grignoter à marraekch ?",
+"intent": "food",
+"lang": "fr",
+"tpl": "2-food-fr-2"
+},
+{
+"text": "où grignoter à mxeico city ?",
+"intent": "food",
+"lang": "fr",
+"tpl": "2-food-fr-2"
+},
+{
+"text": "où griignoter à barcelona ?",
+"intent": "food",
+"lang": "fr",
+"tpl": "2-food-fr-2"
+},
+{
+"text": "quels sont les meilleurs plats locaux à Berlin ?",
+"intent": "food",
+"lang": "fr",
+"tpl": "2-food-fr-0"
+},
+{
+"text": "quels sont les meilleurs plats locaux à Rome ?",
+"intent": "food",
+"lang": "fr",
+"tpl": "2-food-fr-0"
+},
+{
+"text": "quels sont les meilleurs plats locaux à istanboul ?",
+"intent": "food",
+"lang": "fr",
+"tpl": "2-food-fr-0"
+},
+{
+"text": "recommande des restaurants à Lisbon",
+"intent": "food",
+"lang": "fr",
+"tpl": "2-food-fr-1"
+},
+{
+"text": "recommande des restaurants à New York",
+"intent": "food",
+"lang": "fr",
+"tpl": "2-food-fr-1"
+},
+{
+"text": "recommande des restaurants à Singapore",
+"intent": "food",
+"lang": "fr",
+"tpl": "2-food-fr-1"
+},
+{
+"text": "recommande des restaurants à istanboul",
+"intent": "food",
+"lang": "fr",
+"tpl": "2-food-fr-1"
+},
+{
+"text": "donne-moi des idées de lieux à voir à Bacelone",
+"intent": "attractions",
+"lang": "fr",
+"tpl": "2-attractions-fr-1"
+},
+{
+"text": "donne-moi des idées de lieux à voir à Istanbul",
+"intent": "attractions",
+"lang": "fr",
+"tpl": "2-attractions-fr-1"
+},
+{
+"text": "donne-moi des idées de lieux à voir à Tagier",
+"intent": "attractions",
+"lang": "fr",
+"tpl": "2-attractions-fr-1"
+},
+{
+"text": "donne-moi des idées de lieux à voir à Tanger",
+"intent": "attractions",
+"lang": "fr",
+"tpl": "2-attractions-fr-1"
+},
+{
+"text": "donne-moi des idées de lieux à voir à marrakech",
+"intent": "attractions",
+"lang": "fr",
+"tpl": "2-attractions-fr-1"
+},
+{
+"text": "meilleurs musées et monumenst de Tangier",
+"intent": "attractions",
+"lang": "fr",
+"tpl": "2-attractions-fr-3"
+},
+{
+"text": "meilleurs musées et monuments de Caio",
+"intent": "attractions",
+"lang": "fr",
+"tpl": "2-attractions-fr-3"
+},
+{
+"text": "meilleurs musées et monuments de Cape Town",
+"intent": "attractions",
+"lang": "fr",
+"tpl": "2-attractions-fr-3"
+},
+{
+"text": "meilleurs musées et monuments de Tnuis",
+"intent": "attractions",
+"lang": "fr",
+"tpl": "2-attractions-fr-3"
+},
+{
+"text": "meilleurs musées et monuments de casa",
+"intent": "attractions",
+"lang": "fr",
+"tpl": "2-attractions-fr-3"
+},
+{
+"text": "meilleurs musées et monuments de casablanca",
+"intent": "attractions",
+"lang": "fr",
+"tpl": "2-attractions-fr-3"
+},
+{
+"text": "meilleurs musées et monuments de chefchaouen",
+"intent": "attractions",
+"lang": "fr",
+"tpl": "2-attractions-fr-3"
+},
+{
+"text": "qu'y a-t-il à faire à Agadir ?",
+"intent": "attractions",
+"lang": "fr",
+"tpl": "2-attractions-fr-4"
+},
+{
+"text": "qu'y a-t-il à fiare à Istanboul ?",
+"intent": "attractions",
+"lang": "fr",
+"tpl": "2-attractions-fr-4"
+},
+{
+"text": "que dois-je visiter à Bacelone ?",
+"intent": "attractions",
+"lang": "fr",
+"tpl": "2-attractions-fr-2"
+},
+{
+"text": "que dois-je vissiter à chefchaouen ?",
+"intent": "attractions",
+"lang": "fr",
+"tpl": "2-attractions-fr-2"
+},
+{
+"text": "que dois-je vistier à Chefchaouen ?",
+"intent": "attractions",
+"lang": "fr",
+"tpl": "2-attractions-fr-2"
+},
+{
+"text": "quelles sont les principales curiosités de London ?",
+"intent": "attractions",
+"lang": "fr",
+"tpl": "2-attractions-fr-0"
+},
+{
+"text": "quelles sont les principales curiosités de Praggue",
+"intent": "attractions",
+"lang": "fr",
+"tpl": "2-attractions-fr-0"
+},
+{
+"text": "quelles sont les principales curiosités de new york ?",
+"intent": "attractions",
+"lang": "fr",
+"tpl": "2-attractions-fr-0"
+},
+{
+"text": "comment aller de l'aéroport au centre de Cairo ?",
+"intent": "transport",
+"lang": "fr",
+"tpl": "2-transport-fr-0"
+},
+{
+"text": "comment aller de l'aéroport au centre de Casablanca ?",
+"intent": "transport",
+"lang": "fr",
+"tpl": "2-transport-fr-0"
+},
+{
+"text": "comment aller de l'aéroport au centre de marrakesh",
+"intent": "transport",
+"lang": "fr",
+"tpl": "2-transport-fr-0"
+},
+{
+"text": "comment circuler dans Athens",
+"intent": "transport",
+"lang": "fr",
+"tpl": "2-transport-fr-4"
+},
+{
+"text": "comment circuler dans Chefchaouen",
+"intent": "transport",
+"lang": "fr",
+"tpl": "2-transport-fr-4"
+},
+{
+"text": "comment circuler dans Rome",
+"intent": "transport",
+"lang": "fr",
+"tpl": "2-transport-fr-4"
+},
+{
+"text": "comment circuler dans Tanier",
+"intent": "transport",
+"lang": "fr",
+"tpl": "2-transport-fr-4"
+},
+{
+"text": "comment rejoiindre marrakesh en train ?",
+"intent": "transport",
+"lang": "fr",
+"tpl": "2-transport-fr-2"
+},
+{
+"text": "comment rejoindre Bangkok en train ?",
+"intent": "transport",
+"lang": "fr",
+"tpl": "2-transport-fr-2"
+},
+{
+"text": "comment rejoindre Prague en train",
+"intent": "transport",
+"lang": "fr",
+"tpl": "2-transport-fr-2"
+},
+{
+"text": "comment rejoindre Tokyo en train ?",
+"intent": "transport",
+"lang": "fr",
+"tpl": "2-transport-fr-2"
+},
+{
+"text": "comment rejoindre bangkok en train ?",
+"intent": "transport",
+"lang": "fr",
+"tpl": "2-transport-fr-2"
+},
+{
+"text": "comment rejoindre new york en train ?",
+"intent": "transport",
+"lang": "fr",
+"tpl": "2-transport-fr-2"
+},
+{
+"text": "dois-je louer une voiture à Berlin ?",
+"intent": "transport",
+"lang": "fr",
+"tpl": "2-transport-fr-3"
+},
+{
+"text": "dois-je louer une voiture à London ?",
+"intent": "transport",
+"lang": "fr",
+"tpl": "2-transport-fr-3"
+},
+{
+"text": "dois-je louer une voiture à Prague ?",
+"intent": "transport",
+"lang": "fr",
+"tpl": "2-transport-fr-3"
+},
+{
+"text": "dois-je louer une voiture à barcelona ?",
+"intent": "transport",
+"lang": "fr",
+"tpl": "2-transport-fr-3"
+},
+{
+"text": "quels tarnsports en commun à marakech ?",
+"intent": "transport",
+"lang": "fr",
+"tpl": "2-transport-fr-1"
+},
+{
+"text": "quels transports en commun à New York ?",
+"intent": "transport",
+"lang": "fr",
+"tpl": "2-transport-fr-1"
+},
+{
+"text": "quels transports en commun à Prague ?",
+"intent": "transport",
+"lang": "fr",
+"tpl": "2-transport-fr-1"
+},
+{
+"text": "QUEL TEMPS FAIT-IL À RABAT",
+"intent": "weather",
+"lang": "fr",
+"tpl": "2-weather-fr-3"
+},
+{
+"text": "comment est le climat à Essaouira en décembre ?",
+"intent": "weather",
+"lang": "fr",
+"tpl": "2-weather-fr-0"
+},
+{
+"text": "comment est le climat à casablanca en décembre ?",
+"intent": "weather",
+"lang": "fr",
+"tpl": "2-weather-fr-0"
+},
+{
+"text": "comment est le climat à lisbonne en févrir ?",
+"intent": "weather",
+"lang": "fr",
+"tpl": "2-weather-fr-0"
+},
+{
+"text": "comment est le climat à tanger en mai ?",
+"intent": "weather",
+"lang": "fr",
+"tpl": "2-weather-fr-0"
+},
+{
+"text": "fait-il froid à berlin en juin ?",
+"intent": "weather",
+"lang": "fr",
+"tpl": "2-weather-fr-2"
+},
+{
+"text": "fait-il froid à casa en avril ?",
+"intent": "weather",
+"lang": "fr",
+"tpl": "2-weather-fr-2"
+},
+{
+"text": "fait-il froid à casablanca en septembre ?",
+"intent": "weather",
+"lang": "fr",
+"tpl": "2-weather-fr-2"
+},
+{
+"text": "fait-il froid à fes en juin ?",
+"intent": "weather",
+"lang": "fr",
+"tpl": "2-weather-fr-2"
+},
+{
+"text": "pleut-il beaucoup à Fes ?",
+"intent": "weather",
+"lang": "fr",
+"tpl": "2-weather-fr-4"
+},
+{
+"text": "pleut-il beaucoup à Le Caire ?",
+"intent": "weather",
+"lang": "fr",
+"tpl": "2-weather-fr-4"
+},
+{
+"text": "pleut-il beaucoup à Tanger ?",
+"intent": "weather",
+"lang": "fr",
+"tpl": "2-weather-fr-4"
+},
+{
+"text": "pleut-il beaucoup à mexico city ?",
+"intent": "weather",
+"lang": "fr",
+"tpl": "2-weather-fr-4"
+},
+{
+"text": "quel temmps fait-il à Le Caire",
+"intent": "weather",
+"lang": "fr",
+"tpl": "2-weather-fr-3"
+},
+{
+"text": "quel temps fait-il à Prague",
+"intent": "weather",
+"lang": "fr",
+"tpl": "2-weather-fr-3"
+},
+{
+"text": "quel temps fait-il à Tnager",
+"intent": "weather",
+"lang": "fr",
+"tpl": "2-weather-fr-3"
+},
+{
+"text": "quelle est la meilleure saison pour aller à Cape Town ?",
+"intent": "weather",
+"lang": "fr",
+"tpl": "2-weather-fr-1"
+},
+{
+"text": "quelle est la meilleure saison pour aller à Tanger",
+"intent": "weather",
+"lang": "fr",
+"tpl": "2-weather-fr-1"
+},
+{
+"text": "quelle est la meilleure saison pour aller à lodnres ?",
+"intent": "weather",
+"lang": "fr",
+"tpl": "2-weather-fr-1"
+},
+{
+"text": "quelle est la meilleure saison pour alller à Berlin ?",
+"intent": "weather",
+"lang": "fr",
+"tpl": "2-weather-fr-1"
+},
+{
+"text": "1200 $ couvrent-ils 4 jours à ciaro ?",
+"intent": "budget",
+"lang": "fr",
+"tpl": "2-budget-fr-3"
+},
+{
+"text": "1500 euros couvrent-ils 10 jours à Prague ?",
+"intent": "budget",
+"lang": "fr",
+"tpl": "2-budget-fr-3"
+},
+{
+"text": "2000 MAD couvrent-ils 10 jours à Fes ?",
+"intent": "budget",
+"lang": "fr",
+"tpl": "2-budget-fr-3"
+},
+{
+"text": "3000 DH couvrent-ils 7 jours à New York ?",
+"intent": "budget",
+"lang": "fr",
+"tpl": "2-budget-fr-3"
+},
+{
+"text": "500 euros couvrent-ils 5 jours à singapore ?",
+"intent": "budget",
+"lang": "fr",
+"tpl": "2-budget-fr-3"
+},
+{
+"text": "London est-elle chère ?",
+"intent": "budget",
+"lang": "fr",
+"tpl": "2-budget-fr-0"
+},
+{
+"text": "Mexico City est-elle chère ?",
+"intent": "budget",
+"lang": "fr",
+"tpl": "2-budget-fr-0"
+},
+{
+"text": "Prague est-elle chère ?",
+"intent": "budget",
+"lang": "fr",
+"tpl": "2-budget-fr-0"
+},
+{
+"text": "combien vais-je dépenser à Agadir",
+"intent": "budget",
+"lang": "fr",
+"tpl": "2-budget-fr-4"
+},
+{
+"text": "combien vais-je dépenser à Tangier ?",
+"intent": "budget",
+"lang": "fr",
+"tpl": "2-budget-fr-4"
+},
+{
+"text": "combien vais-je dépenser à lisbonne ?",
+"intent": "budget",
+"lang": "fr",
+"tpl": "2-budget-fr-4"
+},
+{
+"text": "london est-elle chère ?",
+"intent": "budget",
+"lang": "fr",
+"tpl": "2-budget-fr-0"
+},
+{
+"text": "quel budget faut-il pour Dubai ?",
+"intent": "budget",
+"lang": "fr",
+"tpl": "2-budget-fr-1"
+},
+{
+"text": "quel budget faut-il pour Fès ?",
+"intent": "budget",
+"lang": "fr",
+"tpl": "2-budget-fr-1"
+},
+{
+"text": "quel est le coût moeyn par jour à Tokyo",
+"intent": "budget",
+"lang": "fr",
+"tpl": "2-budget-fr-2"
+},
+{
+"text": "quel est le coût moyen par jour à Bangkok ?",
+"intent": "budget",
+"lang": "fr",
+"tpl": "2-budget-fr-2"
+},
+{
+"text": "quel est le coût moyen par jour à Dubia",
+"intent": "budget",
+"lang": "fr",
+"tpl": "2-budget-fr-2"
+},
+{
+"text": "quel est le coût moyen par jour à lisbon ?",
+"intent": "budget",
+"lang": "fr",
+"tpl": "2-budget-fr-2"
+},
+{
+"text": "quel est le coût moyen par jour à marrakesh ?",
+"intent": "budget",
+"lang": "fr",
+"tpl": "2-budget-fr-2"
+},
+{
+"text": "vienne est-elle chère ?",
+"intent": "budget",
+"lang": "fr",
+"tpl": "2-budget-fr-0"
+},
+{
+"text": "crée un voage à rome avec 3000 dh",
+"intent": "create_itinerary",
+"lang": "fr",
+"tpl": "2-create_itinerary-fr-2"
+},
+{
+"text": "crée un voyage à Paris avec un petit budget",
+"intent": "create_itinerary",
+"lang": "fr",
+"tpl": "2-create_itinerary-fr-2"
+},
+{
+"text": "crée un voyage à cairo avec 1500 euros",
+"intent": "create_itinerary",
+"lang": "fr",
+"tpl": "2-create_itinerary-fr-2"
+},
+{
+"text": "crée un voyage à maarrakech avec 2000 mad",
+"intent": "create_itinerary",
+"lang": "fr",
+"tpl": "2-create_itinerary-fr-2"
+},
+{
+"text": "je veux un plan de 5 jouurs pour athens",
+"intent": "create_itinerary",
+"lang": "fr",
+"tpl": "2-create_itinerary-fr-0"
+},
+{
+"text": "je veux un plan de 7 jours pour Madrid",
+"intent": "create_itinerary",
+"lang": "fr",
+"tpl": "2-create_itinerary-fr-0"
+},
+{
+"text": "je veux un plan de 8 jours pour Marakech",
+"intent": "create_itinerary",
+"lang": "fr",
+"tpl": "2-create_itinerary-fr-0"
+},
+{
+"text": "organise-moi 2 jours à Cape Town",
+"intent": "create_itinerary",
+"lang": "fr",
+"tpl": "2-create_itinerary-fr-1"
+},
+{
+"text": "organise-moi 4 jours à Chefchaouen",
+"intent": "create_itinerary",
+"lang": "fr",
+"tpl": "2-create_itinerary-fr-1"
+},
+{
+"text": "organise-moi 4 jours à Fes",
+"intent": "create_itinerary",
+"lang": "fr",
+"tpl": "2-create_itinerary-fr-1"
+},
+{
+"text": "organise-moi 8 jours à rome",
+"intent": "create_itinerary",
+"lang": "fr",
+"tpl": "2-create_itinerary-fr-1"
+},
+{
+"text": "peux-tu construire mon itinéraie à Agadir ?",
+"intent": "create_itinerary",
+"lang": "fr",
+"tpl": "2-create_itinerary-fr-3"
+},
+{
+"text": "peux-tu construire mon itinéraire à Dubaai",
+"intent": "create_itinerary",
+"lang": "fr",
+"tpl": "2-create_itinerary-fr-3"
+},
+{
+"text": "peux-tu construire mon itinéraire à barcelona ?",
+"intent": "create_itinerary",
+"lang": "fr",
+"tpl": "2-create_itinerary-fr-3"
+},
+{
+"text": "peux-tu construre mon itinéraire à Fes ?",
+"intent": "create_itinerary",
+"lang": "fr",
+"tpl": "2-create_itinerary-fr-3"
+},
+{
+"text": "planifie un voyage aventure à casa, 7 jours",
+"intent": "create_itinerary",
+"lang": "fr",
+"tpl": "2-create_itinerary-fr-4"
+},
+{
+"text": "planifie un voyage détente à Fes, 9 jours",
+"intent": "create_itinerary",
+"lang": "fr",
+"tpl": "2-create_itinerary-fr-4"
+},
+{
+"text": "planifie un voyage détente à Lisbonne, 6 jours",
+"intent": "create_itinerary",
+"lang": "fr",
+"tpl": "2-create_itinerary-fr-4"
+},
+{
+"text": "planifie un voyage famille à Barcelona, 5 jours",
+"intent": "create_itinerary",
+"lang": "fr",
+"tpl": "2-create_itinerary-fr-4"
+},
+{
+"text": "planifie un voyage nature à Bangkok, 9 jours",
+"intent": "create_itinerary",
+"lang": "fr",
+"tpl": "2-create_itinerary-fr-4"
+},
+{
+"text": "RENDDS MON PLAN MOINS CHER",
+"intent": "modify_itinerary",
+"lang": "fr",
+"tpl": "2-modify_itinerary-fr-0"
+},
+{
+"text": "RENDS MON PLAN MONIS CHER",
+"intent": "modify_itinerary",
+"lang": "fr",
+"tpl": "2-modify_itinerary-fr-0"
+},
+{
+"text": "ajotue un jour à mon voyage",
+"intent": "modify_itinerary",
+"lang": "fr",
+"tpl": "2-modify_itinerary-fr-2"
+},
+{
+"text": "ajoute un jour à mon voyage",
+"intent": "modify_itinerary",
+"lang": "fr",
+"tpl": "2-modify_itinerary-fr-2"
+},
+{
+"text": "enlèev quelque chose du jour 3",
+"intent": "modify_itinerary",
+"lang": "fr",
+"tpl": "2-modify_itinerary-fr-3"
+},
+{
+"text": "enlève quelque chose du jour 2",
+"intent": "modify_itinerary",
+"lang": "fr",
+"tpl": "2-modify_itinerary-fr-3"
+},
+{
+"text": "enlève quelque chose du jour 5",
+"intent": "modify_itinerary",
+"lang": "fr",
+"tpl": "2-modify_itinerary-fr-3"
+},
+{
+"text": "ennlève quelque chose du jour 4",
+"intent": "modify_itinerary",
+"lang": "fr",
+"tpl": "2-modify_itinerary-fr-3"
+},
+{
+"text": "reends mon plan moins cher",
+"intent": "modify_itinerary",
+"lang": "fr",
+"tpl": "2-modify_itinerary-fr-0"
+},
+{
+"text": "rends le jour 1 plus tranquille",
+"intent": "modify_itinerary",
+"lang": "fr",
+"tpl": "2-modify_itinerary-fr-4"
+},
+{
+"text": "rends le jour 2 plus tranquille",
+"intent": "modify_itinerary",
+"lang": "fr",
+"tpl": "2-modify_itinerary-fr-4"
+},
+{
+"text": "rends le jour 3 plus tranquille",
+"intent": "modify_itinerary",
+"lang": "fr",
+"tpl": "2-modify_itinerary-fr-4"
+},
+{
+"text": "rends le jour 5 plus tranquille",
+"intent": "modify_itinerary",
+"lang": "fr",
+"tpl": "2-modify_itinerary-fr-4"
+},
+{
+"text": "rends mon plan moins cher",
+"intent": "modify_itinerary",
+"lang": "fr",
+"tpl": "2-modify_itinerary-fr-0"
+},
+{
+"text": "rennds le jour 1 plus tranquille",
+"intent": "modify_itinerary",
+"lang": "fr",
+"tpl": "2-modify_itinerary-fr-4"
+},
+{
+"text": "ÉCHANGE L'ACTIVITÉ DU JOUR 4",
+"intent": "modify_itinerary",
+"lang": "fr",
+"tpl": "2-modify_itinerary-fr-1"
+},
+{
+"text": "ÉCHANGE L'ACTIVITÉ DU JOUR 5",
+"intent": "modify_itinerary",
+"lang": "fr",
+"tpl": "2-modify_itinerary-fr-1"
+},
+{
+"text": "échange l'activité du jour 1",
+"intent": "modify_itinerary",
+"lang": "fr",
+"tpl": "2-modify_itinerary-fr-1"
+},
+{
+"text": "échange l'activité du jour 3",
+"intent": "modify_itinerary",
+"lang": "fr",
+"tpl": "2-modify_itinerary-fr-1"
+},
+{
+"text": "échange l'activité du jour 5",
+"intent": "modify_itinerary",
+"lang": "fr",
+"tpl": "2-modify_itinerary-fr-1"
+},
+{
+"text": "Agadir ou Tanger pour shopping ?",
+"intent": "compare_cities",
+"lang": "fr",
+"tpl": "2-compare_cities-fr-4"
+},
+{
+"text": "Athes vs Le Caire, laquelle est moins chère ?",
+"intent": "compare_cities",
+"lang": "fr",
+"tpl": "2-compare_cities-fr-0"
+},
+{
+"text": "Istnabul vs Vienna, laquelle est moins chère ?",
+"intent": "compare_cities",
+"lang": "fr",
+"tpl": "2-compare_cities-fr-0"
+},
+{
+"text": "Le Caire vs Marakech, laquelle est moins chère",
+"intent": "compare_cities",
+"lang": "fr",
+"tpl": "2-compare_cities-fr-0"
+},
+{
+"text": "Vienne ou Rio de Janeiro pour aveenture ?",
+"intent": "compare_cities",
+"lang": "fr",
+"tpl": "2-compare_cities-fr-4"
+},
+{
+"text": "barcelone ou singapore pour aventure ?",
+"intent": "compare_cities",
+"lang": "fr",
+"tpl": "2-compare_cities-fr-4"
+},
+{
+"text": "chefchaouen ou athens pour culture ?",
+"intent": "compare_cities",
+"lang": "fr",
+"tpl": "2-compare_cities-fr-4"
+},
+{
+"text": "compare Fes à Marrakech",
+"intent": "compare_cities",
+"lang": "fr",
+"tpl": "2-compare_cities-fr-2"
+},
+{
+"text": "compare Tunis à Dubai",
+"intent": "compare_cities",
+"lang": "fr",
+"tpl": "2-compare_cities-fr-2"
+},
+{
+"text": "compare istanboul à tangier",
+"intent": "compare_cities",
+"lang": "fr",
+"tpl": "2-compare_cities-fr-2"
+},
+{
+"text": "dois-je choisir Lisbon ou Barcelona",
+"intent": "compare_cities",
+"lang": "fr",
+"tpl": "2-compare_cities-fr-3"
+},
+{
+"text": "dois-je choisir Marakech ou Mexico City ?",
+"intent": "compare_cities",
+"lang": "fr",
+"tpl": "2-compare_cities-fr-3"
+},
+{
+"text": "dois-je choisir Paris ou Agadir ?",
+"intent": "compare_cities",
+"lang": "fr",
+"tpl": "2-compare_cities-fr-3"
+},
+{
+"text": "dois-je choisir Prague ou Bangkok",
+"intent": "compare_cities",
+"lang": "fr",
+"tpl": "2-compare_cities-fr-3"
+},
+{
+"text": "dois-je chooisir essaouira ou rabat ?",
+"intent": "compare_cities",
+"lang": "fr",
+"tpl": "2-compare_cities-fr-3"
+},
+{
+"text": "fes vs fès, laquelle est moins chère ?",
+"intent": "compare_cities",
+"lang": "fr",
+"tpl": "2-compare_cities-fr-0"
+},
+{
+"text": "laquelle est mieux pour un voyage : Barcelone ou Londres ?",
+"intent": "compare_cities",
+"lang": "fr",
+"tpl": "2-compare_cities-fr-1"
+},
+{
+"text": "laquelle est mieux pour un voyage : lisbon ou fes ?",
+"intent": "compare_cities",
+"lang": "fr",
+"tpl": "2-compare_cities-fr-1"
+},
+{
+"text": "marrakech vs athens, laquelle est moins chère ?",
+"intent": "compare_cities",
+"lang": "fr",
+"tpl": "2-compare_cities-fr-0"
+},
+{
+"text": "paris ou lisbonne pour histoire ?",
+"intent": "compare_cities",
+"lang": "fr",
+"tpl": "2-compare_cities-fr-4"
+},
+{
+"text": "AIDE-MOI À UTILISER ÇA",
+"intent": "help",
+"lang": "fr",
+"tpl": "2-help-fr-3"
+},
+{
+"text": "COMMENT PEUX-TU M'AIDER ?",
+"intent": "help",
+"lang": "fr",
+"tpl": "2-help-fr-1"
+},
+{
+"text": "QUE PEUT FAIRE CETTE APPLI ?",
+"intent": "help",
+"lang": "fr",
+"tpl": "2-help-fr-0"
+},
+{
+"text": "TU SERS À QUOI ?",
+"intent": "help",
+"lang": "fr",
+"tpl": "2-help-fr-2"
+},
+{
+"text": "aide-moi à utiliser ça",
+"intent": "help",
+"lang": "fr",
+"tpl": "2-help-fr-3"
+},
+{
+"text": "aide-moi à utilisre ça",
+"intent": "help",
+"lang": "fr",
+"tpl": "2-help-fr-3"
+},
+{
+"text": "cmoment peux-tu m'aider",
+"intent": "help",
+"lang": "fr",
+"tpl": "2-help-fr-1"
+},
+{
+"text": "cmoment peux-tu m'aider ?",
+"intent": "help",
+"lang": "fr",
+"tpl": "2-help-fr-1"
+},
+{
+"text": "coment peux-tu m'aider ?",
+"intent": "help",
+"lang": "fr",
+"tpl": "2-help-fr-1"
+},
+{
+"text": "commennt peux-tu m'aider ?",
+"intent": "help",
+"lang": "fr",
+"tpl": "2-help-fr-1"
+},
+{
+"text": "comment peux-tu m'aider ?",
+"intent": "help",
+"lang": "fr",
+"tpl": "2-help-fr-1"
+},
+{
+"text": "que peut faire cette appi ?",
+"intent": "help",
+"lang": "fr",
+"tpl": "2-help-fr-0"
+},
+{
+"text": "que peut faire cette appli",
+"intent": "help",
+"lang": "fr",
+"tpl": "2-help-fr-0"
+},
+{
+"text": "que peut faire cette appli ?",
+"intent": "help",
+"lang": "fr",
+"tpl": "2-help-fr-0"
+},
+{
+"text": "quelles fnoctionnalités as-tu ?",
+"intent": "help",
+"lang": "fr",
+"tpl": "2-help-fr-4"
+},
+{
+"text": "quelles foctionnalités as-tu ?",
+"intent": "help",
+"lang": "fr",
+"tpl": "2-help-fr-4"
+},
+{
+"text": "quelles fonctionnailtés as-tu ?",
+"intent": "help",
+"lang": "fr",
+"tpl": "2-help-fr-4"
+},
+{
+"text": "quelles fonctionnalités as-tu",
+"intent": "help",
+"lang": "fr",
+"tpl": "2-help-fr-4"
+},
+{
+"text": "quelles fonctionnalités as-tu ?",
+"intent": "help",
+"lang": "fr",
+"tpl": "2-help-fr-4"
+},
+{
+"text": "tu sers à quoi ?",
+"intent": "help",
+"lang": "fr",
+"tpl": "2-help-fr-2"
+},
+{
+"text": "dis-moi les actuaités",
+"intent": "out_of_scope",
+"lang": "fr",
+"tpl": "2-out_of_scope-fr-1"
+},
+{
+"text": "dis-moi les actualités",
+"intent": "out_of_scope",
+"lang": "fr",
+"tpl": "2-out_of_scope-fr-1"
+},
+{
+"text": "dis-moi les actualiéts",
+"intent": "out_of_scope",
+"lang": "fr",
+"tpl": "2-out_of_scope-fr-1"
+},
+{
+"text": "dis-moi les actualtés",
+"intent": "out_of_scope",
+"lang": "fr",
+"tpl": "2-out_of_scope-fr-1"
+},
+{
+"text": "dis-moi les actuualités",
+"intent": "out_of_scope",
+"lang": "fr",
+"tpl": "2-out_of_scope-fr-1"
+},
+{
+"text": "quel est le meilleur langage de programmation",
+"intent": "out_of_scope",
+"lang": "fr",
+"tpl": "2-out_of_scope-fr-0"
+},
+{
+"text": "quel est le meilleur langage de programmation ?",
+"intent": "out_of_scope",
+"lang": "fr",
+"tpl": "2-out_of_scope-fr-0"
+},
+{
+"text": "quele est la hauteur de l'everest ?",
+"intent": "out_of_scope",
+"lang": "fr",
+"tpl": "2-out_of_scope-fr-2"
+},
+{
+"text": "quelle est la hateur de l'everest",
+"intent": "out_of_scope",
+"lang": "fr",
+"tpl": "2-out_of_scope-fr-2"
+},
+{
+"text": "quelle est la hauteur de l'everest",
+"intent": "out_of_scope",
+"lang": "fr",
+"tpl": "2-out_of_scope-fr-2"
+},
+{
+"text": "quelle est la hauteur de l'everest ?",
+"intent": "out_of_scope",
+"lang": "fr",
+"tpl": "2-out_of_scope-fr-2"
+},
+{
+"text": "quelle est la hautteur de l'everest ?",
+"intent": "out_of_scope",
+"lang": "fr",
+"tpl": "2-out_of_scope-fr-2"
+},
+{
+"text": "quelle est la huteur de l'everest ?",
+"intent": "out_of_scope",
+"lang": "fr",
+"tpl": "2-out_of_scope-fr-2"
+},
+{
+"text": "qui est le meilleur joueur de foot",
+"intent": "out_of_scope",
+"lang": "fr",
+"tpl": "2-out_of_scope-fr-3"
+},
+{
+"text": "qui est le meilleur joueur de foot ?",
+"intent": "out_of_scope",
+"lang": "fr",
+"tpl": "2-out_of_scope-fr-3"
+},
+{
+"text": "qui est le melileur joueur de foot ?",
+"intent": "out_of_scope",
+"lang": "fr",
+"tpl": "2-out_of_scope-fr-3"
+},
+{
+"text": "qui est le milleur joueur de foot ?",
+"intent": "out_of_scope",
+"lang": "fr",
+"tpl": "2-out_of_scope-fr-3"
+},
+{
+"text": "tu aimes la piizza ?",
+"intent": "out_of_scope",
+"lang": "fr",
+"tpl": "2-out_of_scope-fr-4"
+},
+{
+"text": "tu aimes la pizaz ?",
+"intent": "out_of_scope",
+"lang": "fr",
+"tpl": "2-out_of_scope-fr-4"
+},
+{
+"text": "tu aimes la pizza ?",
+"intent": "out_of_scope",
+"lang": "fr",
+"tpl": "2-out_of_scope-fr-4"
+}
+]

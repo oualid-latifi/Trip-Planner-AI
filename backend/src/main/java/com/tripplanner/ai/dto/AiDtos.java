@@ -53,7 +53,7 @@ public final class AiDtos {
     public record AiProposal(String title, String destination, BigDecimal estimatedBudget,
                              List<DayImport> days) { }
 
-    /** Réponse brute validée de Gemini. */
+    /** Réponse du moteur IA, validée et normalisée. */
     public record AiResult(String reply, AiProposal proposal, boolean replaceExisting) { }
 
     // ------------------------------------------------------------ Réponses
@@ -66,7 +66,8 @@ public final class AiDtos {
         }
     }
 
-    public record ChatResponse(Long conversationId, MessageDto message) { }
+    /** suggestions = réponses rapides proposées par le moteur pour le dernier message (vide pour l'historique). */
+    public record ChatResponse(Long conversationId, MessageDto message, List<String> suggestions) { }
 
     public record ConversationDto(Long id, Long tripId, String title, Instant updatedAt) { }
 }
