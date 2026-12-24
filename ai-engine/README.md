@@ -71,7 +71,7 @@ Scénarios couverts : ville inconnue, fautes de frappe, information manquante, q
 `docker compose --profile full up -d --build` à la racine : PostgreSQL + pgvector, moteur IA (charge le jeu de données et entraîne au premier démarrage), backend. Le moteur n'expose aucun port.
 
 ## Limites connues
-- Couverture limitée aux villes du jeu de données ; la qualité varie (voir `data/quality_report.md` : certaines villes ont peu de restaurants quand Overpass était indisponible).
+- Couverture : 30 villes (8 marocaines + 22 dans le monde), 2 783 lieux. La qualité varie (voir `data/quality_report.md`) : Paris n'a aucune attraction OSM (Overpass indisponible à la collecte) et Chefchaouen n'en a qu'une ; 46 % des lieux n'ont pas d'horaires (annoncés comme inconnus). Pour compléter : `python -m data_pipeline.collect Paris`, puis `build` et `load --reset`.
 - Les prix sont des estimations par pays/catégorie, pas des tarifs réels ; les horaires viennent d'OSM quand ils existent et sont lisibles.
 - Pas de langue autre que FR/EN (l'arabe/darija est détecté mais non géré).
 - Chemin PostgreSQL/pgvector et image Docker écrits mais **non exécutés** sur la machine de développement (Docker non lancé).
