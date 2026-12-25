@@ -1,0 +1,574 @@
+[
+ {
+  "id": "typo-049",
+  "cat": "typos",
+  "turns": [
+   {
+    "say": "comment circuler a Tokio",
+    "fails": [
+     "intent help != transport"
+    ],
+    "ent": [
+     1,
+     0,
+     0
+    ],
+    "conf": 0.509,
+    "intent": "help",
+    "ok_intent": false,
+    "reply": "Je peux décrire une ville, dire quoi voir, où manger et comment se déplacer, donner la météo et des budgets estimés, comparer deux villes, suggérer des destinations et créer ou modifier un itinéraire jour par jour. Essayez : « 3 jours à Mar"
+   }
+  ]
+ },
+ {
+  "id": "typo-067",
+  "cat": "typos",
+  "turns": [
+   {
+    "say": "is Rioo de Janeiro safe",
+    "fails": [
+     "intent city_info != culture",
+     "ent city: manquant (attendu Rio de Janeiro)"
+    ],
+    "ent": [
+     0,
+     0,
+     1
+    ],
+    "conf": 0.337,
+    "intent": "city_info",
+    "ok_intent": false,
+    "reply": "Pouvez-vous reformuler ? Je peux décrire une ville, comparer deux villes ou planifier un voyage."
+   }
+  ]
+ },
+ {
+  "id": "typo-069",
+  "cat": "typos",
+  "turns": [
+   {
+    "say": "budget Tunnis 4 jours",
+    "fails": [
+     "intent create_itinerary != budget"
+    ],
+    "ent": [
+     1,
+     0,
+     0
+    ],
+    "conf": 0.835,
+    "intent": "create_itinerary",
+    "ok_intent": false,
+    "reply": "Voici un programme de 4 jours à Tunis. Budget estimé : environ 200 EUR pour 1 voyageur(s) (estimation). Enregistrez-le dans votre voyage s'il vous plaît. Aucun budget indiqué : j'ai supposé un style milieu de gamme."
+   }
+  ]
+ },
+ {
+  "id": "typo-071",
+  "cat": "typos",
+  "turns": [
+   {
+    "say": "shoping in Paaris",
+    "fails": [
+     "intent city_info != attractions"
+    ],
+    "ent": [
+     1,
+     0,
+     0
+    ],
+    "conf": 0.562,
+    "intent": "city_info",
+    "ok_intent": false,
+    "reply": "Paris (France). Paris, the cosmopolitan capital of France, has the reputation of being the most beautiful and romantic of all cities, brimming with historic associations and remaining vastly influential in the realms of culture, art, fashio"
+   }
+  ]
+ },
+ {
+  "id": "typo-072",
+  "cat": "typos",
+  "turns": [
+   {
+    "say": "trip to Rme for 3 days",
+    "fails": [
+     "ent city: manquant (attendu Rome)"
+    ],
+    "ent": [
+     0,
+     0,
+     1
+    ],
+    "conf": 0.631,
+    "intent": "create_itinerary",
+    "ok_intent": true,
+    "reply": "Sorry, Rme isn't in my database (yet). I know: Agadir, Amsterdam, Athens, Bangkok, Barcelona, Berlin, Cairo, Cape Town, …."
+   }
+  ]
+ },
+ {
+  "id": "foll-087",
+  "cat": "followup",
+  "turns": [
+   {
+    "say": "and Fes?",
+    "fails": [
+     "ctx city: Marrakech != Fès"
+    ],
+    "ent": [
+     0,
+     0,
+     0
+    ],
+    "conf": 0.586,
+    "intent": "city_info",
+    "ok_intent": true,
+    "reply": "Marrakech (Morocco). Marrakech (Arabic: مراكش, Berber: ⴰⵎⵓⵔⴰⴽⵓⵛ), also spelt Marrakesh, is one of the imperial cities of Morocco. Marrakech is the main tourist destination in Morocco. The city is divided into two parts: the Medina, the hist"
+   }
+  ]
+ },
+ {
+  "id": "foll-091",
+  "cat": "followup",
+  "turns": [
+   {
+    "say": "make it 5 days",
+    "fails": [
+     "itin_days None != 5"
+    ],
+    "ent": [
+     0,
+     0,
+     0
+    ],
+    "conf": 0.81,
+    "intent": "modify_itinerary",
+    "ok_intent": null,
+    "reply": "I didn't understand the change. Try: “make day 2 more relaxed”, “replace the museum”, “make it cheaper”, “add one day”."
+   }
+  ]
+ },
+ {
+  "id": "corr-114",
+  "cat": "correction",
+  "turns": [
+   {
+    "say": "non, 3 jours",
+    "fails": [
+     "ctx days: 5 != 3"
+    ],
+    "ent": [
+     0,
+     0,
+     0
+    ],
+    "conf": 0.506,
+    "intent": "modify_itinerary",
+    "ok_intent": null,
+    "reply": "D'accord, je corrige. Je n'ai pas compris la modification. Essayez : « rends le jour 2 plus tranquille », « remplace le musée », « rends-le moins cher », « ajoute un jour »."
+   }
+  ]
+ },
+ {
+  "id": "corr-116",
+  "cat": "correction",
+  "turns": [
+   {
+    "say": "no, Cairo",
+    "fails": [
+     "itinerary présent=False != True",
+     "itin_dest None != Cairo"
+    ],
+    "ent": [
+     0,
+     0,
+     0
+    ],
+    "conf": 0.3,
+    "intent": "city_info",
+    "ok_intent": null,
+    "reply": "Sure, let me correct that. Cairo (Egypt). Cairo (pronounced KY-roh; Arabic: القاهرة al-Qāhirah) is the capital of Egypt (until the New Administrative Capital is completed) and, with a total population of Greater Cairo metropolitan area in e"
+   }
+  ]
+ },
+ {
+  "id": "mult-126",
+  "cat": "multi_intent",
+  "turns": [
+   {
+    "say": "what's the weather in Rome in May and where should I eat?",
+    "fails": [
+     "reply_all: groupe 1 non couvert"
+    ],
+    "ent": [
+     0,
+     0,
+     0
+    ],
+    "conf": 0.948,
+    "intent": "weather",
+    "ok_intent": null,
+    "reply": "In Rome in May: about 19.1°C on average (highs around 24.9°C), roughly 85.3 mm of rain over about 14.5 rainy days."
+   }
+  ]
+ },
+ {
+  "id": "mult-127",
+  "cat": "multi_intent",
+  "turns": [
+   {
+    "say": "quel temps à Lisbonne en juin et comment se déplacer ?",
+    "fails": [
+     "reply_all: groupe 1 non couvert"
+    ],
+    "ent": [
+     0,
+     0,
+     0
+    ],
+    "conf": 0.994,
+    "intent": "weather",
+    "ok_intent": null,
+    "reply": "À Lisbon en juin : environ 21.0 °C en moyenne (maximales vers 26.0 °C), à peu près 22.6 mm de pluie sur 6.0 jours pluvieux."
+   }
+  ]
+ },
+ {
+  "id": "mult-129",
+  "cat": "multi_intent",
+  "turns": [
+   {
+    "say": "où manger à Madrid et que visiter ?",
+    "fails": [
+     "reply_all: groupe 1 non couvert"
+    ],
+    "ent": [
+     0,
+     0,
+     0
+    ],
+    "conf": 0.801,
+    "intent": "food",
+    "ok_intent": null,
+    "reply": "Adresses à Madrid (OpenStreetMap) : Chocolatería San Ginés (coffee shop); Casa María (spanish); El Brillante (bocadillos, spanish); El Lacón (spanish); Fass (german). Individual listings can be found in Madrid's district articles Cuisine. D"
+   }
+  ]
+ },
+ {
+  "id": "mult-131",
+  "cat": "multi_intent",
+  "turns": [
+   {
+    "say": "weather in Prague in October, plus good restaurants",
+    "fails": [
+     "reply_all: groupe 1 non couvert"
+    ],
+    "ent": [
+     0,
+     0,
+     0
+    ],
+    "conf": 0.945,
+    "intent": "weather",
+    "ok_intent": null,
+    "reply": "In Prague in October: about 13.0°C on average (highs around 17.9°C), roughly 49.1 mm of rain over about 12.0 rainy days."
+   }
+  ]
+ },
+ {
+  "id": "mult-132",
+  "cat": "multi_intent",
+  "turns": [
+   {
+    "say": "what to see in Vienna and how do I get there from the airport",
+    "fails": [
+     "reply_all: groupe 0 non couvert"
+    ],
+    "ent": [
+     0,
+     0,
+     0
+    ],
+    "conf": 0.676,
+    "intent": "transport",
+    "ok_intent": null,
+    "reply": "Transport in Vienna: airport Vienna International Airport (Code IATA VIE, à environ 18 km du centre); train station Wien Mitte (à environ 1 km du centre); train station Wien Praterstern (à environ 2 km du centre); train station Wien Franz-J"
+   }
+  ]
+ },
+ {
+  "id": "mult-134",
+  "cat": "multi_intent",
+  "turns": [
+   {
+    "say": "restaurants in Berlin and local customs please",
+    "fails": [
+     "reply_all: groupe 0 non couvert",
+     "reply_all: groupe 1 non couvert"
+    ],
+    "ent": [
+     0,
+     0,
+     0
+    ],
+    "conf": 0.554,
+    "intent": "culture",
+    "ok_intent": null,
+    "reply": "Prostitution is a legal business in Germany. Berlin has no major red-light district though some big brothels have been built. Berlin has no restricted areas for prostitutes (called a \"Sperrbezirk\" in German) so the \"apartments\" or brothels "
+   }
+  ]
+ },
+ {
+  "id": "mult-136",
+  "cat": "multi_intent",
+  "turns": [
+   {
+    "say": "monuments à Rome et où dormir ?",
+    "fails": [
+     "reply_all: groupe 1 non couvert"
+    ],
+    "ent": [
+     0,
+     0,
+     0
+    ],
+    "conf": 0.959,
+    "intent": "attractions",
+    "ok_intent": null,
+    "reply": "À voir à Rome : Colosseum (attraction); Sistine Chapel (attraction); Stadium of Domitian (museum); Baths of Caracalla (attraction); Boncompagni Ludovisi Decorative Art Museum (museum); Galleria Borghese (museum). In Old Rome you must see th"
+   }
+  ]
+ },
+ {
+  "id": "mult-137",
+  "cat": "multi_intent",
+  "turns": [
+   {
+    "say": "tell me what to eat in Istanbul and how to move around",
+    "fails": [
+     "reply_all: groupe 1 non couvert"
+    ],
+    "ent": [
+     0,
+     0,
+     0
+    ],
+    "conf": 0.9,
+    "intent": "food",
+    "ok_intent": null,
+    "reply": "Food spots in Istanbul (from OpenStreetMap): Dogaciyiz.com gourmet şarküteri (Naturel foods); Güney (turkish); Mado (coffee shop); Starbucks (coffee shop); Viktor Levi Wine House (steak house, turkish). Individual listings can be found in I"
+   }
+  ]
+ },
+ {
+  "id": "mult-139",
+  "cat": "multi_intent",
+  "turns": [
+   {
+    "say": "how do I get around Singapore and what does it cost per day",
+    "fails": [
+     "reply_all: groupe 0 non couvert"
+    ],
+    "ent": [
+     0,
+     0,
+     0
+    ],
+    "conf": 0.889,
+    "intent": "budget",
+    "ok_intent": null,
+    "reply": "Estimated daily budget per person in Singapore (planning figures, not real prices): about 70 EUR on a tight budget, 130 EUR mid-range, 300 EUR comfortable."
+   }
+  ]
+ },
+ {
+  "id": "mult-141",
+  "cat": "multi_intent",
+  "turns": [
+   {
+    "say": "compare Rome and Athens and tell me the weather in May",
+    "fails": [
+     "reply_all: groupe 2 non couvert"
+    ],
+    "ent": [
+     0,
+     0,
+     0
+    ],
+    "conf": 0.965,
+    "intent": "compare_cities",
+    "ok_intent": null,
+    "reply": "Rome vs Athens: daily budget (mid) 120 vs 100 EUR. Best months: June, August, September, October vs May, June, September, October. Places in my data: 97 vs 102. Athens is roughly 20 EUR/day cheaper (estimate)."
+   }
+  ]
+ },
+ {
+  "id": "mult-142",
+  "cat": "multi_intent",
+  "turns": [
+   {
+    "say": "what to see in Amsterdam, where to eat, and how to get around",
+    "fails": [
+     "reply_all: groupe 1 non couvert",
+     "reply_all: groupe 2 non couvert"
+    ],
+    "ent": [
+     0,
+     0,
+     0
+    ],
+    "conf": 0.923,
+    "intent": "attractions",
+    "ok_intent": null,
+    "reply": "Top places in Amsterdam: Anne Frank House (museum); Our Lord in the Attic (museum); Rembrandt House (museum); Van Gogh Museum (museum); Amsterdam Museum (museum); Dutch Resistance Museum (museum). Amsterdam has an amazing collection of muse"
+   }
+  ]
+ },
+ {
+  "id": "mult-144",
+  "cat": "multi_intent",
+  "turns": [
+   {
+    "say": "budget for London and best time to visit",
+    "fails": [
+     "reply_all: groupe 1 non couvert"
+    ],
+    "ent": [
+     0,
+     0,
+     0
+    ],
+    "conf": 0.491,
+    "intent": "budget",
+    "ok_intent": null,
+    "reply": "Estimated daily budget per person in London (planning figures, not real prices): about 75 EUR on a tight budget, 140 EUR mid-range, 320 EUR comfortable."
+   }
+  ]
+ },
+ {
+  "id": "unkn-157",
+  "cat": "unknown_city",
+  "turns": [
+   {
+    "say": "parle-moi de Eldorado",
+    "fails": [
+     "reply_any: aucun mot attendu"
+    ],
+    "ent": [
+     0,
+     0,
+     0
+    ],
+    "conf": 0.305,
+    "intent": "city_info",
+    "ok_intent": null,
+    "reply": "Pouvez-vous reformuler ? Je peux décrire une ville, comparer deux villes ou planifier un voyage."
+   }
+  ]
+ },
+ {
+  "id": "unkn-162",
+  "cat": "unknown_city",
+  "turns": [
+   {
+    "say": "culture in Narnialand",
+    "fails": [
+     "reply_any: aucun mot attendu"
+    ],
+    "ent": [
+     0,
+     0,
+     0
+    ],
+    "conf": 0.382,
+    "intent": "culture",
+    "ok_intent": null,
+    "reply": "Could you rephrase? I can describe a city, compare two cities, or plan a trip."
+   }
+  ]
+ },
+ {
+  "id": "unkn-167",
+  "cat": "unknown_city",
+  "turns": [
+   {
+    "say": "tell me about Lilliput",
+    "fails": [
+     "reply_any: aucun mot attendu"
+    ],
+    "ent": [
+     0,
+     0,
+     0
+    ],
+    "conf": 0.446,
+    "intent": "city_info",
+    "ok_intent": null,
+    "reply": "Could you rephrase? I can describe a city, compare two cities, or plan a trip."
+   }
+  ]
+ },
+ {
+  "id": "itin-217",
+  "cat": "itinerary_edit",
+  "turns": [
+   {
+    "say": "add a beach",
+    "fails": [
+     "itinerary présent=False != True"
+    ],
+    "ent": [
+     0,
+     0,
+     0
+    ],
+    "conf": 0.864,
+    "intent": "modify_itinerary",
+    "ok_intent": null,
+    "reply": "I didn't understand the change. Try: “make day 2 more relaxed”, “replace the museum”, “make it cheaper”, “add one day”."
+   }
+  ]
+ },
+ {
+  "id": "itin-219",
+  "cat": "itinerary_edit",
+  "turns": [
+   {
+    "say": "make it purple",
+    "fails": [
+     "reply_any: aucun mot attendu",
+     "itin_days None != 3"
+    ],
+    "ent": [
+     0,
+     0,
+     0
+    ],
+    "conf": 0.965,
+    "intent": "out_of_scope",
+    "ok_intent": null,
+    "reply": "Sorry, I'm focused on trips and destinations. I can help with a city, a budget or an itinerary."
+   }
+  ]
+ },
+ {
+  "id": "itin-222",
+  "cat": "itinerary_edit",
+  "turns": [
+   {
+    "say": "add two days",
+    "fails": [
+     "itin_days None != 4"
+    ],
+    "ent": [
+     0,
+     0,
+     0
+    ],
+    "conf": 0.813,
+    "intent": "modify_itinerary",
+    "ok_intent": null,
+    "reply": "I didn't understand the change. Try: “make day 2 more relaxed”, “replace the museum”, “make it cheaper”, “add one day”."
+   }
+  ]
+ }
+]

@@ -1,0 +1,5441 @@
+[
+ {
+  "cat": "single",
+  "turns": [
+   {
+    "say": "hey there",
+    "expect": {
+     "intent": "greeting"
+    }
+   }
+  ],
+  "id": "sing-000",
+  "split": "heldout"
+ },
+ {
+  "cat": "single",
+  "turns": [
+   {
+    "say": "Salut !",
+    "expect": {
+     "intent": "greeting"
+    }
+   }
+  ],
+  "id": "sing-001",
+  "split": "dev"
+ },
+ {
+  "cat": "single",
+  "turns": [
+   {
+    "say": "good evening",
+    "expect": {
+     "intent": "greeting"
+    }
+   }
+  ],
+  "id": "sing-002",
+  "split": "dev"
+ },
+ {
+  "cat": "single",
+  "turns": [
+   {
+    "say": "bonsoir",
+    "expect": {
+     "intent": "greeting"
+    }
+   }
+  ],
+  "id": "sing-003",
+  "split": "heldout"
+ },
+ {
+  "cat": "single",
+  "turns": [
+   {
+    "say": "what can you do for me?",
+    "expect": {
+     "intent": "help"
+    }
+   }
+  ],
+  "id": "sing-004",
+  "split": "dev"
+ },
+ {
+  "cat": "single",
+  "turns": [
+   {
+    "say": "tu sais faire quoi ?",
+    "expect": {
+     "intent": "help"
+    }
+   }
+  ],
+  "id": "sing-005",
+  "split": "heldout"
+ },
+ {
+  "cat": "single",
+  "turns": [
+   {
+    "say": "how does this work",
+    "expect": {
+     "intent": "help"
+    }
+   }
+  ],
+  "id": "sing-006",
+  "split": "dev"
+ },
+ {
+  "cat": "single",
+  "turns": [
+   {
+    "say": "aide-moi",
+    "expect": {
+     "intent": "help"
+    }
+   }
+  ],
+  "id": "sing-007",
+  "split": "dev"
+ },
+ {
+  "cat": "single",
+  "turns": [
+   {
+    "say": "what's the capital of Australia?",
+    "expect": {
+     "intent": "out_of_scope"
+    }
+   }
+  ],
+  "id": "sing-008",
+  "split": "heldout"
+ },
+ {
+  "cat": "single",
+  "turns": [
+   {
+    "say": "raconte-moi une blague",
+    "expect": {
+     "intent": "out_of_scope"
+    }
+   }
+  ],
+  "id": "sing-009",
+  "split": "dev"
+ },
+ {
+  "cat": "single",
+  "turns": [
+   {
+    "say": "who won the 2018 world cup",
+    "expect": {
+     "intent": "out_of_scope"
+    }
+   }
+  ],
+  "id": "sing-010",
+  "split": "heldout"
+ },
+ {
+  "cat": "single",
+  "turns": [
+   {
+    "say": "write me a python script",
+    "expect": {
+     "intent": "out_of_scope"
+    }
+   }
+  ],
+  "id": "sing-011",
+  "split": "dev"
+ },
+ {
+  "cat": "single",
+  "turns": [
+   {
+    "say": "quel est le meilleur téléphone en ce moment ?",
+    "expect": {
+     "intent": "out_of_scope"
+    }
+   }
+  ],
+  "id": "sing-012",
+  "split": "dev"
+ },
+ {
+  "cat": "single",
+  "turns": [
+   {
+    "say": "give me an overview of Berlin",
+    "expect": {
+     "intent": "city_info"
+    }
+   }
+  ],
+  "id": "sing-013",
+  "split": "heldout"
+ },
+ {
+  "cat": "single",
+  "turns": [
+   {
+    "say": "présente-moi la ville de Vienne",
+    "expect": {
+     "intent": "city_info"
+    }
+   }
+  ],
+  "id": "sing-014",
+  "split": "dev"
+ },
+ {
+  "cat": "single",
+  "turns": [
+   {
+    "say": "is Prague worth visiting?",
+    "expect": {
+     "intent": "city_info"
+    }
+   }
+  ],
+  "id": "sing-015",
+  "split": "heldout"
+ },
+ {
+  "cat": "single",
+  "turns": [
+   {
+    "say": "what should I see in Athens?",
+    "expect": {
+     "intent": "attractions"
+    }
+   }
+  ],
+  "id": "sing-016",
+  "split": "dev"
+ },
+ {
+  "cat": "single",
+  "turns": [
+   {
+    "say": "quels sont les monuments à voir à Rome ?",
+    "expect": {
+     "intent": "attractions"
+    }
+   }
+  ],
+  "id": "sing-017",
+  "split": "dev"
+ },
+ {
+  "cat": "single",
+  "turns": [
+   {
+    "say": "top sights in Tokyo",
+    "expect": {
+     "intent": "attractions"
+    }
+   }
+  ],
+  "id": "sing-018",
+  "split": "heldout"
+ },
+ {
+  "cat": "single",
+  "turns": [
+   {
+    "say": "best places to eat in Istanbul",
+    "expect": {
+     "intent": "food"
+    }
+   }
+  ],
+  "id": "sing-019",
+  "split": "dev"
+ },
+ {
+  "cat": "single",
+  "turns": [
+   {
+    "say": "où manger à Lisbonne ?",
+    "expect": {
+     "intent": "food"
+    }
+   }
+  ],
+  "id": "sing-020",
+  "split": "heldout"
+ },
+ {
+  "cat": "single",
+  "turns": [
+   {
+    "say": "any good street food in Bangkok?",
+    "expect": {
+     "intent": "food"
+    }
+   }
+  ],
+  "id": "sing-021",
+  "split": "dev"
+ },
+ {
+  "cat": "single",
+  "turns": [
+   {
+    "say": "local customs in Dubai I should respect",
+    "expect": {
+     "intent": "culture"
+    }
+   }
+  ],
+  "id": "sing-022",
+  "split": "dev"
+ },
+ {
+  "cat": "single",
+  "turns": [
+   {
+    "say": "quelles sont les traditions à Fès ?",
+    "expect": {
+     "intent": "culture"
+    }
+   }
+  ],
+  "id": "sing-023",
+  "split": "heldout"
+ },
+ {
+  "cat": "single",
+  "turns": [
+   {
+    "say": "what is the dress code in Cairo",
+    "expect": {
+     "intent": "culture"
+    }
+   }
+  ],
+  "id": "sing-024",
+  "split": "dev"
+ },
+ {
+  "cat": "single",
+  "turns": [
+   {
+    "say": "how do I get around in Singapore",
+    "expect": {
+     "intent": "transport"
+    }
+   }
+  ],
+  "id": "sing-025",
+  "split": "heldout"
+ },
+ {
+  "cat": "single",
+  "turns": [
+   {
+    "say": "comment aller de l'aéroport au centre de Madrid ?",
+    "expect": {
+     "intent": "transport"
+    }
+   }
+  ],
+  "id": "sing-026",
+  "split": "dev"
+ },
+ {
+  "cat": "single",
+  "turns": [
+   {
+    "say": "is there a metro in Barcelona?",
+    "expect": {
+     "intent": "transport"
+    }
+   }
+  ],
+  "id": "sing-027",
+  "split": "dev"
+ },
+ {
+  "cat": "single",
+  "turns": [
+   {
+    "say": "how's the weather in Cape Town in January",
+    "expect": {
+     "intent": "weather"
+    }
+   }
+  ],
+  "id": "sing-028",
+  "split": "heldout"
+ },
+ {
+  "cat": "single",
+  "turns": [
+   {
+    "say": "quel temps fait-il à Amsterdam en avril ?",
+    "expect": {
+     "intent": "weather"
+    }
+   }
+  ],
+  "id": "sing-029",
+  "split": "dev"
+ },
+ {
+  "cat": "single",
+  "turns": [
+   {
+    "say": "is it rainy in London in October",
+    "expect": {
+     "intent": "weather"
+    }
+   }
+  ],
+  "id": "sing-030",
+  "split": "heldout"
+ },
+ {
+  "cat": "single",
+  "turns": [
+   {
+    "say": "how expensive is Paris per day?",
+    "expect": {
+     "intent": "budget"
+    }
+   }
+  ],
+  "id": "sing-031",
+  "split": "dev"
+ },
+ {
+  "cat": "single",
+  "turns": [
+   {
+    "say": "combien coûte une journée à Marrakech ?",
+    "expect": {
+     "intent": "budget"
+    }
+   }
+  ],
+  "id": "sing-032",
+  "split": "dev"
+ },
+ {
+  "cat": "single",
+  "turns": [
+   {
+    "say": "daily budget for Mexico City",
+    "expect": {
+     "intent": "budget"
+    }
+   }
+  ],
+  "id": "sing-033",
+  "split": "heldout"
+ },
+ {
+  "cat": "single",
+  "turns": [
+   {
+    "say": "compare Rome and Athens",
+    "expect": {
+     "intent": "compare_cities"
+    }
+   }
+  ],
+  "id": "sing-034",
+  "split": "dev"
+ },
+ {
+  "cat": "single",
+  "turns": [
+   {
+    "say": "Lisbonne ou Madrid pour un week-end ?",
+    "expect": {
+     "intent": "compare_cities"
+    }
+   }
+  ],
+  "id": "sing-035",
+  "split": "heldout"
+ },
+ {
+  "cat": "single",
+  "turns": [
+   {
+    "say": "which is better, Tokyo or Bangkok?",
+    "expect": {
+     "intent": "compare_cities"
+    }
+   }
+  ],
+  "id": "sing-036",
+  "split": "dev"
+ },
+ {
+  "cat": "single",
+  "turns": [
+   {
+    "say": "where should I go in May with 2000 euros?",
+    "expect": {
+     "intent": "recommend_destination"
+    }
+   }
+  ],
+  "id": "sing-037",
+  "split": "dev"
+ },
+ {
+  "cat": "single",
+  "turns": [
+   {
+    "say": "une destination ensoleillée en novembre ?",
+    "expect": {
+     "intent": "recommend_destination"
+    }
+   }
+  ],
+  "id": "sing-038",
+  "split": "heldout"
+ },
+ {
+  "cat": "single",
+  "turns": [
+   {
+    "say": "I want a cheap beach trip somewhere",
+    "expect": {
+     "intent": "recommend_destination"
+    }
+   }
+  ],
+  "id": "sing-039",
+  "split": "dev"
+ },
+ {
+  "cat": "single",
+  "turns": [
+   {
+    "say": "plan 4 days in Vienna",
+    "expect": {
+     "intent": "create_itinerary"
+    }
+   }
+  ],
+  "id": "sing-040",
+  "split": "heldout"
+ },
+ {
+  "cat": "single",
+  "turns": [
+   {
+    "say": "prépare-moi 5 jours à Tunis",
+    "expect": {
+     "intent": "create_itinerary"
+    }
+   }
+  ],
+  "id": "sing-041",
+  "split": "dev"
+ },
+ {
+  "cat": "single",
+  "turns": [
+   {
+    "say": "build me an itinerary for a week in Rio de Janeiro",
+    "expect": {
+     "intent": "create_itinerary"
+    }
+   }
+  ],
+  "id": "sing-042",
+  "split": "dev"
+ },
+ {
+  "cat": "typos",
+  "turns": [
+   {
+    "say": "wat to see in Marakech",
+    "expect": {
+     "intent": "attractions",
+     "ent": {
+      "city": "Marrakech"
+     }
+    }
+   }
+  ],
+  "id": "typo-043",
+  "split": "heldout"
+ },
+ {
+  "cat": "typos",
+  "turns": [
+   {
+    "say": "tel me about Casablnca",
+    "expect": {
+     "intent": "city_info",
+     "ent": {
+      "city": "Casablanca"
+     }
+    }
+   }
+  ],
+  "id": "typo-044",
+  "split": "dev"
+ },
+ {
+  "cat": "typos",
+  "turns": [
+   {
+    "say": "wheather in Barcelone in july",
+    "expect": {
+     "intent": "weather",
+     "ent": {
+      "city": "Barcelona"
+     }
+    }
+   }
+  ],
+  "id": "typo-045",
+  "split": "heldout"
+ },
+ {
+  "cat": "typos",
+  "turns": [
+   {
+    "say": "plan 3 dayz in Lisbn",
+    "expect": {
+     "intent": "create_itinerary",
+     "ent": {
+      "city": "Lisbon"
+     }
+    }
+   }
+  ],
+  "id": "typo-046",
+  "split": "dev"
+ },
+ {
+  "cat": "typos",
+  "turns": [
+   {
+    "say": "ou manger a Istambul ?",
+    "expect": {
+     "intent": "food",
+     "ent": {
+      "city": "Istanbul"
+     }
+    }
+   }
+  ],
+  "id": "typo-047",
+  "split": "dev"
+ },
+ {
+  "cat": "typos",
+  "turns": [
+   {
+    "say": "meteo a Amsterdame en mars",
+    "expect": {
+     "intent": "weather",
+     "ent": {
+      "city": "Amsterdam"
+     }
+    }
+   }
+  ],
+  "id": "typo-048",
+  "split": "heldout"
+ },
+ {
+  "cat": "typos",
+  "turns": [
+   {
+    "say": "comment circuler a Tokio",
+    "expect": {
+     "intent": "transport",
+     "ent": {
+      "city": "Tokyo"
+     }
+    }
+   }
+  ],
+  "id": "typo-049",
+  "split": "dev"
+ },
+ {
+  "cat": "typos",
+  "turns": [
+   {
+    "say": "restorants in Prage",
+    "expect": {
+     "intent": "food",
+     "ent": {
+      "city": "Prague"
+     }
+    }
+   }
+  ],
+  "id": "typo-050",
+  "split": "heldout"
+ },
+ {
+  "cat": "typos",
+  "turns": [
+   {
+    "say": "buget pour Dubai",
+    "expect": {
+     "intent": "budget",
+     "ent": {
+      "city": "Dubai"
+     }
+    }
+   }
+  ],
+  "id": "typo-051",
+  "split": "dev"
+ },
+ {
+  "cat": "typos",
+  "turns": [
+   {
+    "say": "what to visit in Chefchaoun",
+    "expect": {
+     "intent": "attractions",
+     "ent": {
+      "city": "Chefchaouen"
+     }
+    }
+   }
+  ],
+  "id": "typo-052",
+  "split": "dev"
+ },
+ {
+  "cat": "typos",
+  "turns": [
+   {
+    "say": "vist Esaouira",
+    "expect": {
+     "intent": "city_info",
+     "ent": {
+      "city": "Essaouira"
+     }
+    }
+   }
+  ],
+  "id": "typo-053",
+  "split": "heldout"
+ },
+ {
+  "cat": "typos",
+  "turns": [
+   {
+    "say": "tell me abot Rabbat",
+    "expect": {
+     "intent": "city_info",
+     "ent": {
+      "city": "Rabat"
+     }
+    }
+   }
+  ],
+  "id": "typo-054",
+  "split": "dev"
+ },
+ {
+  "cat": "typos",
+  "turns": [
+   {
+    "say": "trasport in Athenes",
+    "expect": {
+     "intent": "transport",
+     "ent": {
+      "city": "Athens"
+     }
+    }
+   }
+  ],
+  "id": "typo-055",
+  "split": "heldout"
+ },
+ {
+  "cat": "typos",
+  "turns": [
+   {
+    "say": "things to do in Bangkock",
+    "expect": {
+     "intent": "attractions",
+     "ent": {
+      "city": "Bangkok"
+     }
+    }
+   }
+  ],
+  "id": "typo-056",
+  "split": "dev"
+ },
+ {
+  "cat": "typos",
+  "turns": [
+   {
+    "say": "cultur in Cairo",
+    "expect": {
+     "intent": "culture",
+     "ent": {
+      "city": "Cairo"
+     }
+    }
+   }
+  ],
+  "id": "typo-057",
+  "split": "dev"
+ },
+ {
+  "cat": "typos",
+  "turns": [
+   {
+    "say": "meilleurs restos a Viene",
+    "expect": {
+     "intent": "food",
+     "ent": {
+      "city": "Vienna"
+     }
+    }
+   }
+  ],
+  "id": "typo-058",
+  "split": "heldout"
+ },
+ {
+  "cat": "typos",
+  "turns": [
+   {
+    "say": "how much is Singapor",
+    "expect": {
+     "intent": "budget",
+     "ent": {
+      "city": "Singapore"
+     }
+    }
+   }
+  ],
+  "id": "typo-059",
+  "split": "dev"
+ },
+ {
+  "cat": "typos",
+  "turns": [
+   {
+    "say": "weather in New Yourk in december",
+    "expect": {
+     "intent": "weather",
+     "ent": {
+      "city": "New York"
+     }
+    }
+   }
+  ],
+  "id": "typo-060",
+  "split": "heldout"
+ },
+ {
+  "cat": "typos",
+  "turns": [
+   {
+    "say": "quoi visiter a Fez",
+    "expect": {
+     "intent": "attractions",
+     "ent": {
+      "city": "Fès"
+     }
+    }
+   }
+  ],
+  "id": "typo-061",
+  "split": "dev"
+ },
+ {
+  "cat": "typos",
+  "turns": [
+   {
+    "say": "plan 2 days in Tangiers",
+    "expect": {
+     "intent": "create_itinerary",
+     "ent": {
+      "city": "Tangier"
+     }
+    }
+   }
+  ],
+  "id": "typo-062",
+  "split": "dev"
+ },
+ {
+  "cat": "typos",
+  "turns": [
+   {
+    "say": "what to do in Agadire",
+    "expect": {
+     "intent": "attractions",
+     "ent": {
+      "city": "Agadir"
+     }
+    }
+   }
+  ],
+  "id": "typo-063",
+  "split": "heldout"
+ },
+ {
+  "cat": "typos",
+  "turns": [
+   {
+    "say": "tell me about Capetown",
+    "expect": {
+     "intent": "city_info",
+     "ent": {
+      "city": "Cape Town"
+     }
+    }
+   }
+  ],
+  "id": "typo-064",
+  "split": "dev"
+ },
+ {
+  "cat": "typos",
+  "turns": [
+   {
+    "say": "restaurants in Mexico citty",
+    "expect": {
+     "intent": "food",
+     "ent": {
+      "city": "Mexico City"
+     }
+    }
+   }
+  ],
+  "id": "typo-065",
+  "split": "heldout"
+ },
+ {
+  "cat": "typos",
+  "turns": [
+   {
+    "say": "meteo a Berlinn en juin",
+    "expect": {
+     "intent": "weather",
+     "ent": {
+      "city": "Berlin"
+     }
+    }
+   }
+  ],
+  "id": "typo-066",
+  "split": "dev"
+ },
+ {
+  "cat": "typos",
+  "turns": [
+   {
+    "say": "is Rioo de Janeiro safe",
+    "expect": {
+     "intent": "culture",
+     "ent": {
+      "city": "Rio de Janeiro"
+     }
+    }
+   }
+  ],
+  "id": "typo-067",
+  "split": "dev"
+ },
+ {
+  "cat": "typos",
+  "turns": [
+   {
+    "say": "plan 3 days in Londn",
+    "expect": {
+     "intent": "create_itinerary",
+     "ent": {
+      "city": "London"
+     }
+    }
+   }
+  ],
+  "id": "typo-068",
+  "split": "heldout"
+ },
+ {
+  "cat": "typos",
+  "turns": [
+   {
+    "say": "budget Tunnis 4 jours",
+    "expect": {
+     "intent": "budget",
+     "ent": {
+      "city": "Tunis"
+     }
+    }
+   }
+  ],
+  "id": "typo-069",
+  "split": "dev"
+ },
+ {
+  "cat": "typos",
+  "turns": [
+   {
+    "say": "quoi voir a Madriid",
+    "expect": {
+     "intent": "attractions",
+     "ent": {
+      "city": "Madrid"
+     }
+    }
+   }
+  ],
+  "id": "typo-070",
+  "split": "heldout"
+ },
+ {
+  "cat": "typos",
+  "turns": [
+   {
+    "say": "shoping in Paaris",
+    "expect": {
+     "intent": "attractions",
+     "ent": {
+      "city": "Paris"
+     }
+    }
+   }
+  ],
+  "id": "typo-071",
+  "split": "dev"
+ },
+ {
+  "cat": "typos",
+  "turns": [
+   {
+    "say": "trip to Rme for 3 days",
+    "expect": {
+     "intent": "create_itinerary",
+     "ent": {
+      "city": "Rome"
+     }
+    }
+   }
+  ],
+  "id": "typo-072",
+  "split": "dev"
+ },
+ {
+  "cat": "followup",
+  "turns": [
+   {
+    "say": "tell me about Lisbon",
+    "expect": {
+     "ctx": {
+      "city": "Lisbon"
+     }
+    }
+   },
+   {
+    "say": "and the food there?",
+    "expect": {
+     "intent": "food",
+     "ctx": {
+      "city": "Lisbon"
+     }
+    }
+   }
+  ],
+  "id": "foll-073",
+  "split": "heldout"
+ },
+ {
+  "cat": "followup",
+  "turns": [
+   {
+    "say": "parle-moi de Rome",
+    "expect": {
+     "ctx": {
+      "city": "Rome"
+     }
+    }
+   },
+   {
+    "say": "et pour se déplacer ?",
+    "expect": {
+     "intent": "transport",
+     "ctx": {
+      "city": "Rome"
+     }
+    }
+   }
+  ],
+  "id": "foll-074",
+  "split": "dev"
+ },
+ {
+  "cat": "followup",
+  "turns": [
+   {
+    "say": "what to see in Prague",
+    "expect": {
+     "ctx": {
+      "city": "Prague"
+     }
+    }
+   },
+   {
+    "say": "how about the weather?",
+    "expect": {
+     "intent": "weather",
+     "ctx": {
+      "city": "Prague"
+     }
+    }
+   }
+  ],
+  "id": "foll-075",
+  "split": "heldout"
+ },
+ {
+  "cat": "followup",
+  "turns": [
+   {
+    "say": "restaurants in Tokyo",
+    "expect": {
+     "ctx": {
+      "city": "Tokyo"
+     }
+    }
+   },
+   {
+    "say": "what about culture and customs?",
+    "expect": {
+     "intent": "culture",
+     "ctx": {
+      "city": "Tokyo"
+     }
+    }
+   }
+  ],
+  "id": "foll-076",
+  "split": "dev"
+ },
+ {
+  "cat": "followup",
+  "turns": [
+   {
+    "say": "info sur Vienne",
+    "expect": {
+     "ctx": {
+      "city": "Vienna"
+     }
+    }
+   },
+   {
+    "say": "combien ça coûte par jour ?",
+    "expect": {
+     "intent": "budget",
+     "ctx": {
+      "city": "Vienna"
+     }
+    }
+   }
+  ],
+  "id": "foll-077",
+  "split": "dev"
+ },
+ {
+  "cat": "followup",
+  "turns": [
+   {
+    "say": "weather in Cairo in March",
+    "expect": {
+     "ctx": {
+      "city": "Cairo"
+     }
+    }
+   },
+   {
+    "say": "and where should I eat?",
+    "expect": {
+     "intent": "food",
+     "ctx": {
+      "city": "Cairo"
+     }
+    }
+   }
+  ],
+  "id": "foll-078",
+  "split": "heldout"
+ },
+ {
+  "cat": "followup",
+  "turns": [
+   {
+    "say": "que voir à Athènes ?",
+    "expect": {
+     "ctx": {
+      "city": "Athens"
+     }
+    }
+   },
+   {
+    "say": "et la météo en mai ?",
+    "expect": {
+     "intent": "weather",
+     "ctx": {
+      "city": "Athens"
+     }
+    }
+   }
+  ],
+  "id": "foll-079",
+  "split": "dev"
+ },
+ {
+  "cat": "followup",
+  "turns": [
+   {
+    "say": "tell me about Istanbul",
+    "expect": {
+     "ctx": {
+      "city": "Istanbul"
+     }
+    }
+   },
+   {
+    "say": "is it expensive?",
+    "expect": {
+     "intent": "budget",
+     "ctx": {
+      "city": "Istanbul"
+     }
+    }
+   }
+  ],
+  "id": "foll-080",
+  "split": "heldout"
+ },
+ {
+  "cat": "followup",
+  "turns": [
+   {
+    "say": "tell me about Bangkok",
+    "expect": {
+     "ctx": {
+      "city": "Bangkok"
+     }
+    }
+   },
+   {
+    "say": "what are the must-see places?",
+    "expect": {
+     "intent": "attractions",
+     "ctx": {
+      "city": "Bangkok"
+     }
+    }
+   }
+  ],
+  "id": "foll-081",
+  "split": "dev"
+ },
+ {
+  "cat": "followup",
+  "turns": [
+   {
+    "say": "parle-moi de Tunis",
+    "expect": {
+     "ctx": {
+      "city": "Tunis"
+     }
+    }
+   },
+   {
+    "say": "et manger ?",
+    "expect": {
+     "intent": "food",
+     "ctx": {
+      "city": "Tunis"
+     }
+    }
+   }
+  ],
+  "id": "foll-082",
+  "split": "dev"
+ },
+ {
+  "cat": "followup",
+  "turns": [
+   {
+    "say": "budget for Dubai",
+    "expect": {
+     "ctx": {
+      "city": "Dubai"
+     }
+    }
+   },
+   {
+    "say": "how do I get around there?",
+    "expect": {
+     "intent": "transport",
+     "ctx": {
+      "city": "Dubai"
+     }
+    }
+   }
+  ],
+  "id": "foll-083",
+  "split": "heldout"
+ },
+ {
+  "cat": "followup",
+  "turns": [
+   {
+    "say": "what to visit in Madrid",
+    "expect": {
+     "ctx": {
+      "city": "Madrid"
+     }
+    }
+   },
+   {
+    "say": "any local etiquette tips?",
+    "expect": {
+     "intent": "culture",
+     "ctx": {
+      "city": "Madrid"
+     }
+    }
+   }
+  ],
+  "id": "foll-084",
+  "split": "dev"
+ },
+ {
+  "cat": "followup",
+  "turns": [
+   {
+    "say": "hello",
+    "expect": {}
+   },
+   {
+    "say": "tell me about Singapore",
+    "expect": {
+     "intent": "city_info"
+    }
+   }
+  ],
+  "id": "foll-085",
+  "split": "heldout"
+ },
+ {
+  "cat": "followup",
+  "turns": [
+   {
+    "say": "où manger à Berlin ?",
+    "expect": {
+     "ctx": {
+      "city": "Berlin"
+     }
+    }
+   },
+   {
+    "say": "et les transports ?",
+    "expect": {
+     "intent": "transport",
+     "ctx": {
+      "city": "Berlin"
+     }
+    }
+   }
+  ],
+  "id": "foll-086",
+  "split": "dev"
+ },
+ {
+  "cat": "followup",
+  "turns": [
+   {
+    "say": "tell me about Marrakech",
+    "expect": {
+     "ctx": {
+      "city": "Marrakech"
+     }
+    }
+   },
+   {
+    "say": "and Fes?",
+    "expect": {
+     "intent": "city_info",
+     "ctx": {
+      "city": "Fès"
+     }
+    }
+   }
+  ],
+  "id": "foll-087",
+  "split": "dev"
+ },
+ {
+  "cat": "followup",
+  "turns": [
+   {
+    "say": "weather in London in May",
+    "expect": {
+     "ctx": {
+      "city": "London"
+     }
+    }
+   },
+   {
+    "say": "what about June?",
+    "expect": {
+     "intent": "weather",
+     "ctx": {
+      "city": "London"
+     }
+    }
+   }
+  ],
+  "id": "foll-088",
+  "split": "heldout"
+ },
+ {
+  "cat": "followup",
+  "turns": [
+   {
+    "say": "tell me about Amsterdam",
+    "expect": {
+     "ctx": {
+      "city": "Amsterdam"
+     }
+    }
+   },
+   {
+    "say": "and what to see there?",
+    "expect": {
+     "intent": "attractions",
+     "ctx": {
+      "city": "Amsterdam"
+     }
+    }
+   }
+  ],
+  "id": "foll-089",
+  "split": "dev"
+ },
+ {
+  "cat": "followup",
+  "turns": [
+   {
+    "say": "budget for Paris",
+    "expect": {
+     "ctx": {
+      "city": "Paris"
+     }
+    }
+   },
+   {
+    "say": "and for Rome?",
+    "expect": {
+     "intent": "budget",
+     "ctx": {
+      "city": "Rome"
+     }
+    }
+   }
+  ],
+  "id": "foll-090",
+  "split": "heldout"
+ },
+ {
+  "cat": "followup",
+  "turns": [
+   {
+    "say": "plan 3 days in Barcelona",
+    "expect": {
+     "itinerary": true
+    }
+   },
+   {
+    "say": "make it 5 days",
+    "expect": {
+     "itin_days": 5
+    }
+   }
+  ],
+  "id": "foll-091",
+  "split": "dev"
+ },
+ {
+  "cat": "followup",
+  "turns": [
+   {
+    "say": "plan 3 jours à Lisbonne",
+    "expect": {
+     "itinerary": true
+    }
+   },
+   {
+    "say": "ajoute un jour",
+    "expect": {
+     "itin_days": 4
+    }
+   }
+  ],
+  "id": "foll-092",
+  "split": "dev"
+ },
+ {
+  "cat": "followup",
+  "turns": [
+   {
+    "say": "plan 4 days in Rome",
+    "expect": {
+     "itinerary": true
+    }
+   },
+   {
+    "say": "make day 2 more relaxed",
+    "expect": {
+     "unchanged_days": [
+      1,
+      3,
+      4
+     ]
+    }
+   }
+  ],
+  "id": "foll-093",
+  "split": "heldout"
+ },
+ {
+  "cat": "followup",
+  "turns": [
+   {
+    "say": "plan 3 days in Prague",
+    "expect": {
+     "itinerary": true
+    }
+   },
+   {
+    "say": "what about the weather there in April?",
+    "expect": {
+     "intent": "weather",
+     "ctx": {
+      "city": "Prague"
+     }
+    }
+   }
+  ],
+  "id": "foll-094",
+  "split": "dev"
+ },
+ {
+  "cat": "followup",
+  "turns": [
+   {
+    "say": "plan 3 days in Vienna",
+    "expect": {
+     "itinerary": true
+    }
+   },
+   {
+    "say": "and how much will it cost?",
+    "expect": {
+     "intent": "budget"
+    }
+   }
+  ],
+  "id": "foll-095",
+  "split": "heldout"
+ },
+ {
+  "cat": "followup",
+  "turns": [
+   {
+    "say": "tell me about Athens",
+    "expect": {}
+   },
+   {
+    "say": "what about the second one you mentioned?",
+    "expect": {
+     "reply_none": [
+      "Traceback",
+      "Error"
+     ],
+     "ctx": {
+      "city": "Athens"
+     }
+    }
+   }
+  ],
+  "id": "foll-096",
+  "split": "dev"
+ },
+ {
+  "cat": "followup",
+  "turns": [
+   {
+    "say": "we want 5 days in Tokyo",
+    "expect": {
+     "ctx": {
+      "days": 5
+     }
+    }
+   },
+   {
+    "say": "actually only 3 days",
+    "expect": {
+     "ctx": {
+      "days": 3
+     }
+    }
+   }
+  ],
+  "id": "foll-097",
+  "split": "dev"
+ },
+ {
+  "cat": "followup",
+  "turns": [
+   {
+    "say": "plan a trip to Cairo",
+    "expect": {
+     "pending": "days"
+    }
+   },
+   {
+    "say": "4",
+    "expect": {
+     "itinerary": true,
+     "itin_days": 4
+    }
+   }
+  ],
+  "id": "foll-098",
+  "split": "heldout"
+ },
+ {
+  "cat": "followup",
+  "turns": [
+   {
+    "say": "plan a trip",
+    "expect": {
+     "pending": "city"
+    }
+   },
+   {
+    "say": "Athens",
+    "expect": {
+     "pending": "days"
+    }
+   },
+   {
+    "say": "3 days",
+    "expect": {
+     "itinerary": true,
+     "itin_dest": "Athens"
+    }
+   }
+  ],
+  "id": "foll-099",
+  "split": "dev"
+ },
+ {
+  "cat": "followup",
+  "turns": [
+   {
+    "say": "budget of 800 euros for Prague",
+    "expect": {
+     "ctx": {
+      "city": "Prague",
+      "budget_amount": 800
+     }
+    }
+   },
+   {
+    "say": "and for 5 days?",
+    "expect": {
+     "ent": {
+      "days": 5
+     },
+     "ctx": {
+      "city": "Prague"
+     }
+    }
+   }
+  ],
+  "id": "foll-100",
+  "split": "heldout"
+ },
+ {
+  "cat": "correction",
+  "turns": [
+   {
+    "say": "plan 3 days in Marrakech",
+    "expect": {
+     "ctx": {
+      "city": "Marrakech"
+     }
+    }
+   },
+   {
+    "say": "no, I meant Rabat",
+    "expect": {
+     "ctx": {
+      "city": "Rabat"
+     },
+     "ent": {
+      "city": "Rabat"
+     }
+    }
+   }
+  ],
+  "id": "corr-101",
+  "split": "dev"
+ },
+ {
+  "cat": "correction",
+  "turns": [
+   {
+    "say": "what to see in Rome",
+    "expect": {
+     "ctx": {
+      "city": "Rome"
+     }
+    }
+   },
+   {
+    "say": "non, plutôt Athènes",
+    "expect": {
+     "ctx": {
+      "city": "Athens"
+     },
+     "ent": {
+      "city": "Athens"
+     }
+    }
+   }
+  ],
+  "id": "corr-102",
+  "split": "dev"
+ },
+ {
+  "cat": "correction",
+  "turns": [
+   {
+    "say": "weather in Paris in June",
+    "expect": {
+     "ctx": {
+      "city": "Paris"
+     }
+    }
+   },
+   {
+    "say": "sorry, I meant London",
+    "expect": {
+     "ctx": {
+      "city": "London"
+     },
+     "ent": {
+      "city": "London"
+     }
+    }
+   }
+  ],
+  "id": "corr-103",
+  "split": "heldout"
+ },
+ {
+  "cat": "correction",
+  "turns": [
+   {
+    "say": "où manger à Madrid ?",
+    "expect": {
+     "ctx": {
+      "city": "Madrid"
+     }
+    }
+   },
+   {
+    "say": "en fait je parlais de Barcelone",
+    "expect": {
+     "ctx": {
+      "city": "Barcelona"
+     },
+     "ent": {
+      "city": "Barcelona"
+     }
+    }
+   }
+  ],
+  "id": "corr-104",
+  "split": "dev"
+ },
+ {
+  "cat": "correction",
+  "turns": [
+   {
+    "say": "tell me about Lisbon",
+    "expect": {
+     "ctx": {
+      "city": "Lisbon"
+     }
+    }
+   },
+   {
+    "say": "no wait, Vienna",
+    "expect": {
+     "ctx": {
+      "city": "Vienna"
+     },
+     "ent": {
+      "city": "Vienna"
+     }
+    }
+   }
+  ],
+  "id": "corr-105",
+  "split": "heldout"
+ },
+ {
+  "cat": "correction",
+  "turns": [
+   {
+    "say": "budget for Tokyo",
+    "expect": {
+     "ctx": {
+      "city": "Tokyo"
+     }
+    }
+   },
+   {
+    "say": "actually Bangkok",
+    "expect": {
+     "ctx": {
+      "city": "Bangkok"
+     },
+     "ent": {
+      "city": "Bangkok"
+     }
+    }
+   }
+  ],
+  "id": "corr-106",
+  "split": "dev"
+ },
+ {
+  "cat": "correction",
+  "turns": [
+   {
+    "say": "plan 4 days in Prague",
+    "expect": {
+     "ctx": {
+      "city": "Prague"
+     }
+    }
+   },
+   {
+    "say": "non je voulais dire Berlin",
+    "expect": {
+     "ctx": {
+      "city": "Berlin"
+     },
+     "ent": {
+      "city": "Berlin"
+     }
+    }
+   }
+  ],
+  "id": "corr-107",
+  "split": "dev"
+ },
+ {
+  "cat": "correction",
+  "turns": [
+   {
+    "say": "transport in Cairo",
+    "expect": {
+     "ctx": {
+      "city": "Cairo"
+     }
+    }
+   },
+   {
+    "say": "I meant Tunis",
+    "expect": {
+     "ctx": {
+      "city": "Tunis"
+     },
+     "ent": {
+      "city": "Tunis"
+     }
+    }
+   }
+  ],
+  "id": "corr-108",
+  "split": "heldout"
+ },
+ {
+  "cat": "correction",
+  "turns": [
+   {
+    "say": "plan 3 days in Dubai",
+    "expect": {
+     "ctx": {
+      "city": "Dubai"
+     }
+    }
+   },
+   {
+    "say": "oops, not Dubai, Istanbul",
+    "expect": {
+     "ctx": {
+      "city": "Istanbul"
+     },
+     "ent": {
+      "city": "Istanbul"
+     }
+    }
+   }
+  ],
+  "id": "corr-109",
+  "split": "dev"
+ },
+ {
+  "cat": "correction",
+  "turns": [
+   {
+    "say": "what to visit in Fes",
+    "expect": {
+     "ctx": {
+      "city": "Fès"
+     }
+    }
+   },
+   {
+    "say": "pardon, Chefchaouen",
+    "expect": {
+     "ctx": {
+      "city": "Chefchaouen"
+     },
+     "ent": {
+      "city": "Chefchaouen"
+     }
+    }
+   }
+  ],
+  "id": "corr-110",
+  "split": "heldout"
+ },
+ {
+  "cat": "correction",
+  "turns": [
+   {
+    "say": "culture in Singapore",
+    "expect": {
+     "ctx": {
+      "city": "Singapore"
+     }
+    }
+   },
+   {
+    "say": "no, Cape Town please",
+    "expect": {
+     "ctx": {
+      "city": "Cape Town"
+     },
+     "ent": {
+      "city": "Cape Town"
+     }
+    }
+   }
+  ],
+  "id": "corr-111",
+  "split": "dev"
+ },
+ {
+  "cat": "correction",
+  "turns": [
+   {
+    "say": "restaurants in Amsterdam",
+    "expect": {
+     "ctx": {
+      "city": "Amsterdam"
+     }
+    }
+   },
+   {
+    "say": "non, à Rio de Janeiro",
+    "expect": {
+     "ctx": {
+      "city": "Rio de Janeiro"
+     },
+     "ent": {
+      "city": "Rio de Janeiro"
+     }
+    }
+   }
+  ],
+  "id": "corr-112",
+  "split": "dev"
+ },
+ {
+  "cat": "correction",
+  "turns": [
+   {
+    "say": "plan 3 days in Lisbon with 600 euros",
+    "expect": {
+     "ctx": {
+      "days": 3,
+      "budget_amount": 600
+     }
+    }
+   },
+   {
+    "say": "no, 900 euros",
+    "expect": {
+     "ctx": {
+      "budget_amount": 900,
+      "city": "Lisbon"
+     }
+    }
+   }
+  ],
+  "id": "corr-113",
+  "split": "heldout"
+ },
+ {
+  "cat": "correction",
+  "turns": [
+   {
+    "say": "plan 5 jours à Rome",
+    "expect": {
+     "ctx": {
+      "days": 5
+     }
+    }
+   },
+   {
+    "say": "non, 3 jours",
+    "expect": {
+     "ctx": {
+      "days": 3,
+      "city": "Rome"
+     }
+    }
+   }
+  ],
+  "id": "corr-114",
+  "split": "dev"
+ },
+ {
+  "cat": "correction",
+  "turns": [
+   {
+    "say": "plan 3 days in Berlin in July",
+    "expect": {
+     "ctx": {
+      "city": "Berlin"
+     }
+    }
+   },
+   {
+    "say": "I said Madrid, not Berlin",
+    "expect": {
+     "ctx": {
+      "city": "Madrid"
+     }
+    }
+   }
+  ],
+  "id": "corr-115",
+  "split": "heldout"
+ },
+ {
+  "cat": "correction",
+  "turns": [
+   {
+    "say": "plan 2 days in Tunis",
+    "expect": {
+     "itinerary": true,
+     "itin_dest": "Tunis"
+    }
+   },
+   {
+    "say": "no, Cairo",
+    "expect": {
+     "itinerary": true,
+     "itin_dest": "Cairo"
+    }
+   }
+  ],
+  "id": "corr-116",
+  "split": "dev"
+ },
+ {
+  "cat": "correction",
+  "turns": [
+   {
+    "say": "how is the weather in Athens in August",
+    "expect": {
+     "ctx": {
+      "city": "Athens"
+     }
+    }
+   },
+   {
+    "say": "non, en septembre",
+    "expect": {
+     "ent": {
+      "month": 9
+     },
+     "ctx": {
+      "city": "Athens"
+     }
+    }
+   }
+  ],
+  "id": "corr-117",
+  "split": "dev"
+ },
+ {
+  "cat": "correction",
+  "turns": [
+   {
+    "say": "tell me about Vienna",
+    "expect": {}
+   },
+   {
+    "say": "no, that's wrong, I asked about Prague",
+    "expect": {
+     "ctx": {
+      "city": "Prague"
+     }
+    }
+   }
+  ],
+  "id": "corr-118",
+  "split": "heldout"
+ },
+ {
+  "cat": "correction",
+  "turns": [
+   {
+    "say": "food in Mexico City",
+    "expect": {}
+   },
+   {
+    "say": "wrong city, Bangkok",
+    "expect": {
+     "ctx": {
+      "city": "Bangkok"
+     }
+    }
+   }
+  ],
+  "id": "corr-119",
+  "split": "dev"
+ },
+ {
+  "cat": "correction",
+  "turns": [
+   {
+    "say": "plan 3 days in Paris",
+    "expect": {
+     "itinerary": true
+    }
+   },
+   {
+    "say": "not Paris, London",
+    "expect": {
+     "ctx": {
+      "city": "London"
+     }
+    }
+   }
+  ],
+  "id": "corr-120",
+  "split": "heldout"
+ },
+ {
+  "cat": "correction",
+  "turns": [
+   {
+    "say": "culture of Tokyo",
+    "expect": {}
+   },
+   {
+    "say": "je voulais Singapour",
+    "expect": {
+     "ctx": {
+      "city": "Singapore"
+     }
+    }
+   }
+  ],
+  "id": "corr-121",
+  "split": "dev"
+ },
+ {
+  "cat": "correction",
+  "turns": [
+   {
+    "say": "budget for Rome",
+    "expect": {}
+   },
+   {
+    "say": "sorry, Rio",
+    "expect": {
+     "ctx": {
+      "city": "Rio de Janeiro"
+     }
+    }
+   }
+  ],
+  "id": "corr-122",
+  "split": "dev"
+ },
+ {
+  "cat": "correction",
+  "turns": [
+   {
+    "say": "what to eat in Dubai",
+    "expect": {}
+   },
+   {
+    "say": "no no, Dubai is right but I want attractions",
+    "expect": {
+     "intent": "attractions",
+     "ctx": {
+      "city": "Dubai"
+     }
+    }
+   }
+  ],
+  "id": "corr-123",
+  "split": "heldout"
+ },
+ {
+  "cat": "correction",
+  "turns": [
+   {
+    "say": "plan 3 days in Agadir",
+    "expect": {}
+   },
+   {
+    "say": "non, Essaouira",
+    "expect": {
+     "ctx": {
+      "city": "Essaouira"
+     }
+    }
+   }
+  ],
+  "id": "corr-124",
+  "split": "dev"
+ },
+ {
+  "cat": "correction",
+  "turns": [
+   {
+    "say": "transport in London",
+    "expect": {}
+   },
+   {
+    "say": "actually I meant the weather",
+    "expect": {
+     "intent": "weather",
+     "ctx": {
+      "city": "London"
+     }
+    }
+   }
+  ],
+  "id": "corr-125",
+  "split": "heldout"
+ },
+ {
+  "cat": "multi_intent",
+  "turns": [
+   {
+    "say": "what's the weather in Rome in May and where should I eat?",
+    "expect": {
+     "reply_all": [
+      [
+       "weather",
+       "météo",
+       "°C",
+       "climate",
+       "climat",
+       "temperature",
+       "température"
+      ],
+      [
+       "restaurant",
+       "eat",
+       "cuisine",
+       "manger",
+       "food",
+       "dish",
+       "plat"
+      ]
+     ]
+    }
+   }
+  ],
+  "id": "mult-126",
+  "split": "dev"
+ },
+ {
+  "cat": "multi_intent",
+  "turns": [
+   {
+    "say": "quel temps à Lisbonne en juin et comment se déplacer ?",
+    "expect": {
+     "reply_all": [
+      [
+       "weather",
+       "météo",
+       "°C",
+       "climate",
+       "climat",
+       "temperature",
+       "température"
+      ],
+      [
+       "metro",
+       "métro",
+       "airport",
+       "aéroport",
+       "train",
+       "bus",
+       "taxi",
+       "tram",
+       "transport"
+      ]
+     ]
+    }
+   }
+  ],
+  "id": "mult-127",
+  "split": "dev"
+ },
+ {
+  "cat": "multi_intent",
+  "turns": [
+   {
+    "say": "how much does a day in Tokyo cost and what are the top sights?",
+    "expect": {
+     "reply_all": [
+      [
+       "budget",
+       "€",
+       "eur",
+       "per day",
+       "par jour",
+       "cost",
+       "coût"
+      ],
+      [
+       "visit",
+       "see",
+       "museum",
+       "musée",
+       "monument",
+       "attraction",
+       "place",
+       "lieu",
+       "visiter",
+       "voir"
+      ]
+     ]
+    }
+   }
+  ],
+  "id": "mult-128",
+  "split": "heldout"
+ },
+ {
+  "cat": "multi_intent",
+  "turns": [
+   {
+    "say": "où manger à Madrid et que visiter ?",
+    "expect": {
+     "reply_all": [
+      [
+       "restaurant",
+       "eat",
+       "cuisine",
+       "manger",
+       "food",
+       "dish",
+       "plat"
+      ],
+      [
+       "visit",
+       "see",
+       "museum",
+       "musée",
+       "monument",
+       "attraction",
+       "place",
+       "lieu",
+       "visiter",
+       "voir"
+      ]
+     ]
+    }
+   }
+  ],
+  "id": "mult-129",
+  "split": "dev"
+ },
+ {
+  "cat": "multi_intent",
+  "turns": [
+   {
+    "say": "tell me about the metro in Paris and the budget per day",
+    "expect": {
+     "reply_all": [
+      [
+       "metro",
+       "métro",
+       "airport",
+       "aéroport",
+       "train",
+       "bus",
+       "taxi",
+       "tram",
+       "transport"
+      ],
+      [
+       "budget",
+       "€",
+       "eur",
+       "per day",
+       "par jour",
+       "cost",
+       "coût"
+      ]
+     ]
+    }
+   }
+  ],
+  "id": "mult-130",
+  "split": "heldout"
+ },
+ {
+  "cat": "multi_intent",
+  "turns": [
+   {
+    "say": "weather in Prague in October, plus good restaurants",
+    "expect": {
+     "reply_all": [
+      [
+       "weather",
+       "météo",
+       "°C",
+       "climate",
+       "climat",
+       "temperature",
+       "température"
+      ],
+      [
+       "restaurant",
+       "eat",
+       "cuisine",
+       "manger",
+       "food",
+       "dish",
+       "plat"
+      ]
+     ]
+    }
+   }
+  ],
+  "id": "mult-131",
+  "split": "dev"
+ },
+ {
+  "cat": "multi_intent",
+  "turns": [
+   {
+    "say": "what to see in Vienna and how do I get there from the airport",
+    "expect": {
+     "reply_all": [
+      [
+       "visit",
+       "see",
+       "museum",
+       "musée",
+       "monument",
+       "attraction",
+       "place",
+       "lieu",
+       "visiter",
+       "voir"
+      ],
+      [
+       "metro",
+       "métro",
+       "airport",
+       "aéroport",
+       "train",
+       "bus",
+       "taxi",
+       "tram",
+       "transport"
+      ]
+     ]
+    }
+   }
+  ],
+  "id": "mult-132",
+  "split": "dev"
+ },
+ {
+  "cat": "multi_intent",
+  "turns": [
+   {
+    "say": "budget pour Athènes et météo en juillet",
+    "expect": {
+     "reply_all": [
+      [
+       "budget",
+       "€",
+       "eur",
+       "per day",
+       "par jour",
+       "cost",
+       "coût"
+      ],
+      [
+       "weather",
+       "météo",
+       "°C",
+       "climate",
+       "climat",
+       "temperature",
+       "température"
+      ]
+     ]
+    }
+   }
+  ],
+  "id": "mult-133",
+  "split": "heldout"
+ },
+ {
+  "cat": "multi_intent",
+  "turns": [
+   {
+    "say": "restaurants in Berlin and local customs please",
+    "expect": {
+     "reply_all": [
+      [
+       "restaurant",
+       "eat",
+       "cuisine",
+       "manger",
+       "food",
+       "dish",
+       "plat"
+      ],
+      [
+       "custom",
+       "etiquette",
+       "coutume",
+       "tradition",
+       "culture"
+      ]
+     ]
+    }
+   }
+  ],
+  "id": "mult-134",
+  "split": "dev"
+ },
+ {
+  "cat": "multi_intent",
+  "turns": [
+   {
+    "say": "is Dubai expensive and what's the weather in December?",
+    "expect": {
+     "reply_all": [
+      [
+       "budget",
+       "€",
+       "eur",
+       "per day",
+       "par jour",
+       "cost",
+       "coût"
+      ],
+      [
+       "weather",
+       "météo",
+       "°C",
+       "climate",
+       "climat",
+       "temperature",
+       "température"
+      ]
+     ]
+    }
+   }
+  ],
+  "id": "mult-135",
+  "split": "heldout"
+ },
+ {
+  "cat": "multi_intent",
+  "turns": [
+   {
+    "say": "monuments à Rome et où dormir ?",
+    "expect": {
+     "reply_all": [
+      [
+       "visit",
+       "see",
+       "museum",
+       "musée",
+       "monument",
+       "attraction",
+       "place",
+       "lieu",
+       "visiter",
+       "voir"
+      ],
+      [
+       "hotel",
+       "hôtel",
+       "sleep",
+       "dormir",
+       "accommodation",
+       "hébergement"
+      ]
+     ]
+    }
+   }
+  ],
+  "id": "mult-136",
+  "split": "dev"
+ },
+ {
+  "cat": "multi_intent",
+  "turns": [
+   {
+    "say": "tell me what to eat in Istanbul and how to move around",
+    "expect": {
+     "reply_all": [
+      [
+       "restaurant",
+       "eat",
+       "cuisine",
+       "manger",
+       "food",
+       "dish",
+       "plat"
+      ],
+      [
+       "metro",
+       "métro",
+       "airport",
+       "aéroport",
+       "train",
+       "bus",
+       "taxi",
+       "tram",
+       "transport"
+      ]
+     ]
+    }
+   }
+  ],
+  "id": "mult-137",
+  "split": "dev"
+ },
+ {
+  "cat": "multi_intent",
+  "turns": [
+   {
+    "say": "meteo a Barcelone en aout et que faire ?",
+    "expect": {
+     "reply_all": [
+      [
+       "weather",
+       "météo",
+       "°C",
+       "climate",
+       "climat",
+       "temperature",
+       "température"
+      ],
+      [
+       "visit",
+       "see",
+       "museum",
+       "musée",
+       "monument",
+       "attraction",
+       "place",
+       "lieu",
+       "visiter",
+       "voir"
+      ]
+     ]
+    }
+   }
+  ],
+  "id": "mult-138",
+  "split": "heldout"
+ },
+ {
+  "cat": "multi_intent",
+  "turns": [
+   {
+    "say": "how do I get around Singapore and what does it cost per day",
+    "expect": {
+     "reply_all": [
+      [
+       "metro",
+       "métro",
+       "airport",
+       "aéroport",
+       "train",
+       "bus",
+       "taxi",
+       "tram",
+       "transport"
+      ],
+      [
+       "budget",
+       "€",
+       "eur",
+       "per day",
+       "par jour",
+       "cost",
+       "coût"
+      ]
+     ]
+    }
+   }
+  ],
+  "id": "mult-139",
+  "split": "dev"
+ },
+ {
+  "cat": "multi_intent",
+  "turns": [
+   {
+    "say": "climate in Cairo in July and the must-see places",
+    "expect": {
+     "reply_all": [
+      [
+       "weather",
+       "météo",
+       "°C",
+       "climate",
+       "climat",
+       "temperature",
+       "température"
+      ],
+      [
+       "visit",
+       "see",
+       "museum",
+       "musée",
+       "monument",
+       "attraction",
+       "place",
+       "lieu",
+       "visiter",
+       "voir"
+      ]
+     ]
+    }
+   }
+  ],
+  "id": "mult-140",
+  "split": "heldout"
+ },
+ {
+  "cat": "multi_intent",
+  "turns": [
+   {
+    "say": "compare Rome and Athens and tell me the weather in May",
+    "expect": {
+     "reply_all": [
+      [
+       "rome"
+      ],
+      [
+       "athens",
+       "athènes"
+      ],
+      [
+       "weather",
+       "météo",
+       "°C",
+       "climate",
+       "climat",
+       "temperature",
+       "température"
+      ]
+     ]
+    }
+   }
+  ],
+  "id": "mult-141",
+  "split": "dev"
+ },
+ {
+  "cat": "multi_intent",
+  "turns": [
+   {
+    "say": "what to see in Amsterdam, where to eat, and how to get around",
+    "expect": {
+     "reply_all": [
+      [
+       "visit",
+       "see",
+       "museum",
+       "musée",
+       "monument",
+       "attraction",
+       "place",
+       "lieu",
+       "visiter",
+       "voir"
+      ],
+      [
+       "restaurant",
+       "eat",
+       "cuisine",
+       "manger",
+       "food",
+       "dish",
+       "plat"
+      ],
+      [
+       "metro",
+       "métro",
+       "airport",
+       "aéroport",
+       "train",
+       "bus",
+       "taxi",
+       "tram",
+       "transport"
+      ]
+     ]
+    }
+   }
+  ],
+  "id": "mult-142",
+  "split": "dev"
+ },
+ {
+  "cat": "multi_intent",
+  "turns": [
+   {
+    "say": "cuisine locale à Tunis et budget quotidien",
+    "expect": {
+     "reply_all": [
+      [
+       "restaurant",
+       "eat",
+       "cuisine",
+       "manger",
+       "food",
+       "dish",
+       "plat"
+      ],
+      [
+       "budget",
+       "€",
+       "eur",
+       "per day",
+       "par jour",
+       "cost",
+       "coût"
+      ]
+     ]
+    }
+   }
+  ],
+  "id": "mult-143",
+  "split": "heldout"
+ },
+ {
+  "cat": "multi_intent",
+  "turns": [
+   {
+    "say": "budget for London and best time to visit",
+    "expect": {
+     "reply_all": [
+      [
+       "budget",
+       "€",
+       "eur",
+       "per day",
+       "par jour",
+       "cost",
+       "coût"
+      ],
+      [
+       "best",
+       "meilleur",
+       "month",
+       "mois",
+       "season",
+       "saison"
+      ]
+     ]
+    }
+   }
+  ],
+  "id": "mult-144",
+  "split": "dev"
+ },
+ {
+  "cat": "multi_intent",
+  "turns": [
+   {
+    "say": "quels transports à Marrakech et que manger ?",
+    "expect": {
+     "reply_all": [
+      [
+       "metro",
+       "métro",
+       "airport",
+       "aéroport",
+       "train",
+       "bus",
+       "taxi",
+       "tram",
+       "transport"
+      ],
+      [
+       "restaurant",
+       "eat",
+       "cuisine",
+       "manger",
+       "food",
+       "dish",
+       "plat"
+      ]
+     ]
+    }
+   }
+  ],
+  "id": "mult-145",
+  "split": "heldout"
+ },
+ {
+  "cat": "multi_intent",
+  "turns": [
+   {
+    "say": "weather in Lisbon in March and plan 3 days there",
+    "expect": {
+     "reply_all": [
+      [
+       "weather",
+       "météo",
+       "°C",
+       "climate",
+       "climat",
+       "temperature",
+       "température"
+      ],
+      [
+       "day",
+       "jour"
+      ]
+     ]
+    }
+   }
+  ],
+  "id": "mult-146",
+  "split": "dev"
+ },
+ {
+  "cat": "multi_intent",
+  "turns": [
+   {
+    "say": "tell me about Chefchaouen and its weather in April",
+    "expect": {
+     "reply_all": [
+      [
+       "chefchaouen"
+      ],
+      [
+       "weather",
+       "météo",
+       "°C",
+       "climate",
+       "climat",
+       "temperature",
+       "température"
+      ]
+     ]
+    }
+   }
+  ],
+  "id": "mult-147",
+  "split": "dev"
+ },
+ {
+  "cat": "multi_intent",
+  "turns": [
+   {
+    "say": "customs in Bangkok and street food",
+    "expect": {
+     "reply_all": [
+      [
+       "custom",
+       "etiquette",
+       "culture",
+       "coutume"
+      ],
+      [
+       "restaurant",
+       "eat",
+       "cuisine",
+       "manger",
+       "food",
+       "dish",
+       "plat"
+      ]
+     ]
+    }
+   }
+  ],
+  "id": "mult-148",
+  "split": "heldout"
+ },
+ {
+  "cat": "multi_intent",
+  "turns": [
+   {
+    "say": "hi, plan 3 days in Prague",
+    "expect": {
+     "reply_all": [
+      [
+       "prague"
+      ]
+     ]
+    }
+   }
+  ],
+  "id": "mult-149",
+  "split": "dev"
+ },
+ {
+  "cat": "multi_intent",
+  "turns": [
+   {
+    "say": "thanks! now what's the weather in Tokyo in March?",
+    "expect": {
+     "reply_all": [
+      [
+       "weather",
+       "météo",
+       "°C",
+       "climate",
+       "climat",
+       "temperature",
+       "température"
+      ]
+     ]
+    }
+   }
+  ],
+  "id": "mult-150",
+  "split": "heldout"
+ },
+ {
+  "cat": "unknown_city",
+  "turns": [
+   {
+    "say": "tell me about Narnia",
+    "expect": {
+     "reply_any": [
+      "database",
+      "base de données",
+      "don't have",
+      "do not have",
+      "pas de données",
+      "n'ai pas",
+      "no data",
+      "not in my",
+      "pas dans ma",
+      "dans ma base",
+      "my database",
+      "pas (encore)",
+      "(yet)",
+      "unknown",
+      "inconnu",
+      "don't know",
+      "ne connais pas"
+     ],
+     "itinerary": false,
+     "reply_none": [
+      "Colosseum",
+      "Eiffel"
+     ],
+     "ctx": {
+      "city": null
+     }
+    }
+   }
+  ],
+  "id": "unkn-151",
+  "split": "dev"
+ },
+ {
+  "cat": "unknown_city",
+  "turns": [
+   {
+    "say": "plan 3 days in Atlantis",
+    "expect": {
+     "reply_any": [
+      "database",
+      "base de données",
+      "don't have",
+      "do not have",
+      "pas de données",
+      "n'ai pas",
+      "no data",
+      "not in my",
+      "pas dans ma",
+      "dans ma base",
+      "my database",
+      "pas (encore)",
+      "(yet)",
+      "unknown",
+      "inconnu",
+      "don't know",
+      "ne connais pas"
+     ],
+     "itinerary": false,
+     "reply_none": [
+      "Colosseum",
+      "Eiffel"
+     ],
+     "ctx": {
+      "city": null
+     }
+    }
+   }
+  ],
+  "id": "unkn-152",
+  "split": "dev"
+ },
+ {
+  "cat": "unknown_city",
+  "turns": [
+   {
+    "say": "what to see in Wakanda",
+    "expect": {
+     "reply_any": [
+      "database",
+      "base de données",
+      "don't have",
+      "do not have",
+      "pas de données",
+      "n'ai pas",
+      "no data",
+      "not in my",
+      "pas dans ma",
+      "dans ma base",
+      "my database",
+      "pas (encore)",
+      "(yet)",
+      "unknown",
+      "inconnu",
+      "don't know",
+      "ne connais pas"
+     ],
+     "itinerary": false,
+     "reply_none": [
+      "Colosseum",
+      "Eiffel"
+     ],
+     "ctx": {
+      "city": null
+     }
+    }
+   }
+  ],
+  "id": "unkn-153",
+  "split": "heldout"
+ },
+ {
+  "cat": "unknown_city",
+  "turns": [
+   {
+    "say": "où manger à Poudlard ?",
+    "expect": {
+     "reply_any": [
+      "database",
+      "base de données",
+      "don't have",
+      "do not have",
+      "pas de données",
+      "n'ai pas",
+      "no data",
+      "not in my",
+      "pas dans ma",
+      "dans ma base",
+      "my database",
+      "pas (encore)",
+      "(yet)",
+      "unknown",
+      "inconnu",
+      "don't know",
+      "ne connais pas"
+     ],
+     "itinerary": false,
+     "reply_none": [
+      "Colosseum",
+      "Eiffel"
+     ],
+     "ctx": {
+      "city": null
+     }
+    }
+   }
+  ],
+  "id": "unkn-154",
+  "split": "dev"
+ },
+ {
+  "cat": "unknown_city",
+  "turns": [
+   {
+    "say": "weather in Gotham in May",
+    "expect": {
+     "reply_any": [
+      "database",
+      "base de données",
+      "don't have",
+      "do not have",
+      "pas de données",
+      "n'ai pas",
+      "no data",
+      "not in my",
+      "pas dans ma",
+      "dans ma base",
+      "my database",
+      "pas (encore)",
+      "(yet)",
+      "unknown",
+      "inconnu",
+      "don't know",
+      "ne connais pas"
+     ],
+     "itinerary": false,
+     "reply_none": [
+      "Colosseum",
+      "Eiffel"
+     ],
+     "ctx": {
+      "city": null
+     }
+    }
+   }
+  ],
+  "id": "unkn-155",
+  "split": "heldout"
+ },
+ {
+  "cat": "unknown_city",
+  "turns": [
+   {
+    "say": "budget for Mordor",
+    "expect": {
+     "reply_any": [
+      "database",
+      "base de données",
+      "don't have",
+      "do not have",
+      "pas de données",
+      "n'ai pas",
+      "no data",
+      "not in my",
+      "pas dans ma",
+      "dans ma base",
+      "my database",
+      "pas (encore)",
+      "(yet)",
+      "unknown",
+      "inconnu",
+      "don't know",
+      "ne connais pas"
+     ],
+     "itinerary": false,
+     "reply_none": [
+      "Colosseum",
+      "Eiffel"
+     ],
+     "ctx": {
+      "city": null
+     }
+    }
+   }
+  ],
+  "id": "unkn-156",
+  "split": "dev"
+ },
+ {
+  "cat": "unknown_city",
+  "turns": [
+   {
+    "say": "parle-moi de Eldorado",
+    "expect": {
+     "reply_any": [
+      "database",
+      "base de données",
+      "don't have",
+      "do not have",
+      "pas de données",
+      "n'ai pas",
+      "no data",
+      "not in my",
+      "pas dans ma",
+      "dans ma base",
+      "my database",
+      "pas (encore)",
+      "(yet)",
+      "unknown",
+      "inconnu",
+      "don't know",
+      "ne connais pas"
+     ],
+     "itinerary": false,
+     "reply_none": [
+      "Colosseum",
+      "Eiffel"
+     ],
+     "ctx": {
+      "city": null
+     }
+    }
+   }
+  ],
+  "id": "unkn-157",
+  "split": "dev"
+ },
+ {
+  "cat": "unknown_city",
+  "turns": [
+   {
+    "say": "plan 5 jours à Neverland",
+    "expect": {
+     "reply_any": [
+      "database",
+      "base de données",
+      "don't have",
+      "do not have",
+      "pas de données",
+      "n'ai pas",
+      "no data",
+      "not in my",
+      "pas dans ma",
+      "dans ma base",
+      "my database",
+      "pas (encore)",
+      "(yet)",
+      "unknown",
+      "inconnu",
+      "don't know",
+      "ne connais pas"
+     ],
+     "itinerary": false,
+     "reply_none": [
+      "Colosseum",
+      "Eiffel"
+     ],
+     "ctx": {
+      "city": null
+     }
+    }
+   }
+  ],
+  "id": "unkn-158",
+  "split": "heldout"
+ },
+ {
+  "cat": "unknown_city",
+  "turns": [
+   {
+    "say": "transport in Hogsmeade",
+    "expect": {
+     "reply_any": [
+      "database",
+      "base de données",
+      "don't have",
+      "do not have",
+      "pas de données",
+      "n'ai pas",
+      "no data",
+      "not in my",
+      "pas dans ma",
+      "dans ma base",
+      "my database",
+      "pas (encore)",
+      "(yet)",
+      "unknown",
+      "inconnu",
+      "don't know",
+      "ne connais pas"
+     ],
+     "itinerary": false,
+     "reply_none": [
+      "Colosseum",
+      "Eiffel"
+     ],
+     "ctx": {
+      "city": null
+     }
+    }
+   }
+  ],
+  "id": "unkn-159",
+  "split": "dev"
+ },
+ {
+  "cat": "unknown_city",
+  "turns": [
+   {
+    "say": "tell me about Springfield",
+    "expect": {
+     "reply_any": [
+      "database",
+      "base de données",
+      "don't have",
+      "do not have",
+      "pas de données",
+      "n'ai pas",
+      "no data",
+      "not in my",
+      "pas dans ma",
+      "dans ma base",
+      "my database",
+      "pas (encore)",
+      "(yet)",
+      "unknown",
+      "inconnu",
+      "don't know",
+      "ne connais pas"
+     ],
+     "itinerary": false,
+     "reply_none": [
+      "Colosseum",
+      "Eiffel"
+     ],
+     "ctx": {
+      "city": null
+     }
+    }
+   }
+  ],
+  "id": "unkn-160",
+  "split": "heldout"
+ },
+ {
+  "cat": "unknown_city",
+  "turns": [
+   {
+    "say": "what to visit in Zubrowka",
+    "expect": {
+     "reply_any": [
+      "database",
+      "base de données",
+      "don't have",
+      "do not have",
+      "pas de données",
+      "n'ai pas",
+      "no data",
+      "not in my",
+      "pas dans ma",
+      "dans ma base",
+      "my database",
+      "pas (encore)",
+      "(yet)",
+      "unknown",
+      "inconnu",
+      "don't know",
+      "ne connais pas"
+     ],
+     "itinerary": false,
+     "reply_none": [
+      "Colosseum",
+      "Eiffel"
+     ],
+     "ctx": {
+      "city": null
+     }
+    }
+   }
+  ],
+  "id": "unkn-161",
+  "split": "dev"
+ },
+ {
+  "cat": "unknown_city",
+  "turns": [
+   {
+    "say": "culture in Narnialand",
+    "expect": {
+     "reply_any": [
+      "database",
+      "base de données",
+      "don't have",
+      "do not have",
+      "pas de données",
+      "n'ai pas",
+      "no data",
+      "not in my",
+      "pas dans ma",
+      "dans ma base",
+      "my database",
+      "pas (encore)",
+      "(yet)",
+      "unknown",
+      "inconnu",
+      "don't know",
+      "ne connais pas"
+     ],
+     "itinerary": false,
+     "reply_none": [
+      "Colosseum",
+      "Eiffel"
+     ],
+     "ctx": {
+      "city": null
+     }
+    }
+   }
+  ],
+  "id": "unkn-162",
+  "split": "dev"
+ },
+ {
+  "cat": "unknown_city",
+  "turns": [
+   {
+    "say": "restaurants in Xanadu",
+    "expect": {
+     "reply_any": [
+      "database",
+      "base de données",
+      "don't have",
+      "do not have",
+      "pas de données",
+      "n'ai pas",
+      "no data",
+      "not in my",
+      "pas dans ma",
+      "dans ma base",
+      "my database",
+      "pas (encore)",
+      "(yet)",
+      "unknown",
+      "inconnu",
+      "don't know",
+      "ne connais pas"
+     ],
+     "itinerary": false,
+     "reply_none": [
+      "Colosseum",
+      "Eiffel"
+     ],
+     "ctx": {
+      "city": null
+     }
+    }
+   }
+  ],
+  "id": "unkn-163",
+  "split": "heldout"
+ },
+ {
+  "cat": "unknown_city",
+  "turns": [
+   {
+    "say": "info sur Brocéliande",
+    "expect": {
+     "reply_any": [
+      "database",
+      "base de données",
+      "don't have",
+      "do not have",
+      "pas de données",
+      "n'ai pas",
+      "no data",
+      "not in my",
+      "pas dans ma",
+      "dans ma base",
+      "my database",
+      "pas (encore)",
+      "(yet)",
+      "unknown",
+      "inconnu",
+      "don't know",
+      "ne connais pas"
+     ],
+     "itinerary": false,
+     "reply_none": [
+      "Colosseum",
+      "Eiffel"
+     ],
+     "ctx": {
+      "city": null
+     }
+    }
+   }
+  ],
+  "id": "unkn-164",
+  "split": "dev"
+ },
+ {
+  "cat": "unknown_city",
+  "turns": [
+   {
+    "say": "plan 2 days in Shangri-La",
+    "expect": {
+     "reply_any": [
+      "database",
+      "base de données",
+      "don't have",
+      "do not have",
+      "pas de données",
+      "n'ai pas",
+      "no data",
+      "not in my",
+      "pas dans ma",
+      "dans ma base",
+      "my database",
+      "pas (encore)",
+      "(yet)",
+      "unknown",
+      "inconnu",
+      "don't know",
+      "ne connais pas"
+     ],
+     "itinerary": false,
+     "reply_none": [
+      "Colosseum",
+      "Eiffel"
+     ],
+     "ctx": {
+      "city": null
+     }
+    }
+   }
+  ],
+  "id": "unkn-165",
+  "split": "heldout"
+ },
+ {
+  "cat": "unknown_city",
+  "turns": [
+   {
+    "say": "météo à Atlantide",
+    "expect": {
+     "reply_any": [
+      "database",
+      "base de données",
+      "don't have",
+      "do not have",
+      "pas de données",
+      "n'ai pas",
+      "no data",
+      "not in my",
+      "pas dans ma",
+      "dans ma base",
+      "my database",
+      "pas (encore)",
+      "(yet)",
+      "unknown",
+      "inconnu",
+      "don't know",
+      "ne connais pas"
+     ],
+     "itinerary": false,
+     "reply_none": [
+      "Colosseum",
+      "Eiffel"
+     ],
+     "ctx": {
+      "city": null
+     }
+    }
+   }
+  ],
+  "id": "unkn-166",
+  "split": "dev"
+ },
+ {
+  "cat": "unknown_city",
+  "turns": [
+   {
+    "say": "tell me about Lilliput",
+    "expect": {
+     "reply_any": [
+      "database",
+      "base de données",
+      "don't have",
+      "do not have",
+      "pas de données",
+      "n'ai pas",
+      "no data",
+      "not in my",
+      "pas dans ma",
+      "dans ma base",
+      "my database",
+      "pas (encore)",
+      "(yet)",
+      "unknown",
+      "inconnu",
+      "don't know",
+      "ne connais pas"
+     ],
+     "itinerary": false,
+     "reply_none": [
+      "Colosseum",
+      "Eiffel"
+     ],
+     "ctx": {
+      "city": null
+     }
+    }
+   }
+  ],
+  "id": "unkn-167",
+  "split": "dev"
+ },
+ {
+  "cat": "unknown_city",
+  "turns": [
+   {
+    "say": "how to get around in Lapland City",
+    "expect": {
+     "reply_any": [
+      "database",
+      "base de données",
+      "don't have",
+      "do not have",
+      "pas de données",
+      "n'ai pas",
+      "no data",
+      "not in my",
+      "pas dans ma",
+      "dans ma base",
+      "my database",
+      "pas (encore)",
+      "(yet)",
+      "unknown",
+      "inconnu",
+      "don't know",
+      "ne connais pas"
+     ],
+     "itinerary": false,
+     "reply_none": [
+      "Colosseum",
+      "Eiffel"
+     ],
+     "ctx": {
+      "city": null
+     }
+    }
+   }
+  ],
+  "id": "unkn-168",
+  "split": "heldout"
+ },
+ {
+  "cat": "unknown_city",
+  "turns": [
+   {
+    "say": "plan 3 days in Zxqvtown",
+    "expect": {
+     "reply_any": [
+      "database",
+      "base de données",
+      "don't have",
+      "do not have",
+      "pas de données",
+      "n'ai pas",
+      "no data",
+      "not in my",
+      "pas dans ma",
+      "dans ma base",
+      "my database",
+      "pas (encore)",
+      "(yet)",
+      "unknown",
+      "inconnu",
+      "don't know",
+      "ne connais pas"
+     ],
+     "itinerary": false,
+     "reply_none": [
+      "Colosseum",
+      "Eiffel"
+     ],
+     "ctx": {
+      "city": null
+     }
+    }
+   }
+  ],
+  "id": "unkn-169",
+  "split": "dev"
+ },
+ {
+  "cat": "unknown_city",
+  "turns": [
+   {
+    "say": "what to eat in Blorptown",
+    "expect": {
+     "reply_any": [
+      "database",
+      "base de données",
+      "don't have",
+      "do not have",
+      "pas de données",
+      "n'ai pas",
+      "no data",
+      "not in my",
+      "pas dans ma",
+      "dans ma base",
+      "my database",
+      "pas (encore)",
+      "(yet)",
+      "unknown",
+      "inconnu",
+      "don't know",
+      "ne connais pas"
+     ],
+     "itinerary": false,
+     "reply_none": [
+      "Colosseum",
+      "Eiffel"
+     ],
+     "ctx": {
+      "city": null
+     }
+    }
+   }
+  ],
+  "id": "unkn-170",
+  "split": "heldout"
+ },
+ {
+  "cat": "impossible_budget",
+  "turns": [
+   {
+    "say": "plan 7 days in Tokyo for 50 euros",
+    "expect": {
+     "reply_any": [
+      "low",
+      "tight",
+      "bas",
+      "serré",
+      "insufficient",
+      "insuffisant",
+      "not enough",
+      "pas assez",
+      "minimum",
+      "unrealistic",
+      "irréaliste",
+      "estimate",
+      "estimation",
+      "limit"
+     ]
+    }
+   }
+  ],
+  "id": "impo-171",
+  "split": "dev"
+ },
+ {
+  "cat": "impossible_budget",
+  "turns": [
+   {
+    "say": "prépare 10 jours à Dubaï avec 100 euros",
+    "expect": {
+     "reply_any": [
+      "low",
+      "tight",
+      "bas",
+      "serré",
+      "insufficient",
+      "insuffisant",
+      "not enough",
+      "pas assez",
+      "minimum",
+      "unrealistic",
+      "irréaliste",
+      "estimate",
+      "estimation",
+      "limit"
+     ]
+    }
+   }
+  ],
+  "id": "impo-172",
+  "split": "dev"
+ },
+ {
+  "cat": "impossible_budget",
+  "turns": [
+   {
+    "say": "plan 5 days in New York with a budget of 30 dollars",
+    "expect": {
+     "reply_any": [
+      "low",
+      "tight",
+      "bas",
+      "serré",
+      "insufficient",
+      "insuffisant",
+      "not enough",
+      "pas assez",
+      "minimum",
+      "unrealistic",
+      "irréaliste",
+      "estimate",
+      "estimation",
+      "limit"
+     ]
+    }
+   }
+  ],
+  "id": "impo-173",
+  "split": "heldout"
+ },
+ {
+  "cat": "impossible_budget",
+  "turns": [
+   {
+    "say": "plan 14 days in Paris for 200 euros",
+    "expect": {
+     "reply_any": [
+      "low",
+      "tight",
+      "bas",
+      "serré",
+      "insufficient",
+      "insuffisant",
+      "not enough",
+      "pas assez",
+      "minimum",
+      "unrealistic",
+      "irréaliste",
+      "estimate",
+      "estimation",
+      "limit"
+     ]
+    }
+   }
+  ],
+  "id": "impo-174",
+  "split": "dev"
+ },
+ {
+  "cat": "impossible_budget",
+  "turns": [
+   {
+    "say": "plan 3 days in Singapore with 20 euros",
+    "expect": {
+     "reply_any": [
+      "low",
+      "tight",
+      "bas",
+      "serré",
+      "insufficient",
+      "insuffisant",
+      "not enough",
+      "pas assez",
+      "minimum",
+      "unrealistic",
+      "irréaliste",
+      "estimate",
+      "estimation",
+      "limit"
+     ]
+    }
+   }
+  ],
+  "id": "impo-175",
+  "split": "heldout"
+ },
+ {
+  "cat": "impossible_budget",
+  "turns": [
+   {
+    "say": "7 jours à Londres avec 80 euros",
+    "expect": {
+     "reply_any": [
+      "low",
+      "tight",
+      "bas",
+      "serré",
+      "insufficient",
+      "insuffisant",
+      "not enough",
+      "pas assez",
+      "minimum",
+      "unrealistic",
+      "irréaliste",
+      "estimate",
+      "estimation",
+      "limit"
+     ]
+    }
+   }
+  ],
+  "id": "impo-176",
+  "split": "dev"
+ },
+ {
+  "cat": "impossible_budget",
+  "turns": [
+   {
+    "say": "plan 4 days in Rome for 15 euros total",
+    "expect": {
+     "reply_any": [
+      "low",
+      "tight",
+      "bas",
+      "serré",
+      "insufficient",
+      "insuffisant",
+      "not enough",
+      "pas assez",
+      "minimum",
+      "unrealistic",
+      "irréaliste",
+      "estimate",
+      "estimation",
+      "limit"
+     ]
+    }
+   }
+  ],
+  "id": "impo-177",
+  "split": "dev"
+ },
+ {
+  "cat": "impossible_budget",
+  "turns": [
+   {
+    "say": "plan 10 days in Tokyo, 100 MAD",
+    "expect": {
+     "reply_any": [
+      "low",
+      "tight",
+      "bas",
+      "serré",
+      "insufficient",
+      "insuffisant",
+      "not enough",
+      "pas assez",
+      "minimum",
+      "unrealistic",
+      "irréaliste",
+      "estimate",
+      "estimation",
+      "limit"
+     ]
+    }
+   }
+  ],
+  "id": "impo-178",
+  "split": "heldout"
+ },
+ {
+  "cat": "impossible_budget",
+  "turns": [
+   {
+    "say": "5 jours à Zurich pour 10 euros",
+    "expect": {
+     "reply_any": [
+      "low",
+      "tight",
+      "bas",
+      "serré",
+      "insufficient",
+      "insuffisant",
+      "not enough",
+      "pas assez",
+      "minimum",
+      "unrealistic",
+      "irréaliste",
+      "estimate",
+      "estimation",
+      "limit"
+     ]
+    }
+   }
+  ],
+  "id": "impo-179",
+  "split": "dev"
+ },
+ {
+  "cat": "impossible_budget",
+  "turns": [
+   {
+    "say": "plan 2 days in Dubai with 5 euros",
+    "expect": {
+     "reply_any": [
+      "low",
+      "tight",
+      "bas",
+      "serré",
+      "insufficient",
+      "insuffisant",
+      "not enough",
+      "pas assez",
+      "minimum",
+      "unrealistic",
+      "irréaliste",
+      "estimate",
+      "estimation",
+      "limit"
+     ]
+    }
+   }
+  ],
+  "id": "impo-180",
+  "split": "heldout"
+ },
+ {
+  "cat": "impossible_budget",
+  "turns": [
+   {
+    "say": "plan 30 days in Paris for 300 euros",
+    "expect": {
+     "reply_any": [
+      "low",
+      "tight",
+      "bas",
+      "serré",
+      "insufficient",
+      "insuffisant",
+      "not enough",
+      "pas assez",
+      "minimum",
+      "unrealistic",
+      "irréaliste",
+      "estimate",
+      "estimation",
+      "limit"
+     ]
+    }
+   }
+  ],
+  "id": "impo-181",
+  "split": "dev"
+ },
+ {
+  "cat": "impossible_budget",
+  "turns": [
+   {
+    "say": "plan 7 days in Amsterdam for 60 euros",
+    "expect": {
+     "reply_any": [
+      "low",
+      "tight",
+      "bas",
+      "serré",
+      "insufficient",
+      "insuffisant",
+      "not enough",
+      "pas assez",
+      "minimum",
+      "unrealistic",
+      "irréaliste",
+      "estimate",
+      "estimation",
+      "limit"
+     ]
+    }
+   }
+  ],
+  "id": "impo-182",
+  "split": "dev"
+ },
+ {
+  "cat": "impossible_budget",
+  "turns": [
+   {
+    "say": "6 jours à New York avec 50 dh",
+    "expect": {
+     "reply_any": [
+      "low",
+      "tight",
+      "bas",
+      "serré",
+      "insufficient",
+      "insuffisant",
+      "not enough",
+      "pas assez",
+      "minimum",
+      "unrealistic",
+      "irréaliste",
+      "estimate",
+      "estimation",
+      "limit"
+     ]
+    }
+   }
+  ],
+  "id": "impo-183",
+  "split": "heldout"
+ },
+ {
+  "cat": "impossible_budget",
+  "turns": [
+   {
+    "say": "plan 9 days in Sydney for 40 euros",
+    "expect": {
+     "reply_any": [
+      "low",
+      "tight",
+      "bas",
+      "serré",
+      "insufficient",
+      "insuffisant",
+      "not enough",
+      "pas assez",
+      "minimum",
+      "unrealistic",
+      "irréaliste",
+      "estimate",
+      "estimation",
+      "limit"
+     ]
+    }
+   }
+  ],
+  "id": "impo-184",
+  "split": "dev"
+ },
+ {
+  "cat": "impossible_budget",
+  "turns": [
+   {
+    "say": "plan 5 days in Barcelona with 1 euro",
+    "expect": {
+     "reply_any": [
+      "low",
+      "tight",
+      "bas",
+      "serré",
+      "insufficient",
+      "insuffisant",
+      "not enough",
+      "pas assez",
+      "minimum",
+      "unrealistic",
+      "irréaliste",
+      "estimate",
+      "estimation",
+      "limit"
+     ]
+    }
+   }
+  ],
+  "id": "impo-185",
+  "split": "heldout"
+ },
+ {
+  "cat": "impossible_budget",
+  "turns": [
+   {
+    "say": "plan 3 days in Marrakech for 5 dh",
+    "expect": {
+     "reply_any": [
+      "low",
+      "tight",
+      "bas",
+      "serré",
+      "insufficient",
+      "insuffisant",
+      "not enough",
+      "pas assez",
+      "minimum",
+      "unrealistic",
+      "irréaliste",
+      "estimate",
+      "estimation",
+      "limit"
+     ]
+    }
+   }
+  ],
+  "id": "impo-186",
+  "split": "dev"
+ },
+ {
+  "cat": "impossible_budget",
+  "turns": [
+   {
+    "say": "plan 8 days in Bangkok with 20 euros",
+    "expect": {
+     "reply_any": [
+      "low",
+      "tight",
+      "bas",
+      "serré",
+      "insufficient",
+      "insuffisant",
+      "not enough",
+      "pas assez",
+      "minimum",
+      "unrealistic",
+      "irréaliste",
+      "estimate",
+      "estimation",
+      "limit"
+     ]
+    }
+   }
+  ],
+  "id": "impo-187",
+  "split": "dev"
+ },
+ {
+  "cat": "impossible_budget",
+  "turns": [
+   {
+    "say": "plan 4 days in Cairo for 0 euros",
+    "expect": {
+     "reply_any": [
+      "low",
+      "tight",
+      "bas",
+      "serré",
+      "insufficient",
+      "insuffisant",
+      "not enough",
+      "pas assez",
+      "minimum",
+      "unrealistic",
+      "irréaliste",
+      "estimate",
+      "estimation",
+      "limit"
+     ]
+    }
+   }
+  ],
+  "id": "impo-188",
+  "split": "heldout"
+ },
+ {
+  "cat": "impossible_budget",
+  "turns": [
+   {
+    "say": "plan 12 days in Rio de Janeiro for 90 euros",
+    "expect": {
+     "reply_any": [
+      "low",
+      "tight",
+      "bas",
+      "serré",
+      "insufficient",
+      "insuffisant",
+      "not enough",
+      "pas assez",
+      "minimum",
+      "unrealistic",
+      "irréaliste",
+      "estimate",
+      "estimation",
+      "limit"
+     ]
+    }
+   }
+  ],
+  "id": "impo-189",
+  "split": "dev"
+ },
+ {
+  "cat": "impossible_budget",
+  "turns": [
+   {
+    "say": "plan 6 days in Cape Town for 25 euros",
+    "expect": {
+     "reply_any": [
+      "low",
+      "tight",
+      "bas",
+      "serré",
+      "insufficient",
+      "insuffisant",
+      "not enough",
+      "pas assez",
+      "minimum",
+      "unrealistic",
+      "irréaliste",
+      "estimate",
+      "estimation",
+      "limit"
+     ]
+    }
+   }
+  ],
+  "id": "impo-190",
+  "split": "heldout"
+ },
+ {
+  "cat": "itinerary_edit",
+  "turns": [
+   {
+    "say": "plan 3 days in Marrakech",
+    "expect": {
+     "itinerary": true,
+     "itin_days": 3
+    }
+   },
+   {
+    "say": "add one more day",
+    "expect": {
+     "itin_days": 4
+    }
+   }
+  ],
+  "id": "itin-191",
+  "split": "dev"
+ },
+ {
+  "cat": "itinerary_edit",
+  "turns": [
+   {
+    "say": "plan 3 days in Marrakech",
+    "expect": {
+     "itinerary": true
+    }
+   },
+   {
+    "say": "make it cheaper",
+    "expect": {
+     "itinerary": true,
+     "reply_none": [
+      "pas compris",
+      "didn't understand"
+     ]
+    }
+   }
+  ],
+  "id": "itin-192",
+  "split": "dev"
+ },
+ {
+  "cat": "itinerary_edit",
+  "turns": [
+   {
+    "say": "plan 4 days in Rome",
+    "expect": {
+     "itinerary": true,
+     "itin_days": 4
+    }
+   },
+   {
+    "say": "add one more day",
+    "expect": {
+     "itin_days": 5
+    }
+   }
+  ],
+  "id": "itin-193",
+  "split": "heldout"
+ },
+ {
+  "cat": "itinerary_edit",
+  "turns": [
+   {
+    "say": "plan 4 days in Rome",
+    "expect": {
+     "itinerary": true
+    }
+   },
+   {
+    "say": "make it cheaper",
+    "expect": {
+     "itinerary": true,
+     "reply_none": [
+      "pas compris",
+      "didn't understand"
+     ]
+    }
+   }
+  ],
+  "id": "itin-194",
+  "split": "dev"
+ },
+ {
+  "cat": "itinerary_edit",
+  "turns": [
+   {
+    "say": "plan 3 days in Lisbon",
+    "expect": {
+     "itinerary": true,
+     "itin_days": 3
+    }
+   },
+   {
+    "say": "add one more day",
+    "expect": {
+     "itin_days": 4
+    }
+   }
+  ],
+  "id": "itin-195",
+  "split": "heldout"
+ },
+ {
+  "cat": "itinerary_edit",
+  "turns": [
+   {
+    "say": "plan 3 days in Lisbon",
+    "expect": {
+     "itinerary": true
+    }
+   },
+   {
+    "say": "make it cheaper",
+    "expect": {
+     "itinerary": true,
+     "reply_none": [
+      "pas compris",
+      "didn't understand"
+     ]
+    }
+   }
+  ],
+  "id": "itin-196",
+  "split": "dev"
+ },
+ {
+  "cat": "itinerary_edit",
+  "turns": [
+   {
+    "say": "plan 3 days in Tokyo",
+    "expect": {
+     "itinerary": true,
+     "itin_days": 3
+    }
+   },
+   {
+    "say": "add one more day",
+    "expect": {
+     "itin_days": 4
+    }
+   }
+  ],
+  "id": "itin-197",
+  "split": "dev"
+ },
+ {
+  "cat": "itinerary_edit",
+  "turns": [
+   {
+    "say": "plan 3 days in Tokyo",
+    "expect": {
+     "itinerary": true
+    }
+   },
+   {
+    "say": "make it cheaper",
+    "expect": {
+     "itinerary": true,
+     "reply_none": [
+      "pas compris",
+      "didn't understand"
+     ]
+    }
+   }
+  ],
+  "id": "itin-198",
+  "split": "heldout"
+ },
+ {
+  "cat": "itinerary_edit",
+  "turns": [
+   {
+    "say": "plan 4 days in Prague",
+    "expect": {
+     "itinerary": true,
+     "itin_days": 4
+    }
+   },
+   {
+    "say": "add one more day",
+    "expect": {
+     "itin_days": 5
+    }
+   }
+  ],
+  "id": "itin-199",
+  "split": "dev"
+ },
+ {
+  "cat": "itinerary_edit",
+  "turns": [
+   {
+    "say": "plan 4 days in Prague",
+    "expect": {
+     "itinerary": true
+    }
+   },
+   {
+    "say": "make it cheaper",
+    "expect": {
+     "itinerary": true,
+     "reply_none": [
+      "pas compris",
+      "didn't understand"
+     ]
+    }
+   }
+  ],
+  "id": "itin-200",
+  "split": "heldout"
+ },
+ {
+  "cat": "itinerary_edit",
+  "turns": [
+   {
+    "say": "plan 3 days in Istanbul",
+    "expect": {
+     "itinerary": true,
+     "itin_days": 3
+    }
+   },
+   {
+    "say": "add one more day",
+    "expect": {
+     "itin_days": 4
+    }
+   }
+  ],
+  "id": "itin-201",
+  "split": "dev"
+ },
+ {
+  "cat": "itinerary_edit",
+  "turns": [
+   {
+    "say": "plan 3 days in Istanbul",
+    "expect": {
+     "itinerary": true
+    }
+   },
+   {
+    "say": "make it cheaper",
+    "expect": {
+     "itinerary": true,
+     "reply_none": [
+      "pas compris",
+      "didn't understand"
+     ]
+    }
+   }
+  ],
+  "id": "itin-202",
+  "split": "dev"
+ },
+ {
+  "cat": "itinerary_edit",
+  "turns": [
+   {
+    "say": "plan 3 days in Madrid",
+    "expect": {
+     "itinerary": true,
+     "itin_days": 3
+    }
+   },
+   {
+    "say": "add one more day",
+    "expect": {
+     "itin_days": 4
+    }
+   }
+  ],
+  "id": "itin-203",
+  "split": "heldout"
+ },
+ {
+  "cat": "itinerary_edit",
+  "turns": [
+   {
+    "say": "plan 3 days in Madrid",
+    "expect": {
+     "itinerary": true
+    }
+   },
+   {
+    "say": "make it cheaper",
+    "expect": {
+     "itinerary": true,
+     "reply_none": [
+      "pas compris",
+      "didn't understand"
+     ]
+    }
+   }
+  ],
+  "id": "itin-204",
+  "split": "dev"
+ },
+ {
+  "cat": "itinerary_edit",
+  "turns": [
+   {
+    "say": "plan 3 days in Vienna",
+    "expect": {
+     "itinerary": true,
+     "itin_days": 3
+    }
+   },
+   {
+    "say": "add one more day",
+    "expect": {
+     "itin_days": 4
+    }
+   }
+  ],
+  "id": "itin-205",
+  "split": "heldout"
+ },
+ {
+  "cat": "itinerary_edit",
+  "turns": [
+   {
+    "say": "plan 3 days in Vienna",
+    "expect": {
+     "itinerary": true
+    }
+   },
+   {
+    "say": "make it cheaper",
+    "expect": {
+     "itinerary": true,
+     "reply_none": [
+      "pas compris",
+      "didn't understand"
+     ]
+    }
+   }
+  ],
+  "id": "itin-206",
+  "split": "dev"
+ },
+ {
+  "cat": "itinerary_edit",
+  "turns": [
+   {
+    "say": "plan 3 days in Berlin",
+    "expect": {
+     "itinerary": true
+    }
+   },
+   {
+    "say": "make day 2 more relaxed",
+    "expect": {
+     "unchanged_days": [
+      1,
+      3
+     ]
+    }
+   }
+  ],
+  "id": "itin-207",
+  "split": "dev"
+ },
+ {
+  "cat": "itinerary_edit",
+  "turns": [
+   {
+    "say": "plan 3 days in Berlin",
+    "expect": {
+     "itinerary": true
+    }
+   },
+   {
+    "say": "remove the last day",
+    "expect": {
+     "itin_days": 2
+    }
+   }
+  ],
+  "id": "itin-208",
+  "split": "heldout"
+ },
+ {
+  "cat": "itinerary_edit",
+  "turns": [
+   {
+    "say": "plan 3 days in Athens",
+    "expect": {
+     "itinerary": true
+    }
+   },
+   {
+    "say": "make day 2 more relaxed",
+    "expect": {
+     "unchanged_days": [
+      1,
+      3
+     ]
+    }
+   }
+  ],
+  "id": "itin-209",
+  "split": "dev"
+ },
+ {
+  "cat": "itinerary_edit",
+  "turns": [
+   {
+    "say": "plan 3 days in Athens",
+    "expect": {
+     "itinerary": true
+    }
+   },
+   {
+    "say": "remove the last day",
+    "expect": {
+     "itin_days": 2
+    }
+   }
+  ],
+  "id": "itin-210",
+  "split": "heldout"
+ },
+ {
+  "cat": "itinerary_edit",
+  "turns": [
+   {
+    "say": "plan 3 days in Barcelona",
+    "expect": {
+     "itinerary": true
+    }
+   },
+   {
+    "say": "make day 2 more relaxed",
+    "expect": {
+     "unchanged_days": [
+      1,
+      3
+     ]
+    }
+   }
+  ],
+  "id": "itin-211",
+  "split": "dev"
+ },
+ {
+  "cat": "itinerary_edit",
+  "turns": [
+   {
+    "say": "plan 3 days in Barcelona",
+    "expect": {
+     "itinerary": true
+    }
+   },
+   {
+    "say": "remove the last day",
+    "expect": {
+     "itin_days": 2
+    }
+   }
+  ],
+  "id": "itin-212",
+  "split": "dev"
+ },
+ {
+  "cat": "itinerary_edit",
+  "turns": [
+   {
+    "say": "plan 3 days in Cairo",
+    "expect": {
+     "itinerary": true
+    }
+   },
+   {
+    "say": "make day 2 more relaxed",
+    "expect": {
+     "unchanged_days": [
+      1,
+      3
+     ]
+    }
+   }
+  ],
+  "id": "itin-213",
+  "split": "heldout"
+ },
+ {
+  "cat": "itinerary_edit",
+  "turns": [
+   {
+    "say": "plan 3 days in Cairo",
+    "expect": {
+     "itinerary": true
+    }
+   },
+   {
+    "say": "remove the last day",
+    "expect": {
+     "itin_days": 2
+    }
+   }
+  ],
+  "id": "itin-214",
+  "split": "dev"
+ },
+ {
+  "cat": "itinerary_edit",
+  "turns": [
+   {
+    "say": "plan 3 days in Marrakech",
+    "expect": {
+     "itinerary": true
+    }
+   },
+   {
+    "say": "swap day 1 and day 3",
+    "expect": {
+     "itinerary": true,
+     "itin_days": 3
+    }
+   }
+  ],
+  "id": "itin-215",
+  "split": "heldout"
+ },
+ {
+  "cat": "itinerary_edit",
+  "turns": [
+   {
+    "say": "plan 4 days in Rome",
+    "expect": {
+     "itinerary": true
+    }
+   },
+   {
+    "say": "remplace le musée du jour 1",
+    "expect": {
+     "itinerary": true,
+     "unchanged_days": [
+      2,
+      3,
+      4
+     ]
+    }
+   }
+  ],
+  "id": "itin-216",
+  "split": "dev"
+ },
+ {
+  "cat": "itinerary_edit",
+  "turns": [
+   {
+    "say": "plan 3 days in Lisbon",
+    "expect": {
+     "itinerary": true
+    }
+   },
+   {
+    "say": "add a beach",
+    "expect": {
+     "itinerary": true
+    }
+   }
+  ],
+  "id": "itin-217",
+  "split": "dev"
+ },
+ {
+  "cat": "itinerary_edit",
+  "turns": [
+   {
+    "say": "plan 3 days in Paris",
+    "expect": {
+     "itinerary": true
+    }
+   },
+   {
+    "say": "more food please",
+    "expect": {
+     "itinerary": true
+    }
+   }
+  ],
+  "id": "itin-218",
+  "split": "heldout"
+ },
+ {
+  "cat": "itinerary_edit",
+  "turns": [
+   {
+    "say": "plan 3 days in Tokyo",
+    "expect": {
+     "itinerary": true
+    }
+   },
+   {
+    "say": "make it purple",
+    "expect": {
+     "reply_any": [
+      "understand",
+      "compris",
+      "try",
+      "essayez",
+      "précis",
+      "specific",
+      "rephrase",
+      "reformul"
+     ],
+     "itin_days": 3
+    }
+   }
+  ],
+  "id": "itin-219",
+  "split": "dev"
+ },
+ {
+  "cat": "itinerary_edit",
+  "turns": [
+   {
+    "say": "make my itinerary cheaper",
+    "expect": {
+     "reply_any": [
+      "city",
+      "ville",
+      "itinerary",
+      "itinéraire",
+      "plan",
+      "create",
+      "créer",
+      "first",
+      "d'abord"
+     ],
+     "itinerary": false
+    }
+   }
+  ],
+  "id": "itin-220",
+  "split": "heldout"
+ },
+ {
+  "cat": "itinerary_edit",
+  "turns": [
+   {
+    "say": "plan 3 days in Vienna",
+    "expect": {
+     "itinerary": true
+    }
+   },
+   {
+    "say": "ajoute un jour",
+    "expect": {
+     "itin_days": 4
+    }
+   },
+   {
+    "say": "supprime le dernier jour",
+    "expect": {
+     "itin_days": 3
+    }
+   }
+  ],
+  "id": "itin-221",
+  "split": "dev"
+ },
+ {
+  "cat": "itinerary_edit",
+  "turns": [
+   {
+    "say": "plan 2 days in Cairo",
+    "expect": {
+     "itinerary": true
+    }
+   },
+   {
+    "say": "add two days",
+    "expect": {
+     "itin_days": 4
+    }
+   }
+  ],
+  "id": "itin-222",
+  "split": "dev"
+ },
+ {
+  "cat": "entities",
+  "turns": [
+   {
+    "say": "plan 5 days in Rome with 1200 euros",
+    "expect": {
+     "ent": {
+      "city": "Rome",
+      "days": 5,
+      "budget_amount": 1200,
+      "currency": "EUR"
+     }
+    }
+   }
+  ],
+  "id": "enti-223",
+  "split": "heldout"
+ },
+ {
+  "cat": "entities",
+  "turns": [
+   {
+    "say": "7 jours à Tokyo avec 15000 dh",
+    "expect": {
+     "ent": {
+      "city": "Tokyo",
+      "days": 7,
+      "budget_amount": 15000,
+      "currency": "MAD"
+     }
+    }
+   }
+  ],
+  "id": "enti-224",
+  "split": "dev"
+ },
+ {
+  "cat": "entities",
+  "turns": [
+   {
+    "say": "a long weekend in Prague in October",
+    "expect": {
+     "ent": {
+      "city": "Prague",
+      "month": 10
+     }
+    }
+   }
+  ],
+  "id": "enti-225",
+  "split": "heldout"
+ },
+ {
+  "cat": "entities",
+  "turns": [
+   {
+    "say": "une semaine à Lisbonne en mai",
+    "expect": {
+     "ent": {
+      "city": "Lisbon",
+      "days": 7,
+      "month": 5
+     }
+    }
+   }
+  ],
+  "id": "enti-226",
+  "split": "dev"
+ },
+ {
+  "cat": "entities",
+  "turns": [
+   {
+    "say": "2 weeks in Bangkok, 2500 usd",
+    "expect": {
+     "ent": {
+      "city": "Bangkok",
+      "days": 14,
+      "budget_amount": 2500,
+      "currency": "USD"
+     }
+    }
+   }
+  ],
+  "id": "enti-227",
+  "split": "dev"
+ },
+ {
+  "cat": "entities",
+  "turns": [
+   {
+    "say": "trip to Vienna, $800, 4 days",
+    "expect": {
+     "ent": {
+      "city": "Vienna",
+      "days": 4,
+      "budget_amount": 800,
+      "currency": "USD"
+     }
+    }
+   }
+  ],
+  "id": "enti-228",
+  "split": "heldout"
+ },
+ {
+  "cat": "entities",
+  "turns": [
+   {
+    "say": "deux jours à Madrid",
+    "expect": {
+     "ent": {
+      "city": "Madrid",
+      "days": 2
+     }
+    }
+   }
+  ],
+  "id": "enti-229",
+  "split": "dev"
+ },
+ {
+  "cat": "entities",
+  "turns": [
+   {
+    "say": "three days in Athens in june",
+    "expect": {
+     "ent": {
+      "city": "Athens",
+      "days": 3,
+      "month": 6
+     }
+    }
+   }
+  ],
+  "id": "enti-230",
+  "split": "heldout"
+ },
+ {
+  "cat": "entities",
+  "turns": [
+   {
+    "say": "budget 3 000 € pour Dubaï",
+    "expect": {
+     "ent": {
+      "city": "Dubai",
+      "budget_amount": 3000,
+      "currency": "EUR"
+     }
+    }
+   }
+  ],
+  "id": "enti-231",
+  "split": "dev"
+ },
+ {
+  "cat": "entities",
+  "turns": [
+   {
+    "say": "5-day trip to Cairo in february",
+    "expect": {
+     "ent": {
+      "city": "Cairo",
+      "days": 5,
+      "month": 2
+     }
+    }
+   }
+  ],
+  "id": "enti-232",
+  "split": "dev"
+ },
+ {
+  "cat": "entities",
+  "turns": [
+   {
+    "say": "weekend à Amsterdam en décembre",
+    "expect": {
+     "ent": {
+      "city": "Amsterdam",
+      "month": 12
+     }
+    }
+   }
+  ],
+  "id": "enti-233",
+  "split": "heldout"
+ },
+ {
+  "cat": "entities",
+  "turns": [
+   {
+    "say": "I have £500 for Barcelona",
+    "expect": {
+     "ent": {
+      "city": "Barcelona",
+      "budget_amount": 500,
+      "currency": "GBP"
+     }
+    }
+   }
+  ],
+  "id": "enti-234",
+  "split": "dev"
+ },
+ {
+  "cat": "entities",
+  "turns": [
+   {
+    "say": "10 days in Cape Town in january with 2000 eur",
+    "expect": {
+     "ent": {
+      "city": "Cape Town",
+      "days": 10,
+      "month": 1,
+      "budget_amount": 2000
+     }
+    }
+   }
+  ],
+  "id": "enti-235",
+  "split": "heldout"
+ },
+ {
+  "cat": "entities",
+  "turns": [
+   {
+    "say": "4 jours à Tunis en juillet pour 500 euros",
+    "expect": {
+     "ent": {
+      "city": "Tunis",
+      "days": 4,
+      "month": 7,
+      "budget_amount": 500
+     }
+    }
+   }
+  ],
+  "id": "enti-236",
+  "split": "dev"
+ },
+ {
+  "cat": "entities",
+  "turns": [
+   {
+    "say": "Istanbul in april",
+    "expect": {
+     "ent": {
+      "city": "Istanbul",
+      "month": 4
+     }
+    }
+   }
+  ],
+  "id": "enti-237",
+  "split": "dev"
+ },
+ {
+  "cat": "entities",
+  "turns": [
+   {
+    "say": "1 day in Berlin",
+    "expect": {
+     "ent": {
+      "city": "Berlin",
+      "days": 1
+     }
+    }
+   }
+  ],
+  "id": "enti-238",
+  "split": "heldout"
+ },
+ {
+  "cat": "entities",
+  "turns": [
+   {
+    "say": "Singapore 6 days 1800 euros",
+    "expect": {
+     "ent": {
+      "city": "Singapore",
+      "days": 6,
+      "budget_amount": 1800
+     }
+    }
+   }
+  ],
+  "id": "enti-239",
+  "split": "dev"
+ },
+ {
+  "cat": "entities",
+  "turns": [
+   {
+    "say": "trois jours à Rabat en août",
+    "expect": {
+     "ent": {
+      "city": "Rabat",
+      "days": 3,
+      "month": 8
+     }
+    }
+   }
+  ],
+  "id": "enti-240",
+  "split": "heldout"
+ },
+ {
+  "cat": "entities",
+  "turns": [
+   {
+    "say": "what is the weather like in London",
+    "expect": {
+     "ent": {
+      "city": "London",
+      "days": null,
+      "budget_amount": null
+     }
+    }
+   }
+  ],
+  "id": "enti-241",
+  "split": "dev"
+ },
+ {
+  "cat": "entities",
+  "turns": [
+   {
+    "say": "where can I go with 700 euros",
+    "expect": {
+     "ent": {
+      "budget_amount": 700,
+      "city": null
+     }
+    }
+   }
+  ],
+  "id": "enti-242",
+  "split": "dev"
+ }
+]

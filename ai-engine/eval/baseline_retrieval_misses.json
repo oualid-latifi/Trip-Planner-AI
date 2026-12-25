@@ -1,0 +1,174 @@
+[
+ {
+  "q": "what are the main sights worth seeing",
+  "city": "Rome",
+  "topics": [
+   "attractions"
+  ],
+  "got": [
+   "shopping",
+   "activities",
+   "overview"
+  ],
+  "hit3": false
+ },
+ {
+  "q": "what should I wear and how to behave locally",
+  "city": "Cairo",
+  "topics": [
+   "culture"
+  ],
+  "got": [
+   "safety",
+   "safety",
+   "food"
+  ],
+  "hit3": false
+ },
+ {
+  "q": "tipping, plugs, money, sim cards",
+  "city": "Tokyo",
+  "topics": [
+   "practical"
+  ],
+  "got": [
+   "shopping",
+   "food",
+   "food"
+  ],
+  "hit3": false
+ },
+ {
+  "q": "markets and shopping streets",
+  "city": "Fès",
+  "topics": [
+   "shopping"
+  ],
+  "got": [
+   "food",
+   "food",
+   "transport"
+  ],
+  "hit3": false
+ },
+ {
+  "q": "visa, language, practical advice",
+  "city": "Singapore",
+  "topics": [
+   "practical"
+  ],
+  "got": [
+   "transport",
+   "accommodation",
+   "culture"
+  ],
+  "hit3": false
+ },
+ {
+  "q": "coutumes et savoir-vivre",
+  "city": "Rabat",
+  "topics": [
+   "culture"
+  ],
+  "got": [
+   "attractions",
+   "attractions",
+   "shopping"
+  ],
+  "hit3": false
+ },
+ {
+  "q": "idées de sorties et d'activités",
+  "city": "Tangier",
+  "topics": [
+   "activities",
+   "attractions"
+  ],
+  "got": [
+   "culture",
+   "safety",
+   "shopping"
+  ],
+  "hit3": false
+ },
+ {
+  "q": "conseils pratiques pour le voyage",
+  "city": "Chefchaouen",
+  "topics": [
+   "practical"
+  ],
+  "got": [
+   "accommodation",
+   "accommodation",
+   "activities"
+  ],
+  "hit3": false
+ },
+ {
+  "q": "neighbourhoods to stay in",
+  "city": "New York",
+  "topics": [
+   "accommodation"
+  ],
+  "got": [
+   "overview",
+   "practical",
+   "culture"
+  ],
+  "hit3": false
+ },
+ {
+  "q": "cycling around town",
+  "city": "Amsterdam",
+  "topics": [
+   "transport",
+   "activities"
+  ],
+  "got": [
+   "safety",
+   "practical",
+   "overview"
+  ],
+  "hit3": false
+ },
+ {
+  "q": "tap water, health, emergencies",
+  "city": "Rome",
+  "topics": [
+   "safety",
+   "practical"
+  ],
+  "got": [
+   "food",
+   "activities",
+   "food"
+  ],
+  "hit3": false
+ },
+ {
+  "q": "hawker centres",
+  "city": "Singapore",
+  "topics": [
+   "food"
+  ],
+  "got": [
+   "attractions",
+   "overview",
+   "safety"
+  ],
+  "hit3": false
+ },
+ {
+  "q": "when do locals celebrate festivals",
+  "city": "Mexico City",
+  "topics": [
+   "culture"
+  ],
+  "got": [
+   "activities",
+   "activities",
+   "activities"
+  ],
+  "hit3": false
+ }
+]

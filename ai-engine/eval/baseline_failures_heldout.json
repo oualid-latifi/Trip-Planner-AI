@@ -1,0 +1,317 @@
+[
+ {
+  "id": "sing-008",
+  "cat": "single",
+  "turns": [
+   {
+    "say": "what's the capital of Australia?",
+    "fails": [
+     "intent city_info != out_of_scope"
+    ],
+    "ent": [
+     0,
+     0,
+     0
+    ],
+    "conf": 0.583,
+    "intent": "city_info",
+    "ok_intent": false,
+    "reply": "Which city are you interested in?"
+   }
+  ]
+ },
+ {
+  "id": "typo-058",
+  "cat": "typos",
+  "turns": [
+   {
+    "say": "meilleurs restos a Viene",
+    "fails": [
+     "intent attractions != food"
+    ],
+    "ent": [
+     1,
+     0,
+     0
+    ],
+    "conf": 0.255,
+    "intent": "attractions",
+    "ok_intent": false,
+    "reply": "Top places in Vienna: Albertina (museum); Jewish Museum Vienna (museum); House of Music (museum); House of the Sea (aquarium); Lower Belvedere (museum); Museum of Art Fakes (museum). Lower Belvedere — Museum à Vienna. Horaires (OSM) : Mo-Su"
+   }
+  ]
+ },
+ {
+  "id": "typo-060",
+  "cat": "typos",
+  "turns": [
+   {
+    "say": "weather in New Yourk in december",
+    "fails": [
+     "ent city: manquant (attendu New York)"
+    ],
+    "ent": [
+     0,
+     0,
+     1
+    ],
+    "conf": 0.98,
+    "intent": "weather",
+    "ok_intent": true,
+    "reply": "Sorry, New Yourk isn't in my database (yet). I know: Agadir, Amsterdam, Athens, Bangkok, Barcelona, Berlin, Cairo, Cape Town, …."
+   }
+  ]
+ },
+ {
+  "id": "foll-078",
+  "cat": "followup",
+  "turns": [
+   {
+    "say": "and where should I eat?",
+    "fails": [
+     "intent recommend_destination != food"
+    ],
+    "ent": [
+     0,
+     0,
+     0
+    ],
+    "conf": 0.864,
+    "intent": "recommend_destination",
+    "ok_intent": false,
+    "reply": "Here are destinations matching your wishes: Cairo (Egypt) — March is one of the best months; Dubai (United Arab Emirates) — March is one of the best months; Mexico City (Mexico) — March is one of the best months; Agadir (Morocco)."
+   }
+  ]
+ },
+ {
+  "id": "foll-090",
+  "cat": "followup",
+  "turns": [
+   {
+    "say": "and for Rome?",
+    "fails": [
+     "intent city_info != budget"
+    ],
+    "ent": [
+     0,
+     0,
+     0
+    ],
+    "conf": 0.342,
+    "intent": "city_info",
+    "ok_intent": false,
+    "reply": "Rome (Italy). Rome (Italian and Latin: Roma), the 'Eternal City', is the capital and largest city of Italy and of the Lazio region. It's the famed city of the Roman Empire, the Seven Hills, La Dolce Vita, the Vatican City and Three Coins in"
+   }
+  ]
+ },
+ {
+  "id": "corr-115",
+  "cat": "correction",
+  "turns": [
+   {
+    "say": "I said Madrid, not Berlin",
+    "fails": [
+     "ctx city: Berlin != Madrid"
+    ],
+    "ent": [
+     0,
+     0,
+     0
+    ],
+    "conf": 0.841,
+    "intent": "compare_cities",
+    "ok_intent": null,
+    "reply": "Berlin vs Madrid: daily budget (mid) 115 vs 105 EUR. Best months: June, July, August, September vs April, May, June, September. Places in my data: 102 vs 102. Madrid is roughly 10 EUR/day cheaper (estimate)."
+   }
+  ]
+ },
+ {
+  "id": "mult-128",
+  "cat": "multi_intent",
+  "turns": [
+   {
+    "say": "how much does a day in Tokyo cost and what are the top sights?",
+    "fails": [
+     "reply_all: groupe 0 non couvert"
+    ],
+    "ent": [
+     0,
+     0,
+     0
+    ],
+    "conf": 0.534,
+    "intent": "attractions",
+    "ok_intent": null,
+    "reply": "Top places in Tokyo: Art Aquarium Museum GINZA (museum); Joypolis (theme park); Kyū-Furukawa Gardens (garden); Museum of Contemporary Art Tokyo (museum); Printing Museum (museum); Sannomaru Shozokan (museum). The city is dotted with museums"
+   }
+  ]
+ },
+ {
+  "id": "mult-130",
+  "cat": "multi_intent",
+  "turns": [
+   {
+    "say": "tell me about the metro in Paris and the budget per day",
+    "fails": [
+     "reply_all: groupe 0 non couvert"
+    ],
+    "ent": [
+     0,
+     0,
+     0
+    ],
+    "conf": 0.64,
+    "intent": "budget",
+    "ok_intent": null,
+    "reply": "Estimated daily budget per person in Paris (planning figures, not real prices): about 70 EUR on a tight budget, 130 EUR mid-range, 300 EUR comfortable."
+   }
+  ]
+ },
+ {
+  "id": "mult-133",
+  "cat": "multi_intent",
+  "turns": [
+   {
+    "say": "budget pour Athènes et météo en juillet",
+    "fails": [
+     "reply_all: groupe 0 non couvert"
+    ],
+    "ent": [
+     0,
+     0,
+     0
+    ],
+    "conf": 0.805,
+    "intent": "weather",
+    "ok_intent": null,
+    "reply": "À Athens en juillet : environ 29.6 °C en moyenne (maximales vers 34.8 °C), à peu près 2.9 mm de pluie sur 0.5 jours pluvieux."
+   }
+  ]
+ },
+ {
+  "id": "mult-135",
+  "cat": "multi_intent",
+  "turns": [
+   {
+    "say": "is Dubai expensive and what's the weather in December?",
+    "fails": [
+     "reply_all: groupe 1 non couvert"
+    ],
+    "ent": [
+     0,
+     0,
+     0
+    ],
+    "conf": 0.572,
+    "intent": "budget",
+    "ok_intent": null,
+    "reply": "Estimated daily budget per person in Dubai (planning figures, not real prices): about 80 EUR on a tight budget, 160 EUR mid-range, 400 EUR comfortable."
+   }
+  ]
+ },
+ {
+  "id": "mult-138",
+  "cat": "multi_intent",
+  "turns": [
+   {
+    "say": "meteo a Barcelone en aout et que faire ?",
+    "fails": [
+     "reply_all: groupe 1 non couvert"
+    ],
+    "ent": [
+     0,
+     0,
+     0
+    ],
+    "conf": 0.985,
+    "intent": "weather",
+    "ok_intent": null,
+    "reply": "À Barcelona en août : environ 26.1 °C en moyenne (maximales vers 30.1 °C), à peu près 53.0 mm de pluie sur 5.0 jours pluvieux."
+   }
+  ]
+ },
+ {
+  "id": "mult-140",
+  "cat": "multi_intent",
+  "turns": [
+   {
+    "say": "climate in Cairo in July and the must-see places",
+    "fails": [
+     "reply_all: groupe 1 non couvert"
+    ],
+    "ent": [
+     0,
+     0,
+     0
+    ],
+    "conf": 0.996,
+    "intent": "weather",
+    "ok_intent": null,
+    "reply": "In Cairo in July: about 31.3°C on average (highs around 39.1°C), roughly 0.0 mm of rain over about 0.0 rainy days."
+   }
+  ]
+ },
+ {
+  "id": "mult-143",
+  "cat": "multi_intent",
+  "turns": [
+   {
+    "say": "cuisine locale à Tunis et budget quotidien",
+    "fails": [
+     "reply_all: groupe 1 non couvert"
+    ],
+    "ent": [
+     0,
+     0,
+     0
+    ],
+    "conf": 0.841,
+    "intent": "food",
+    "ok_intent": null,
+    "reply": "Adresses à Tunis (OpenStreetMap) : Fresh K Salad Shop (salad); Le Bambou cuisine asiatique (japanese); Le Marquis (mediterranean); Route 66 menzah 6 (burger, chicken); فيلا 78 (italian). Splurge. 8 Dar el-Jeld, 5-10 rue Dar el-Jeld (near th"
+   }
+  ]
+ },
+ {
+  "id": "mult-145",
+  "cat": "multi_intent",
+  "turns": [
+   {
+    "say": "quels transports à Marrakech et que manger ?",
+    "fails": [
+     "reply_all: groupe 0 non couvert"
+    ],
+    "ent": [
+     0,
+     0,
+     0
+    ],
+    "conf": 0.872,
+    "intent": "food",
+    "ok_intent": null,
+    "reply": "Adresses à Marrakech (OpenStreetMap) : Al Baraka Restaurant (moroccan); Al Fassia (regional); News Café (american, asian); Un Déjeuner à Marrakech (regional); Café Argana (moroccan). As of 2018, the \"greeters\" mentioned above have changed s"
+   }
+  ]
+ },
+ {
+  "id": "mult-148",
+  "cat": "multi_intent",
+  "turns": [
+   {
+    "say": "customs in Bangkok and street food",
+    "fails": [
+     "reply_all: groupe 0 non couvert"
+    ],
+    "ent": [
+     0,
+     0,
+     0
+    ],
+    "conf": 0.813,
+    "intent": "culture",
+    "ok_intent": null,
+    "reply": "The main language in Bangkok is the central dialect of Thai, which differs somewhat from the northern dialect spoken around Chiang Mai. However, due to the presence of large numbers of tourists, many people working in the service industry h"
+   }
+  ]
+ }
+]

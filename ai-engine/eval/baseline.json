@@ -1,0 +1,252 @@
+{
+ "name": "baseline",
+ "embedder": "sentence-transformers/paraphrase-multilingual-MiniLM-L12-v2",
+ "chat": {
+  "all": {
+   "cases": 243,
+   "case_success": 0.8271604938271605,
+   "intent_acc": 0.9157894736842105,
+   "intent_n": 95,
+   "entity_precision": 1.0,
+   "entity_recall": 0.9702970297029703,
+   "entity_f1": 0.9849246231155778,
+   "by_category": {
+    "correction": {
+     "n": 25,
+     "success": 0.88
+    },
+    "entities": {
+     "n": 20,
+     "success": 1.0
+    },
+    "followup": {
+     "n": 28,
+     "success": 0.8571428571428571
+    },
+    "impossible_budget": {
+     "n": 20,
+     "success": 1.0
+    },
+    "itinerary_edit": {
+     "n": 32,
+     "success": 0.90625
+    },
+    "multi_intent": {
+     "n": 25,
+     "success": 0.16
+    },
+    "single": {
+     "n": 43,
+     "success": 0.9767441860465116
+    },
+    "typos": {
+     "n": 30,
+     "success": 0.7666666666666667
+    },
+    "unknown_city": {
+     "n": 20,
+     "success": 0.85
+    }
+   }
+  },
+  "dev": {
+   "cases": 146,
+   "case_success": 0.815068493150685,
+   "intent_acc": 0.9272727272727272,
+   "intent_n": 55,
+   "entity_precision": 1.0,
+   "entity_recall": 0.9666666666666667,
+   "entity_f1": 0.983050847457627,
+   "by_category": {
+    "correction": {
+     "n": 15,
+     "success": 0.8666666666666667
+    },
+    "entities": {
+     "n": 12,
+     "success": 1.0
+    },
+    "followup": {
+     "n": 16,
+     "success": 0.875
+    },
+    "impossible_budget": {
+     "n": 12,
+     "success": 1.0
+    },
+    "itinerary_edit": {
+     "n": 20,
+     "success": 0.85
+    },
+    "multi_intent": {
+     "n": 15,
+     "success": 0.2
+    },
+    "single": {
+     "n": 26,
+     "success": 1.0
+    },
+    "typos": {
+     "n": 18,
+     "success": 0.7222222222222222
+    },
+    "unknown_city": {
+     "n": 12,
+     "success": 0.75
+    }
+   }
+  },
+  "heldout": {
+   "cases": 97,
+   "case_success": 0.845360824742268,
+   "intent_acc": 0.9,
+   "intent_n": 40,
+   "entity_precision": 1.0,
+   "entity_recall": 0.975609756097561,
+   "entity_f1": 0.9876543209876543,
+   "by_category": {
+    "correction": {
+     "n": 10,
+     "success": 0.9
+    },
+    "entities": {
+     "n": 8,
+     "success": 1.0
+    },
+    "followup": {
+     "n": 12,
+     "success": 0.8333333333333334
+    },
+    "impossible_budget": {
+     "n": 8,
+     "success": 1.0
+    },
+    "itinerary_edit": {
+     "n": 12,
+     "success": 1.0
+    },
+    "multi_intent": {
+     "n": 10,
+     "success": 0.1
+    },
+    "single": {
+     "n": 17,
+     "success": 0.9411764705882353
+    },
+    "typos": {
+     "n": 12,
+     "success": 0.8333333333333334
+    },
+    "unknown_city": {
+     "n": 8,
+     "success": 1.0
+    }
+   }
+  },
+  "calibration": {
+   "ece": 0.06847368421052642,
+   "n": 95,
+   "mean_conf": 0.9119684210526315,
+   "bins": {
+    "0.2-0.3": {
+     "n": 1,
+     "acc": 0.0
+    },
+    "0.3-0.4": {
+     "n": 2,
+     "acc": 0.0
+    },
+    "0.5-0.6": {
+     "n": 4,
+     "acc": 0.25
+    },
+    "0.6-0.7": {
+     "n": 3,
+     "acc": 1.0
+    },
+    "0.7-0.8": {
+     "n": 4,
+     "acc": 1.0
+    },
+    "0.8-0.9": {
+     "n": 7,
+     "acc": 0.7142857142857143
+    },
+    "0.9-1.0": {
+     "n": 74,
+     "acc": 1.0
+    }
+   },
+   "mean_conf_when_wrong": 0.535875
+  },
+  "latency_ms": {
+   "p50": 55.09610002627596,
+   "p95": 106.84049996780232,
+   "max": 482.31120000127703,
+   "n": 329
+  }
+ },
+ "retrieval": {
+  "n": 50,
+  "hit@1": 0.62,
+  "hit@3": 0.74,
+  "mrr@5": 0.6839999999999999,
+  "city_top1_no_filter": 0.9,
+  "city_top3_no_filter": 0.92
+ },
+ "itineraries": {
+  "itineraries": 150,
+  "days": 870,
+  "hours_checked_activities": 201,
+  "violation_rate": {
+   "day:day_without_visit": 0.5666666666666667,
+   "day:overlapping_activities": 0.11494252873563218,
+   "it:duplicate_activity": 0.12
+  },
+  "violation_counts": {
+   "day:day_without_visit": 493,
+   "day:overlapping_activities": 100,
+   "it:duplicate_activity": 18
+  },
+  "violations_by_scenario": {
+   "day_without_visit|3j": 49,
+   "day_without_visit|7j-budget": 129,
+   "day_without_visit|3j-low": 35,
+   "day_without_visit|14j": 254,
+   "overlapping_activities|14j": 50,
+   "day_without_visit|2j-plage-food": 26,
+   "overlapping_activities|3j": 11,
+   "overlapping_activities|7j-budget": 25,
+   "overlapping_activities|3j-low": 8,
+   "overlapping_activities|2j-plage-food": 6
+  },
+  "mean_distinct_categories": 2.26,
+  "mean_km_per_day": 2.34525969214051,
+  "low_budget_with_warning": [
+   28,
+   30
+  ],
+  "examples": {
+   "day_without_visit": [
+    "Agadir 3j jour 1",
+    "Agadir 3j jour 2",
+    "Agadir 7j-budget jour 1"
+   ],
+   "overlapping_activities": [
+    "Agadir 14j jour 14",
+    "Amsterdam 3j jour 3",
+    "Amsterdam 7j-budget jour 4"
+   ],
+   "duplicate_activity": [
+    "Amsterdam 14j",
+    "Chefchaouen 3j",
+    "Chefchaouen 7j-budget"
+   ]
+  },
+  "latency_ms": {
+   "p50": 41.84005002025515,
+   "p95": 105.78159999568015,
+   "max": 140.52999997511506
+  }
+ }
+}
