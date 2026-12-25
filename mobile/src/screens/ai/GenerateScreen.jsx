@@ -9,7 +9,6 @@ import { Button, Chip, Notice, Page, TextField, font, palette, space } from '../
 
 const TYPES = ['Solo', 'Couple', 'Famille', 'Amis', 'Affaires'];
 const PREFS = ['Culture', 'Nature', 'Restaurants', 'Shopping', 'Sport', 'Détente'];
-const CURRENCIES = ['MAD', 'EUR', 'USD', 'GBP'];
 
 /** Formulaire de génération automatique d'un voyage (§4.3-A). */
 export default function GenerateScreen() {
@@ -99,10 +98,7 @@ export default function GenerateScreen() {
             <TextField style={{ flex: 1 }} label="Voyageurs" value={travelers} onChangeText={setTravelers} keyboardType="number-pad" />
           </View>
 
-          <TextField label="Budget total" value={budget} onChangeText={setBudget} keyboardType="decimal-pad" placeholder="3000" error={errors.budget} />
-          <View style={styles.wrap}>
-            {CURRENCIES.map((c) => <Chip key={c} label={c} active={currency === c} onPress={() => setCurrency(c)} />)}
-          </View>
+          <TextField label={`Budget total (${currency === 'MAD' ? 'DH' : currency})`} value={budget} onChangeText={setBudget} keyboardType="decimal-pad" placeholder="3000" error={errors.budget} />
 
           <Text style={styles.label}>Type de voyage</Text>
           <View style={styles.wrap}>

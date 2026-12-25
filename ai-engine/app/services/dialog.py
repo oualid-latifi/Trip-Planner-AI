@@ -89,6 +89,7 @@ def handle_chat(s: Session, req: ChatRequest) -> ChatResponse:
     seed = len(req.history)
     ctx = {k: v for k, v in req.context.items()}
     ent = ent_mod.extract(msg, idx)
+    _to_dirhams_ctx(ctx)
     intent, conf, _ = intent_mod.classify(msg)
     pending = ctx.get("pending")
     notes: list[str] = []
@@ -124,8 +125,9 @@ def handle_chat(s: Session, req: ChatRequest) -> ChatResponse:
     for k in keys:
         if k in ent and (k != "interests" or planning):    # « et la cuisine ? » est un sujet de question, pas un centre d'intérêt
             ctx[k] = ent[k]
-    if "budget_amount" in ent and "currency" not in ent:
-        ctx.setdefault("currency", "MAD" if "dh" in msg.lower() or "mad" in msg.lower() else "EUR")
+    if ent.get("budget_amount") is not None:                  # toute somme saisie est convertie : l'assistant ne parle qu'en dirhams
+        ctx["budget_amount"] = to_mad(ent["budget_amount"], ent.get("currency") or "MAD")
+    ctx["currency"] = "MAD"
     city_from_msg = ent.get("city_id") if intent != "compare_cities" else None
     if city_from_msg:
         ctx["city"], ctx["city_id"] = ent["city"], city_from_msg
@@ -157,8 +159,28 @@ def handle_chat(s: Session, req: ChatRequest) -> ChatResponse:
     return _wrap(turn, intent, conf, ent, ctx, lang)
 
 
+def to_mad(amount: float, currency: str | None) -> float:
+    """Convertit un montant en dirhams (taux indicatifs de la configuration)."""
+    cur = (currency or "MAD").upper()
+    if cur == "MAD":
+        return round(float(amount))
+    return round(float(amount) / settings.eur_rates.get(cur, 1.0) * settings.eur_rates["MAD"])
+
+
+def _to_dirhams_ctx(ctx: dict) -> None:
+    """Contexte venu de Spring (budget du voyage dans sa devise) : ramené en dirhams."""
+    if ctx.get("budget_amount") is not None and (ctx.get("currency") or "MAD").upper() != "MAD":
+        ctx["budget_amount"] = to_mad(ctx["budget_amount"], ctx["currency"])
+    ctx["currency"] = "MAD"
+
+
+def dh(text: str) -> str:
+    """Affichage : « MAD » devient « DH » dans les textes destinés à l'utilisateur."""
+    return re.sub(r"\bMAD\b", "DH", text) if text else text
+
+
 def _wrap(t: Turn, intent: str, conf: float, ent: dict, ctx: dict, lang: str) -> ChatResponse:
-    reply = ollama.rephrase(t.reply, lang) if settings.ollama_enabled else t.reply
+    reply = dh(ollama.rephrase(t.reply, lang) if settings.ollama_enabled else t.reply)
     clean = {k: v for k, v in ent.items() if not k.endswith("_id") and k != "season_months"}
     ctx_out = {k: v for k, v in ctx.items() if v is not None}
     if t.itinerary:
@@ -291,7 +313,7 @@ def _weather(s, idx, city, ctx, ent, msg, lang, seed):
 
 
 def _currency(ctx) -> str:
-    return (ctx.get("currency") or "EUR").upper()
+    return "MAD"                              # l'assistant affiche tous les montants en dirhams
 
 
 def _budget(s, idx, city, ctx, ent, msg, lang, seed):
@@ -367,7 +389,7 @@ def itinerary_reply(city: City, data: dict, notes: list[str], lang: str, cur: st
             extras.append(pick("few_places", lang, seed, n=n.split(":")[1], city=city.name))
         elif n == "long_trip":
             extras.append(pick("long_trip", lang, seed, days=days))
-    return " ".join([text] + [e for e in extras if e])
+    return dh(" ".join([text] + [e for e in extras if e]))
 
 
 def _create(s, idx, city, ctx, ent, msg, lang, seed):

@@ -5,7 +5,6 @@ import { aiApi, aiErrorMessage } from '../../services/api/aiApi';
 import { parseAmount } from '../../utils/validation';
 import { Badge, Button, Card, Chip, CityImage, Notice, Page, TextField, cityKeyFor, font, palette, space, useResponsive } from '../../ui';
 
-const CURRENCIES = ['MAD', 'EUR', 'USD', 'GBP'];
 const PREFS = ['Culture', 'Nature', 'Plage', 'Gastronomie', 'Aventure', 'Détente'];
 
 /** Suggestions de destinations selon le budget (§4.11) ; une suggestion préremplit la génération d'itinéraire. */
@@ -13,7 +12,7 @@ export default function SuggestScreen() {
   const router = useRouter();
   const { isTablet } = useResponsive();
   const [budget, setBudget] = useState('');
-  const [currency, setCurrency] = useState('MAD');
+  const currency = 'MAD';                    // l'assistant ne parle qu'en dirhams
   const [days, setDays] = useState('5');
   const [preferences, setPreferences] = useState([]);
   const [results, setResults] = useState(null);
@@ -47,11 +46,8 @@ export default function SuggestScreen() {
     <Page maxWidth={820}>
       <Stack.Screen options={{ headerShown: true, title: 'Idées selon mon budget' }} />
       <ScrollView contentContainerStyle={{ padding: space.lg, paddingBottom: space.xxl }} keyboardShouldPersistTaps="handled">
-        <TextField label="Budget total" value={budget} onChangeText={setBudget} keyboardType="decimal-pad" placeholder="3000"
+        <TextField label="Budget total (DH)" value={budget} onChangeText={setBudget} keyboardType="decimal-pad" placeholder="3000"
           error={budgetError} returnKeyType="done" />
-        <View style={styles.wrap}>
-          {CURRENCIES.map((c) => <Chip key={c} label={c} active={currency === c} onPress={() => setCurrency(c)} />)}
-        </View>
         <TextField label="Durée (jours)" value={days} onChangeText={setDays} keyboardType="number-pad" style={{ marginTop: space.lg }} />
         <Text style={[font.caption, { color: palette.textMuted, marginBottom: space.sm }]}>Envies</Text>
         <View style={styles.wrap}>
@@ -77,7 +73,7 @@ export default function SuggestScreen() {
                   <Card key={d.name} style={[styles.result, isTablet && { width: '48.5%' }]}>
                     {city ? <CityImage cityKey={city} height={120} style={{ marginBottom: space.md }} overlay={0.25} /> : null}
                     <Text style={[font.heading, { color: palette.primary }]}>{d.name}{d.country ? ` · ${d.country}` : ''}</Text>
-                    {d.estimatedBudget != null ? <Badge tone="success" label={`≈ ${d.estimatedBudget} ${currency} (indicatif)`} style={{ marginTop: space.xs }} /> : null}
+                    {d.estimatedBudget != null ? <Badge tone="success" label={`≈ ${Math.round(d.estimatedBudget).toLocaleString('fr-FR')} DH (indicatif)`} style={{ marginTop: space.xs }} /> : null}
                     {d.reason ? <Text style={[font.body, { color: palette.text, marginTop: space.sm }]}>{d.reason}</Text> : null}
                     <Button title="Planifier ce voyage" icon="arrow-forward" onPress={() => plan(d)} hint={`Prépare l’itinéraire pour ${d.name}`} style={{ marginTop: space.md }} />
                   </Card>

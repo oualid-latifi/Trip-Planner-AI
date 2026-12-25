@@ -268,7 +268,7 @@ function TypingDots() {
   );
 }
 
-const money = (v, cur) => (v == null ? null : `${Math.round(Number(v))}${cur ? ` ${cur}` : ''}`);
+const money = (v) => (v == null ? null : `${Math.round(Number(v)).toLocaleString('fr-FR')} DH`);   // tous les montants de l'assistant sont en dirhams
 
 function Bubble({ message, onConfirm, onDismiss, canSave, onPickTrip, onRetry }) {
   const mine = message.role === 'USER';
@@ -301,7 +301,7 @@ function Bubble({ message, onConfirm, onDismiss, canSave, onPickTrip, onRetry })
               <View style={styles.metaRow}>
                 {!!proposal.destination && <Meta icon="location-outline" text={proposal.destination} />}
                 <Meta icon="calendar-outline" text={`${proposal.days.length} jour${proposal.days.length > 1 ? 's' : ''}`} />
-                {proposal.estimatedBudget != null && <Meta icon="wallet-outline" text={`≈ ${money(proposal.estimatedBudget, proposal.currency)}`} />}
+                {proposal.estimatedBudget != null && <Meta icon="wallet-outline" text={`≈ ${money(proposal.estimatedBudget)}`} />}
               </View>
             </View>
 

@@ -86,9 +86,10 @@ def generate(req: GenerateRequest):
             raise EngineError(404, "CITY_NOT_FOUND", f"Ville « {req.destination} » absente de la base du moteur",
                               {"available": sorted(c.name for c in idx.by_id.values())})
         start = date.fromisoformat(req.startDate) if req.startDate else None
-        data, notes = itin.generate(s, city, days=req.days, start_date=start, budget_total=req.budget, currency=req.currency.upper(),
+        budget = None if req.budget is None else dialog.to_mad(req.budget, req.currency)     # sortie toujours en dirhams
+        data, notes = itin.generate(s, city, days=req.days, start_date=start, budget_total=budget, currency="MAD",
                                     travelers=req.travelers, interests=_interests(req.interests), pace=req.pace, lang=req.language)
-        reply = dialog.itinerary_reply(city, data, notes, req.language, req.currency.upper(), req.travelers, req.days)
+        reply = dialog.itinerary_reply(city, data, notes, req.language, "MAD", req.travelers, req.days)
         return {"reply": reply, "itinerary": ItineraryOut(**data), "notes": notes, "city": city.name}
 
 
@@ -96,11 +97,11 @@ def generate(req: GenerateRequest):
 def modify(req: ModifyRequest):
     with session() as s:
         data = req.itinerary.model_dump()
-        new, changes, ops = itin.modify(s, data, req.instruction, currency=req.currency.upper(), travelers=req.travelers,
+        new, changes, ops = itin.modify(s, data, req.instruction, currency="MAD", travelers=req.travelers,
                                         interests=_interests(req.interests), lang=req.language)
         if not ops:
             raise EngineError(422, "INSTRUCTION_NOT_UNDERSTOOD", "Instruction non reconnue", {"examples": ["make day 2 more relaxed", "replace the museum", "make it cheaper", "add one day"]})
-        text = ("Modifié. " if req.language == "fr" else "Updated. ") + " ".join(changes)
+        text = dialog.dh(("Modifié. " if req.language == "fr" else "Updated. ") + " ".join(changes))
         return {"reply": text.strip(), "itinerary": ItineraryOut(**new), "changes": changes, "operations": ops}
 
 
@@ -109,6 +110,6 @@ def recommendations(req: RecommendRequest):
     from .nlu.entities import extract_dates
     month = req.month or (extract_dates(req.period).get("month") if req.period else None)
     with session() as s:
-        res = reco.recommend(s, budget_total=req.budget, currency=req.currency.upper(), days=req.days, travelers=req.travelers,
+        res = reco.recommend(s, budget_total=None if req.budget is None else dialog.to_mad(req.budget, req.currency), currency="MAD", days=req.days, travelers=req.travelers,
                              interests=_interests(req.interests), month=month, style=req.style, limit=req.limit, lang=req.language)
-        return reco.to_payload(res, req.currency.upper())
+        return reco.to_payload(res, "MAD")

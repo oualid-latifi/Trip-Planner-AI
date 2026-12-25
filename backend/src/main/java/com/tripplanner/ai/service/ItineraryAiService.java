@@ -341,7 +341,7 @@ public class ItineraryAiService {
 
     private static String generationText(String destination, int days, java.math.BigDecimal budget, Object currency, GenerateRequest r) {
         StringBuilder sb = new StringBuilder("Génère un programme de ").append(days).append(days > 1 ? " jours" : " jour").append(" à ").append(destination);
-        if (budget != null && budget.signum() > 0) sb.append(", budget ").append(budget.stripTrailingZeros().toPlainString()).append(' ').append(currency);
+        if (budget != null && budget.signum() > 0) sb.append(", budget ").append(budget.stripTrailingZeros().toPlainString()).append(' ').append("MAD".equals(String.valueOf(currency)) ? "DH" : currency);
         if (r.travelers() != null && r.travelers() > 1) sb.append(", ").append(r.travelers()).append(" voyageurs");
         if (r.preferences() != null && !r.preferences().isEmpty()) sb.append(", préférences : ").append(String.join(", ", r.preferences()));
         return sb.toString();
