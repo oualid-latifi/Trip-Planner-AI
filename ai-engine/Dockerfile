@@ -14,6 +14,7 @@ COPY docker-entrypoint.sh ./
 # Le modèle d'embeddings est téléchargé une fois à la construction (pas à chaque démarrage)
 RUN python -c "from sentence_transformers import SentenceTransformer; SentenceTransformer('sentence-transformers/paraphrase-multilingual-MiniLM-L12-v2')" \
     && chmod +x docker-entrypoint.sh
+RUN python -c "from pathlib import Path; p = Path('docker-entrypoint.sh'); p.write_bytes(p.read_bytes().replace(b'\r\n', b'\n'))"
 EXPOSE 8000
 HEALTHCHECK --interval=15s --timeout=5s --retries=10 CMD python -c "import urllib.request;urllib.request.urlopen('http://localhost:8000/health')"
 ENTRYPOINT ["./docker-entrypoint.sh"]
