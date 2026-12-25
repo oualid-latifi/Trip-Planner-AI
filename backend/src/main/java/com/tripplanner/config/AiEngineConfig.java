@@ -19,7 +19,10 @@ public class AiEngineConfig {
     RestClient aiEngineRestClient(@Value("${app.ai-engine.url:http://localhost:8000}") String url,
                                   @Value("${app.ai-engine.connect-timeout-seconds:3}") long connectSeconds,
                                   @Value("${app.ai-engine.read-timeout-seconds:20}") long readSeconds) {
-        HttpClient http = HttpClient.newBuilder().connectTimeout(Duration.ofSeconds(connectSeconds)).build();
+        HttpClient http = HttpClient.newBuilder()
+                .version(HttpClient.Version.HTTP_1_1)
+                .connectTimeout(Duration.ofSeconds(connectSeconds))
+                .build();
         JdkClientHttpRequestFactory factory = new JdkClientHttpRequestFactory(http);
         factory.setReadTimeout(Duration.ofSeconds(readSeconds));
         return RestClient.builder().baseUrl(url).requestFactory(factory).build();
