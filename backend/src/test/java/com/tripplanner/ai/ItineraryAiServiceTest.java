@@ -125,4 +125,28 @@ class ItineraryAiServiceTest {
         assertTrue(r.get(0).reason().contains("culture"));
         verify(engine).recommend(argThat((Map<String, Object> b) -> "juillet".equals(b.get("period")) && b.get("budget") != null));
     }
+
+    @Test
+    void confirmerSansVoyageLieRattacheLaDiscussionAuVoyageChoisi() throws Exception {
+        AiConversation conv = new AiConversation(7L, null, "t");
+        AiMessage msg = new AiMessage(1L, AiMessage.Role.ASSISTANT, "ok");
+        msg.attachProposal("{\"title\":\"t\",\"destination\":\"Rome\",\"days\":[]}");
+        when(messages.findById(10L)).thenReturn(Optional.of(msg));
+        when(conversations.findById(1L)).thenReturn(Optional.of(conv));
+        // le message n'a pas d'id généré dans ce test : on vérifie surtout le rattachement et le contrôle des droits
+        try { service.confirm(10L, new ConfirmRequest(false, 42L)); } catch (RuntimeException ignored) { /* import simulé : voir verify */ }
+        verify(tripAccess).requireEditor(42L);
+        assertEquals(42L, conv.getTripId());
+    }
+
+    @Test
+    void confirmerSansVoyageNiChoixEstRefuse() {
+        AiConversation conv = new AiConversation(7L, null, "t");
+        AiMessage msg = new AiMessage(1L, AiMessage.Role.ASSISTANT, "ok");
+        msg.attachProposal("{\"title\":\"t\",\"destination\":\"Rome\",\"days\":[]}");
+        when(messages.findById(10L)).thenReturn(Optional.of(msg));
+        when(conversations.findById(1L)).thenReturn(Optional.of(conv));
+        assertThrows(IllegalArgumentException.class, () -> service.confirm(10L, new ConfirmRequest(false, null)));
+        verify(tripAccess, never()).requireEditor(any());
+    }
 }

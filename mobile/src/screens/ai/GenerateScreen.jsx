@@ -85,7 +85,7 @@ export default function GenerateScreen() {
 
           {trips.length > 0 && (
             <>
-              <Text style={styles.label}>Voyage où enregistrer le programme (nécessaire pour confirmer)</Text>
+              <Text style={styles.label}>Voyage où enregistrer le programme (vous pourrez aussi le choisir plus tard)</Text>
               <ScrollView horizontal showsHorizontalScrollIndicator={false} contentContainerStyle={styles.chipRow}>
                 {trips.map((t) => <Chip key={t.id} label={t.title} active={tripId === t.id} onPress={() => pickTrip(t)} />)}
               </ScrollView>

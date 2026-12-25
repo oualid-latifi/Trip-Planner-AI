@@ -29,11 +29,11 @@ export function Body({ children, muted, style, ...rest }) {
 
 // ───────────────────────────── Boutons ─────────────────────────────
 const BUTTONS = {
-  primary: { bg: palette.primary, fg: '#fff', border: palette.primary },
-  accent: { bg: palette.accentStrong, fg: '#fff', border: palette.accentStrong },
-  secondary: { bg: palette.surface, fg: palette.primary, border: palette.primary },
+  primary: { bg: palette.primary, fg: '#fff', border: palette.primary, lift: true },
+  accent: { bg: palette.accentStrong, fg: '#fff', border: palette.accentStrong, lift: true },
+  secondary: { bg: palette.primarySoft, fg: palette.primary, border: palette.primarySoft },
   ghost: { bg: 'transparent', fg: palette.primary, border: 'transparent' },
-  danger: { bg: palette.danger, fg: '#fff', border: palette.danger },
+  danger: { bg: palette.danger, fg: '#fff', border: palette.danger, lift: true },
 };
 
 export function Button({ title, onPress, variant = 'primary', icon, loading, disabled, hint, style, compact }) {
@@ -48,16 +48,17 @@ export function Button({ title, onPress, variant = 'primary', icon, loading, dis
       accessibilityState={{ disabled: !!off, busy: !!loading }}
       style={({ pressed, focused }) => [
         styles.button,
-        { backgroundColor: v.bg, borderColor: v.border, minHeight: compact ? 40 : hit },
-        off && { opacity: 0.55 },
-        pressed && !off && { opacity: 0.85 },
+        { backgroundColor: v.bg, borderColor: v.border, minHeight: compact ? 42 : hit },
+        v.lift && !off && shadow.button,
+        off && { opacity: 0.5 },
+        pressed && !off && { opacity: 0.9, transform: [{ scale: 0.98 }] },
         focused && focusRing,
         style,
       ]}>
       {loading ? <ActivityIndicator color={v.fg} /> : (
         <>
-          {icon ? <Ionicons name={icon} size={18} color={v.fg} style={{ marginRight: space.sm }} /> : null}
-          <Text style={[font.bodyStrong, { color: v.fg }]}>{title}</Text>
+          {icon ? <Ionicons name={icon} size={20} color={v.fg} style={{ marginRight: space.sm }} /> : null}
+          <Text style={[font.bodyStrong, { color: v.fg, fontSize: 16, letterSpacing: 0.2 }]}>{title}</Text>
         </>
       )}
     </Pressable>
@@ -79,7 +80,7 @@ export function TextField({ label, error, hint, style, inputStyle, right, ...inp
   const [focused, setFocused] = useState(false);
   return (
     <View style={[{ marginBottom: space.md }, style]}>
-      {label ? <Text style={[font.caption, { color: palette.textMuted, marginBottom: space.xs }]}>{label}</Text> : null}
+      {label ? <Text style={[font.caption, { color: palette.text, marginBottom: 6, marginLeft: 2 }]}>{label}</Text> : null}
       <View style={[styles.field, focused && { borderColor: palette.focus, borderWidth: 2 }, !!error && { borderColor: palette.danger, borderWidth: 2 }]}>
         <TextInput
           {...input}
@@ -221,14 +222,14 @@ export function CityImage({ cityKey, height = 160, radiusSize = radius.lg, style
 }
 
 const styles = StyleSheet.create({
-  button: { flexDirection: 'row', alignItems: 'center', justifyContent: 'center', borderRadius: radius.md, borderWidth: 1.5, paddingHorizontal: space.lg },
-  iconButton: { width: 44, height: 44, alignItems: 'center', justifyContent: 'center', borderRadius: radius.pill },
-  field: { flexDirection: 'row', alignItems: 'center', backgroundColor: palette.surface, borderWidth: 1.5, borderColor: palette.borderStrong, borderRadius: radius.md, paddingHorizontal: space.md, minHeight: hit },
+  button: { flexDirection: 'row', alignItems: 'center', justifyContent: 'center', borderRadius: radius.md, borderWidth: 1, paddingHorizontal: space.xl },
+  iconButton: { width: 44, height: 44, alignItems: 'center', justifyContent: 'center', borderRadius: radius.pill, backgroundColor: 'rgba(30,58,95,0.05)' },
+  field: { flexDirection: 'row', alignItems: 'center', backgroundColor: palette.surface, borderWidth: 1.5, borderColor: palette.border, borderRadius: radius.md, paddingHorizontal: space.lg, minHeight: hit },
   input: { flex: 1, ...font.body, color: palette.text, paddingVertical: space.sm, minHeight: hit - 4 },
-  chip: { flexDirection: 'row', alignItems: 'center', minHeight: 40, paddingHorizontal: space.md, borderRadius: radius.pill, backgroundColor: palette.surface, borderWidth: 1.5, borderColor: palette.border },
-  chipActive: { backgroundColor: palette.primary, borderColor: palette.primary },
-  badge: { flexDirection: 'row', alignItems: 'center', alignSelf: 'flex-start', paddingHorizontal: space.sm, paddingVertical: 3, borderRadius: radius.pill },
-  card: { backgroundColor: palette.surface, borderRadius: radius.lg, padding: space.lg, ...shadow.card },
+  chip: { flexDirection: 'row', alignItems: 'center', minHeight: 42, paddingHorizontal: space.lg, borderRadius: radius.pill, backgroundColor: palette.surface, borderWidth: 1.5, borderColor: palette.border },
+  chipActive: { backgroundColor: palette.primary, borderColor: palette.primary, ...shadow.button },
+  badge: { flexDirection: 'row', alignItems: 'center', alignSelf: 'flex-start', paddingHorizontal: space.md, paddingVertical: 4, borderRadius: radius.pill },
+  card: { backgroundColor: palette.surface, borderRadius: radius.lg, padding: space.lg, borderWidth: 1, borderColor: 'rgba(30,58,95,0.06)', ...shadow.card },
   center: { alignItems: 'center', justifyContent: 'center', padding: space.xl },
   stateIcon: { width: 64, height: 64, borderRadius: 32, backgroundColor: palette.primarySoft, alignItems: 'center', justifyContent: 'center', marginBottom: space.md },
   notice: { flexDirection: 'row', alignItems: 'center', gap: space.sm, padding: space.md, borderRadius: radius.md },

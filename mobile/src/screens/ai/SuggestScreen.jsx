@@ -87,7 +87,7 @@ export default function SuggestScreen() {
           </View>
         ) : null}
         <Text style={[font.small, { color: palette.textMuted, textAlign: 'center', marginTop: space.lg }]}>
-          Estimations générées par l’IA : à vérifier avant de réserver.
+          Estimations indicatives issues de données ouvertes : à vérifier avant de réserver.
         </Text>
       </ScrollView>
     </Page>

@@ -181,6 +181,11 @@ public class ItineraryAiService {
         if (message.getProposalStatus() != ProposalStatus.PENDING) {
             throw new ConflictException("Cette proposition a déjà été traitée");
         }
+        if (conversation.getTripId() == null && req != null && req.tripId() != null) {
+            tripAccess.requireEditor(req.tripId());                 // seul un éditeur du voyage peut y rattacher la discussion
+            conversation.setTripId(req.tripId());
+            conversations.save(conversation);
+        }
         if (conversation.getTripId() == null) {
             throw new IllegalArgumentException("Associez la conversation à un voyage avant d'enregistrer");
         }

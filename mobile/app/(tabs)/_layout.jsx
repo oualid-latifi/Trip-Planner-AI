@@ -21,13 +21,17 @@ export default function TabsLayout() {
                 ? { backgroundColor: palette.surface, borderRightColor: palette.border, width: 220, minWidth: 220, maxWidth: 220 }
                 : {
                     backgroundColor: palette.surface,
-                    borderTopColor: palette.border,
-                    borderTopWidth: 1,
+                    borderTopWidth: 0,
+                    elevation: 16,
+                    shadowColor: '#1E3A5F',
+                    shadowOffset: { width: 0, height: -4 },
+                    shadowOpacity: 0.08,
+                    shadowRadius: 12,
                     height: 68 + insets.bottom,
                     paddingBottom: Math.max(insets.bottom, 10),
                     paddingTop: 8,
                 },
-            tabBarLabelStyle: { fontSize: 12, fontWeight: '600' },
+            tabBarLabelStyle: { fontSize: 12, fontWeight: '700' },
         }}>
       <Tabs.Screen name="index" options={{ title: 'Accueil', tabBarIcon: tabIcon('home', 'home-outline'), tabBarAccessibilityLabel: 'Accueil' }}/>
       <Tabs.Screen name="trips" options={{ title: 'Voyages', tabBarIcon: tabIcon('airplane', 'airplane-outline'), tabBarAccessibilityLabel: 'Mes voyages' }}/>

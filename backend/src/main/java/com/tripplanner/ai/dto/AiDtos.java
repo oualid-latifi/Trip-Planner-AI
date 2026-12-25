@@ -34,7 +34,8 @@ public final class AiDtos {
     public record ReviseRequest(@NotBlank @Size(max = 2000) String instruction, Long conversationId) { }
 
     /** replace = true remplace le programme existant, sinon ajout aux journées. */
-    public record ConfirmRequest(Boolean replace) { }
+    /** tripId : voyage choisi au moment de confirmer, si la discussion n'était liée à aucun voyage. */
+    public record ConfirmRequest(Boolean replace, Long tripId) { }
 
     /** Suggestions de destinations selon le budget (§4.11). */
     public record SuggestRequest(

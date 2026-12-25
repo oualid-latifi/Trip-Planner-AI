@@ -1,5 +1,5 @@
 import { useCallback, useEffect, useRef, useState } from 'react';
-import { ActivityIndicator, Alert, Animated, FlatList, KeyboardAvoidingView, Platform, Pressable, StyleSheet, Switch, Text, TextInput, View } from 'react-native';
+import { ActivityIndicator, Alert, Animated, FlatList, KeyboardAvoidingView, Modal, Platform, Pressable, StyleSheet, Switch, Text, TextInput, View } from 'react-native';
 import { Stack, useLocalSearchParams, useRouter } from 'expo-router';
 import { Ionicons } from '@expo/vector-icons';
 import { aiApi, aiErrorMessage } from '../../services/api/aiApi';
@@ -33,11 +33,12 @@ export default function ChatScreen() {
   const [sending, setSending] = useState(false);
   const [quickReplies, setQuickReplies] = useState([]);   // suggestions renvoyées par le moteur pour le dernier échange
   const [loading, setLoading] = useState(!isNew);
+  const [pickerOpen, setPickerOpen] = useState(false);
   const listRef = useRef(null);
 
   useEffect(() => {
-    if (isNew) tripsApi.list().then((r) => setTrips(r.data.data)).catch(() => {});
-    else {
+    tripsApi.list().then((r) => setTrips(r.data.data)).catch(() => {});
+    if (!isNew) {
       aiApi.history(Number(param))
         .then(setMessages)
         .catch((e) => Alert.alert('Erreur', aiErrorMessage(e)))
@@ -98,7 +99,7 @@ export default function ChatScreen() {
   const doConfirm = async (message, replace) => {
     const target = tripId;
     try {
-      await aiApi.confirm(message.id, replace);
+      await aiApi.confirm(message.id, replace, target);
       updateStatus(message.id, 'CONFIRMED');
       Alert.alert('Programme enregistré', replace ? 'Votre itinéraire a été remplacé par cette proposition.' : 'Les activités ont été ajoutées à votre itinéraire.', [
         { text: 'Plus tard' },
@@ -119,6 +120,7 @@ export default function ChatScreen() {
     catch (e) { Alert.alert('Erreur', aiErrorMessage(e)); }
   };
 
+  const currentTrip = trips.find((t) => t.id === tripId) ?? null;
   const canSend = !!text.trim() && !sending;
   const chips = quickReplies.length ? quickReplies : FALLBACK_REPLIES;
 
@@ -138,21 +140,14 @@ export default function ChatScreen() {
         ),
       }} />
 
-      {isNew && messages.length === 0 && trips.length > 0 && (
-        <View style={styles.tripBar}>
-          <Text style={styles.tripBarLabel}>Voyage concerné</Text>
-          <FlatList horizontal data={trips} keyExtractor={(t) => String(t.id)} showsHorizontalScrollIndicator={false}
-            renderItem={({ item }) => {
-              const active = tripId === item.id;
-              return (
-                <Pressable onPress={() => setTripId(active ? null : item.id)} accessibilityRole="button" accessibilityState={{ selected: active }}
-                  style={[styles.tripChip, active && styles.tripChipActive]}>
-                  <Text style={[styles.tripChipText, active && { color: '#fff' }]} numberOfLines={1}>{item.title}</Text>
-                </Pressable>
-              );
-            }} />
-        </View>
-      )}
+      <Pressable style={styles.tripPill} onPress={() => setPickerOpen(true)} accessibilityRole="button"
+        accessibilityLabel={currentTrip ? `Voyage lié : ${currentTrip.title}. Changer` : 'Aucun voyage lié. Choisir un voyage'}>
+        <Ionicons name={currentTrip ? 'airplane' : 'link-outline'} size={16} color={currentTrip ? palette.primary : palette.accentStrong} />
+        <Text style={[styles.tripPillText, !currentTrip && { color: palette.accentStrong }]} numberOfLines={1}>
+          {currentTrip ? currentTrip.title : 'Lier cette discussion à un voyage'}
+        </Text>
+        <Ionicons name="chevron-down" size={16} color={palette.textMuted} />
+      </Pressable>
 
       {loading ? <ActivityIndicator style={{ marginTop: 40 }} color={palette.primary} /> : (
         <FlatList
@@ -161,20 +156,21 @@ export default function ChatScreen() {
           keyExtractor={(m) => String(m.id)}
           contentContainerStyle={{ padding: space.md, paddingBottom: space.sm, flexGrow: 1 }}
           ListEmptyComponent={<Welcome onPick={send} />}
-          renderItem={({ item }) => <Bubble message={item} onConfirm={confirm} onDismiss={dismiss} canSave={!!tripId} onRetry={retry} />}
+          renderItem={({ item }) => <Bubble message={item} onConfirm={confirm} onDismiss={dismiss} canSave={!!tripId} onPickTrip={() => setPickerOpen(true)} onRetry={retry} />}
           onContentSizeChange={scrollDown}
         />
       )}
 
       {sending && <TypingDots />}
       {messages.length > 0 && !sending && (
-        <FlatList horizontal data={chips} keyExtractor={(x) => x} showsHorizontalScrollIndicator={false}
-          style={styles.quickBar} contentContainerStyle={{ paddingHorizontal: space.md, gap: space.sm }}
-          renderItem={({ item }) => (
-            <Pressable style={styles.quick} accessibilityRole="button" onPress={() => send(item)}>
-              <Text style={styles.quickText}>{item}</Text>
+        <View style={styles.quickWrap}>
+          {chips.slice(0, 4).map((item) => (
+            <Pressable key={item} style={styles.quick} accessibilityRole="button" accessibilityLabel={item} onPress={() => send(item)}>
+              <Ionicons name="flash-outline" size={14} color={palette.accentStrong} />
+              <Text style={styles.quickText} numberOfLines={2}>{item}</Text>
             </Pressable>
-          )} />
+          ))}
+        </View>
       )}
       <View style={styles.inputBar}>
         <TextInput style={styles.input} value={text} onChangeText={setText} placeholder="Posez votre question…" placeholderTextColor={palette.placeholder}
@@ -184,8 +180,45 @@ export default function ChatScreen() {
           <Ionicons name="arrow-up" size={22} color="#fff" />
         </Pressable>
       </View>
+      <TripPicker visible={pickerOpen} trips={trips} selectedId={tripId} onClose={() => setPickerOpen(false)}
+        onSelect={(id) => { setTripId(id); setPickerOpen(false); }}
+        onCreate={() => { setPickerOpen(false); router.push('/trips/new'); }} />
     </KeyboardAvoidingView>
     </Page>
+  );
+}
+
+function TripPicker({ visible, trips, selectedId, onClose, onSelect, onCreate }) {
+  return (
+    <Modal visible={visible} transparent animationType="slide" onRequestClose={onClose}>
+      <Pressable style={styles.backdrop} onPress={onClose} accessibilityLabel="Fermer" />
+      <View style={styles.sheet}>
+        <View style={styles.sheetHandle} />
+        <Text style={styles.sheetTitle}>Enregistrer dans quel voyage ?</Text>
+        <Text style={styles.sheetSub}>Les programmes que vous confirmez seront ajoutés à ce voyage.</Text>
+        <FlatList data={trips} keyExtractor={(t) => String(t.id)} style={{ maxHeight: 320 }}
+          ListEmptyComponent={<Text style={styles.sheetEmpty}>Vous n'avez pas encore de voyage. Créez-en un pour y enregistrer vos programmes.</Text>}
+          renderItem={({ item }) => {
+            const active = item.id === selectedId;
+            return (
+              <Pressable style={[styles.sheetRow, active && styles.sheetRowActive]} onPress={() => onSelect(active ? null : item.id)}
+                accessibilityRole="button" accessibilityState={{ selected: active }}>
+                <View style={styles.sheetIcon}><Ionicons name="airplane" size={18} color={palette.primary} /></View>
+                <View style={{ flex: 1 }}>
+                  <Text style={styles.sheetRowTitle} numberOfLines={1}>{item.title}</Text>
+                  {!!item.destination && <Text style={styles.sheetRowSub} numberOfLines={1}>{item.destination}</Text>}
+                </View>
+                {active && <Ionicons name="checkmark-circle" size={22} color={palette.success} />}
+              </Pressable>
+            );
+          }} />
+        <Pressable style={styles.sheetCreate} onPress={onCreate} accessibilityRole="button">
+          <Ionicons name="add-circle-outline" size={20} color={palette.accentStrong} />
+          <Text style={styles.sheetCreateText}>Créer un nouveau voyage</Text>
+        </Pressable>
+        <Pressable style={styles.sheetClose} onPress={onClose} accessibilityRole="button"><Text style={styles.btnGhostText}>Fermer</Text></Pressable>
+      </View>
+    </Modal>
   );
 }
 
@@ -237,7 +270,7 @@ function TypingDots() {
 
 const money = (v, cur) => (v == null ? null : `${Math.round(Number(v))}${cur ? ` ${cur}` : ''}`);
 
-function Bubble({ message, onConfirm, onDismiss, canSave, onRetry }) {
+function Bubble({ message, onConfirm, onDismiss, canSave, onPickTrip, onRetry }) {
   const mine = message.role === 'USER';
   const [replace, setReplace] = useState(false);
   const proposal = message.proposal;
@@ -302,17 +335,24 @@ function Bubble({ message, onConfirm, onDismiss, canSave, onRetry }) {
                     <Switch value={replace} onValueChange={setReplace} accessibilityLabel="Remplacer le programme existant" />
                   </View>
                 ) : (
-                  <Text style={styles.replaceHint}>Cette discussion n'est liée à aucun voyage : lancez « Générer un voyage » en choisissant un voyage pour pouvoir enregistrer.</Text>
+                  <Pressable style={styles.linkTrip} onPress={onPickTrip} accessibilityRole="button" accessibilityLabel="Choisir un voyage pour enregistrer">
+                    <Ionicons name="link-outline" size={18} color={palette.accentStrong} />
+                    <View style={{ flex: 1 }}>
+                      <Text style={styles.linkTripTitle}>Choisissez un voyage pour l'enregistrer</Text>
+                      <Text style={styles.replaceHint}>Touchez ici, puis confirmez.</Text>
+                    </View>
+                    <Ionicons name="chevron-forward" size={18} color={palette.textMuted} />
+                  </Pressable>
                 )}
                 <View style={styles.actions}>
                   <Pressable accessibilityRole="button" accessibilityLabel="Refuser la proposition" style={[styles.btn, styles.btnGhost]} onPress={() => onDismiss(message)}>
                     <Text style={styles.btnGhostText}>Refuser</Text>
                   </Pressable>
                   <Pressable accessibilityRole="button" accessibilityLabel={replace ? "Confirmer et remplacer l'itinéraire" : "Confirmer et ajouter à l'itinéraire"}
-                    accessibilityState={{ disabled: !canSave }} style={[styles.btn, styles.btnPrimary, !canSave && { opacity: 0.4 }]}
-                    disabled={!canSave} onPress={() => onConfirm(message, replace)}>
+                    style={[styles.btn, styles.btnPrimary]}
+                    onPress={() => (canSave ? onConfirm(message, replace) : onPickTrip())}>
                     <Ionicons name="checkmark" size={18} color="#fff" />
-                    <Text style={styles.btnPrimaryText}>{replace ? 'Remplacer' : 'Ajouter à l’itinéraire'}</Text>
+                    <Text style={styles.btnPrimaryText}>{!canSave ? 'Choisir un voyage' : replace ? 'Remplacer' : 'Ajouter à l’itinéraire'}</Text>
                   </Pressable>
                 </View>
               </View>
@@ -344,6 +384,8 @@ const styles = StyleSheet.create({
   headerName: { ...font.bodyStrong, color: palette.primary },
   headerSub: { ...font.caption, color: palette.success },
 
+  tripPill: { flexDirection: 'row', alignItems: 'center', gap: space.sm, alignSelf: 'flex-start', marginHorizontal: space.md, marginTop: space.sm, paddingHorizontal: space.md, minHeight: 36, borderRadius: radius.pill, backgroundColor: palette.surface, borderWidth: 1, borderColor: palette.border, maxWidth: '92%' },
+  tripPillText: { ...font.small, fontWeight: '700', color: palette.primary, flexShrink: 1 },
   tripBar: { paddingVertical: space.sm, paddingLeft: space.md, backgroundColor: palette.surface, borderBottomWidth: 1, borderColor: palette.border },
   tripBarLabel: { ...font.caption, color: palette.textMuted, marginBottom: space.xs, textTransform: 'uppercase' },
   tripChip: { maxWidth: 200, paddingHorizontal: space.md, paddingVertical: 7, borderRadius: radius.pill, backgroundColor: palette.primarySoft, marginRight: space.sm },
@@ -406,9 +448,25 @@ const styles = StyleSheet.create({
   typingBubble: { flexDirection: 'row', gap: 5, backgroundColor: palette.surface, borderRadius: radius.lg, paddingHorizontal: space.md, paddingVertical: 14, borderWidth: 1, borderColor: palette.border },
   dot: { width: 7, height: 7, borderRadius: 4, backgroundColor: palette.primary },
 
-  quickBar: { maxHeight: 48, flexGrow: 0, paddingVertical: 6 },
-  quick: { backgroundColor: palette.surface, borderRadius: radius.pill, paddingHorizontal: space.md, paddingVertical: 8, borderWidth: 1, borderColor: palette.primary, justifyContent: 'center' },
-  quickText: { ...font.small, color: palette.primary, fontWeight: '600' },
+  quickWrap: { flexDirection: 'row', flexWrap: 'wrap', gap: space.sm, paddingHorizontal: space.md, paddingTop: space.sm, paddingBottom: space.xs },
+  quick: { flexDirection: 'row', alignItems: 'center', gap: 6, backgroundColor: palette.accentSoft, borderRadius: radius.lg, paddingHorizontal: space.md, paddingVertical: 9, maxWidth: '100%' },
+  quickText: { ...font.small, color: palette.accentStrong, fontWeight: '700', flexShrink: 1 },
+  linkTrip: { flexDirection: 'row', alignItems: 'center', gap: space.md, padding: space.md, borderRadius: radius.md, backgroundColor: palette.accentSoft },
+  linkTripTitle: { ...font.bodyStrong, color: palette.text },
+  backdrop: { flex: 1, backgroundColor: palette.overlay },
+  sheet: { backgroundColor: palette.surface, borderTopLeftRadius: radius.xl, borderTopRightRadius: radius.xl, padding: space.lg, paddingBottom: space.xl },
+  sheetHandle: { alignSelf: 'center', width: 40, height: 4, borderRadius: 2, backgroundColor: palette.border, marginBottom: space.md },
+  sheetTitle: { ...font.heading, color: palette.primary },
+  sheetSub: { ...font.small, color: palette.textMuted, marginTop: 2, marginBottom: space.md },
+  sheetEmpty: { ...font.body, color: palette.textMuted, paddingVertical: space.lg },
+  sheetRow: { flexDirection: 'row', alignItems: 'center', gap: space.md, padding: space.md, borderRadius: radius.md, borderWidth: 1, borderColor: palette.border, marginBottom: space.sm, minHeight: 56 },
+  sheetRowActive: { borderColor: palette.success, backgroundColor: palette.successSoft },
+  sheetIcon: { width: 36, height: 36, borderRadius: 18, backgroundColor: palette.primarySoft, alignItems: 'center', justifyContent: 'center' },
+  sheetRowTitle: { ...font.bodyStrong, color: palette.text },
+  sheetRowSub: { ...font.small, color: palette.textMuted },
+  sheetCreate: { flexDirection: 'row', alignItems: 'center', gap: space.sm, paddingVertical: space.md },
+  sheetCreateText: { ...font.bodyStrong, color: palette.accentStrong },
+  sheetClose: { minHeight: 46, borderRadius: radius.md, alignItems: 'center', justifyContent: 'center', borderWidth: 1, borderColor: palette.borderStrong, marginTop: space.xs },
 
   inputBar: { flexDirection: 'row', alignItems: 'flex-end', padding: space.sm, paddingHorizontal: space.md, gap: space.sm, backgroundColor: palette.surface, borderTopWidth: 1, borderColor: palette.border },
   input: { flex: 1, maxHeight: 120, minHeight: 44, backgroundColor: palette.background, borderRadius: 22, borderWidth: 1, borderColor: palette.border, paddingHorizontal: space.lg, paddingTop: 11, paddingBottom: 11, ...font.body, color: palette.text },

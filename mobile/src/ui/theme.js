@@ -12,7 +12,7 @@ export const palette = {
   textMuted: '#5B6675',
   textOnDark: '#FFFFFF',
   placeholder: '#6B7785',
-  background: '#F5F7FA',
+  background: '#F4F6FA',
   surface: '#FFFFFF',
   border: '#D5DCE5',
   borderStrong: '#9AA5B1',
@@ -29,8 +29,8 @@ export const palette = {
 };
 
 export const space = { xs: 4, sm: 8, md: 12, lg: 16, xl: 24, xxl: 32 };
-export const radius = { sm: 8, md: 12, lg: 16, xl: 24, pill: 999 };
-export const hit = 48;   // zone tactile minimale confortable
+export const radius = { sm: 10, md: 14, lg: 20, xl: 28, pill: 999 };
+export const hit = 52;   // zone tactile minimale confortable
 
 export const font = {
   display: { fontSize: 28, fontWeight: '800', lineHeight: 34 },
@@ -43,7 +43,8 @@ export const font = {
 };
 
 export const shadow = {
-  card: { elevation: 2, shadowColor: '#0F172A', shadowOffset: { width: 0, height: 2 }, shadowOpacity: 0.07, shadowRadius: 8 },
+  card: { elevation: 3, shadowColor: '#1E3A5F', shadowOffset: { width: 0, height: 4 }, shadowOpacity: 0.08, shadowRadius: 14 },
+  button: { elevation: 3, shadowColor: '#0F172A', shadowOffset: { width: 0, height: 3 }, shadowOpacity: 0.18, shadowRadius: 6 },
   raised: { elevation: 6, shadowColor: '#0F172A', shadowOffset: { width: 0, height: 4 }, shadowOpacity: 0.12, shadowRadius: 14 },
 };
 
