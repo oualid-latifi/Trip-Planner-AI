@@ -97,12 +97,23 @@ export default function ChatScreen() {
   };
 
   const doConfirm = async (message, replace) => {
-    const target = tripId;
+    let target = tripId;
     try {
       await aiApi.confirm(message.id, replace, target);
       updateStatus(message.id, 'CONFIRMED');
-      Alert.alert('Programme enregistré', replace ? 'Votre itinéraire a été remplacé par cette proposition.' : 'Les activités ont été ajoutées à votre itinéraire.', [
+      let created = false;
+      if (!target && conversationId) {
+        // Aucun voyage n'était choisi : le serveur en a créé un automatiquement, on retrouve son identifiant.
+        try {
+          const found = (await aiApi.conversations()).find((c) => c.id === conversationId);
+          if (found?.tripId) { target = found.tripId; created = true; setTripId(found.tripId); tripsApi.list().then((r) => setTrips(r.data.data)).catch(() => {}); }
+        } catch { /* l'enregistrement a réussi : on ne bloque pas sur la relecture */ }
+      }
+      const msg = created ? 'Un nouveau voyage a été créé dans « Mes voyages » avec ce programme. Pensez à ajuster ses dates.'
+        : replace ? 'Votre itinéraire a été remplacé par cette proposition.' : 'Les activités ont été ajoutées à votre itinéraire.';
+      Alert.alert(created ? 'Voyage créé' : 'Programme enregistré', msg, [
         { text: 'Plus tard' },
+        ...(created ? [{ text: 'Mes voyages', onPress: () => router.push('/(tabs)/trips') }] : []),
         ...(target ? [{ text: "Voir l'itinéraire", onPress: () => router.push(`/trips/${target}/itinerary`) }] : []),
       ]);
     } catch (e) {
@@ -335,14 +346,16 @@ function Bubble({ message, onConfirm, onDismiss, canSave, onPickTrip, onRetry })
                     <Switch value={replace} onValueChange={setReplace} accessibilityLabel="Remplacer le programme existant" />
                   </View>
                 ) : (
-                  <Pressable style={styles.linkTrip} onPress={onPickTrip} accessibilityRole="button" accessibilityLabel="Choisir un voyage pour enregistrer">
-                    <Ionicons name="link-outline" size={18} color={palette.accentStrong} />
+                  <View style={styles.linkTrip}>
+                    <Ionicons name="sparkles-outline" size={18} color={palette.accentStrong} />
                     <View style={{ flex: 1 }}>
-                      <Text style={styles.linkTripTitle}>Choisissez un voyage pour l'enregistrer</Text>
-                      <Text style={styles.replaceHint}>Touchez ici, puis confirmez.</Text>
+                      <Text style={styles.linkTripTitle}>Un voyage sera créé automatiquement</Text>
+                      <Text style={styles.replaceHint}>Il apparaîtra dans « Mes voyages » avec ce programme.</Text>
+                      <Pressable onPress={onPickTrip} accessibilityRole="button" accessibilityLabel="Choisir un voyage existant" style={{ paddingVertical: 6 }}>
+                        <Text style={styles.linkTripAction}>Ou choisir un voyage existant</Text>
+                      </Pressable>
                     </View>
-                    <Ionicons name="chevron-forward" size={18} color={palette.textMuted} />
-                  </Pressable>
+                  </View>
                 )}
                 <View style={styles.actions}>
                   <Pressable accessibilityRole="button" accessibilityLabel="Refuser la proposition" style={[styles.btn, styles.btnGhost]} onPress={() => onDismiss(message)}>
@@ -350,9 +363,9 @@ function Bubble({ message, onConfirm, onDismiss, canSave, onPickTrip, onRetry })
                   </Pressable>
                   <Pressable accessibilityRole="button" accessibilityLabel={replace ? "Confirmer et remplacer l'itinéraire" : "Confirmer et ajouter à l'itinéraire"}
                     style={[styles.btn, styles.btnPrimary]}
-                    onPress={() => (canSave ? onConfirm(message, replace) : onPickTrip())}>
+                    onPress={() => onConfirm(message, canSave && replace)}>
                     <Ionicons name="checkmark" size={18} color="#fff" />
-                    <Text style={styles.btnPrimaryText}>{!canSave ? 'Choisir un voyage' : replace ? 'Remplacer' : 'Ajouter à l’itinéraire'}</Text>
+                    <Text style={styles.btnPrimaryText}>{!canSave ? 'Créer le voyage' : replace ? 'Remplacer' : 'Ajouter à l’itinéraire'}</Text>
                   </Pressable>
                 </View>
               </View>
@@ -453,6 +466,7 @@ const styles = StyleSheet.create({
   quickText: { ...font.small, color: palette.accentStrong, fontWeight: '700', flexShrink: 1 },
   linkTrip: { flexDirection: 'row', alignItems: 'center', gap: space.md, padding: space.md, borderRadius: radius.md, backgroundColor: palette.accentSoft },
   linkTripTitle: { ...font.bodyStrong, color: palette.text },
+  linkTripAction: { ...font.bodyStrong, color: palette.accentStrong, textDecorationLine: 'underline' },
   backdrop: { flex: 1, backgroundColor: palette.overlay },
   sheet: { backgroundColor: palette.surface, borderTopLeftRadius: radius.xl, borderTopRightRadius: radius.xl, padding: space.lg, paddingBottom: space.xl },
   sheetHandle: { alignSelf: 'center', width: 40, height: 4, borderRadius: 2, backgroundColor: palette.border, marginBottom: space.md },

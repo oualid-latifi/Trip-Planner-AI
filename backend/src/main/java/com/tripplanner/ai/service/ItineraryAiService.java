@@ -26,6 +26,9 @@ import com.tripplanner.itinerary.entity.Activity;
 import com.tripplanner.itinerary.service.ItineraryService;
 import com.tripplanner.itinerary.service.TripAccessService;
 import com.tripplanner.itinerary.service.TripAccessService.TripInfo;
+import com.tripplanner.common.enums.Currency;
+import com.tripplanner.trip.dto.TripRequest;
+import com.tripplanner.trip.service.TripService;
 import org.springframework.stereotype.Service;
 
 import java.util.*;
@@ -47,18 +50,20 @@ public class ItineraryAiService {
     private final AiMessageRepository messages;
     private final TripAccessService tripAccess;
     private final ItineraryService itineraryService;
+    private final TripService tripService;
     private final ObjectMapper mapper;
 
     public ItineraryAiService(AiEngineClient engine, AiResponseValidator validator,
                               AiConversationRepository conversations, AiMessageRepository messages,
                               TripAccessService tripAccess, ItineraryService itineraryService,
-                              ObjectMapper mapper) {
+                              TripService tripService, ObjectMapper mapper) {
         this.engine = engine;
         this.validator = validator;
         this.conversations = conversations;
         this.messages = messages;
         this.tripAccess = tripAccess;
         this.itineraryService = itineraryService;
+        this.tripService = tripService;
         this.mapper = mapper;
     }
 
@@ -186,10 +191,13 @@ public class ItineraryAiService {
             conversation.setTripId(req.tripId());
             conversations.save(conversation);
         }
-        if (conversation.getTripId() == null) {
-            throw new IllegalArgumentException("Associez la conversation à un voyage avant d'enregistrer");
-        }
         AiProposal proposal = readProposal(message.getProposalJson());
+        if (conversation.getTripId() == null) {
+            // Aucun voyage choisi : on crée automatiquement un voyage à partir de la proposition (il apparaît dans « Mes voyages »).
+            conversation.setTripId(createTripFrom(proposal).id());
+            conversations.save(conversation);
+            req = new ConfirmRequest(false, null);                // voyage neuf : rien à remplacer
+        }
         boolean replace = req != null && req.replace() != null ? req.replace() : false;
         // importItinerary revérifie les droits d'édition (le Backend reste l'unique accès à la base)
         ItineraryResponse result = itineraryService.importItinerary(conversation.getTripId(),
@@ -197,6 +205,19 @@ public class ItineraryAiService {
         message.setProposalStatus(ProposalStatus.CONFIRMED);
         messages.save(message);
         return result;
+    }
+
+    /** Voyage créé depuis une proposition : dates provisoires (dans 30 jours), à ajuster ensuite par l'utilisateur. */
+    private com.tripplanner.trip.dto.TripDto createTripFrom(AiProposal p) {
+        int days = Math.max(1, p.days() == null ? 1 : p.days().size());
+        java.time.LocalDate start = java.time.LocalDate.now().plusDays(30);
+        String destination = p.destination() != null && !p.destination().isBlank() ? p.destination() : "Destination";
+        String title = p.title() != null && !p.title().isBlank() ? p.title() : destination;
+        java.math.BigDecimal budget = p.estimatedBudget() != null && p.estimatedBudget().signum() >= 0 ? p.estimatedBudget() : null;
+        TripRequest request = new TripRequest(title.length() > 255 ? title.substring(0, 255) : title,
+                destination.length() > 255 ? destination.substring(0, 255) : destination,
+                start, start.plusDays(days - 1L), 1, budget, Currency.MAD, "Voyage créé avec l'assistant IA");
+        return tripService.createTrip(request, tripAccess.currentUserId());
     }
 
     public void dismiss(Long messageId) {

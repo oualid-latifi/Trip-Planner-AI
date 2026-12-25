@@ -48,7 +48,7 @@ class ItineraryAiServiceTest {
         when(conversations.save(any(AiConversation.class))).thenAnswer(i -> i.getArgument(0));
         when(messages.save(any(AiMessage.class))).thenAnswer(i -> i.getArgument(0));
         service = new ItineraryAiService(engine, new AiResponseValidator(mapper), conversations, messages, tripAccess,
-                mock(ItineraryService.class), mapper);
+                mock(ItineraryService.class), mock(com.tripplanner.trip.service.TripService.class), mapper);
     }
 
     private JsonNode json(String s) throws Exception {
@@ -140,13 +140,20 @@ class ItineraryAiServiceTest {
     }
 
     @Test
-    void confirmerSansVoyageNiChoixEstRefuse() {
+    void confirmerSansVoyageCreeAutomatiquementUnVoyage() {
+        var tripService = mock(com.tripplanner.trip.service.TripService.class);
+        var svc = new ItineraryAiService(engine, new AiResponseValidator(mapper), conversations, messages, tripAccess,
+                mock(ItineraryService.class), tripService, mapper);
+        var dto = mock(com.tripplanner.trip.dto.TripDto.class);
+        when(dto.id()).thenReturn(99L);
+        when(tripService.createTrip(any(), eq(7L))).thenReturn(dto);
         AiConversation conv = new AiConversation(7L, null, "t");
         AiMessage msg = new AiMessage(1L, AiMessage.Role.ASSISTANT, "ok");
-        msg.attachProposal("{\"title\":\"t\",\"destination\":\"Rome\",\"days\":[]}");
+        msg.attachProposal("{\"title\":\"Rome — 3 jours\",\"destination\":\"Rome\",\"estimatedBudget\":5400,\"days\":[]}");
         when(messages.findById(10L)).thenReturn(Optional.of(msg));
         when(conversations.findById(1L)).thenReturn(Optional.of(conv));
-        assertThrows(IllegalArgumentException.class, () -> service.confirm(10L, new ConfirmRequest(false, null)));
-        verify(tripAccess, never()).requireEditor(any());
+        try { svc.confirm(10L, new ConfirmRequest(false, null)); } catch (RuntimeException ignored) { /* import simulé */ }
+        verify(tripService).createTrip(argThat(r -> "Rome".equals(r.destination()) && r.title().startsWith("Rome")), eq(7L));
+        assertEquals(99L, conv.getTripId());
     }
 }
